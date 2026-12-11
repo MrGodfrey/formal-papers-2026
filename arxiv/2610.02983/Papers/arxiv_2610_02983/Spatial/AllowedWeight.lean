@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeightedL2
 public import Papers.arxiv_2610_02983.Weights.CellRegularity
-public import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-! Realization of the paper's q^tau exp(plus/minus q rho) on spatial L². -/
 public noncomputable section

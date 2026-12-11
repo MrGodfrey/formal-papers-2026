@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.DirectionalCoordinates
 public import Papers.arxiv_2610_02983.Geometry.LocalLipschitzCharts
-public import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Data.Finset.Lattice.Fold
 
 /-! Actual boundary graph charts for finite strict halfspace intersections
 with a strict interior point. Active faces produce a finite maximum of linear

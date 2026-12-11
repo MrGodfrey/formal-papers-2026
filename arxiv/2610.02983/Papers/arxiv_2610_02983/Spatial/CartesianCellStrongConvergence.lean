@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.FixedBoxCellReconstruction
 public import Papers.arxiv_2610_02983.Spatial.DenseReconstructionConvergence
-public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.Topology.UniformSpace.HeineCantor
 
 /-! Strong L² consistency of the original interior dual-cell averages for arbitrary L² data. -/
 public noncomputable section

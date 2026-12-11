@@ -71,16 +71,16 @@ variable {d : ℕ} {ν : Measure (SpatialCoordinates d)}
 
 theorem weighted_derivative_bochnerNorm :
     bochnerL2Norm g.timeMeasure (fun t => (ρ.multiplier w τ t).map (p.toTrajectory.derivative t)) =
-      ‖ρ.timeMap g w τ hq p.val.2.1‖ := ρ.timeMap_bochnerNorm g w τ hq p.val.2.1
+      ‖ρ.timeMap g w τ hq p.derivative‖ := ρ.timeMap_bochnerNorm g w τ hq p.derivative
 
 theorem weighted_error_bochnerNorm (s : Orientation) (u : g.Sequence (Lp ℝ 2 ν)) :
     bochnerL2Norm g.timeMeasure (fun t => (ρ.multiplier w τ t).map
       (p.toTrajectory.value t - s.extension g u t)) =
-      ‖ρ.timeMap g w τ hq (g.pathL2 p.val.1 - s.extensionLp g u)‖ := by
+      ‖ρ.timeMap g w τ hq (g.pathL2 p.path - s.extensionLp g u)‖ := by
   apply (bochnerL2Norm_congr_ae ?_).trans
-    (ρ.timeMap_bochnerNorm g w τ hq (g.pathL2 p.val.1 - s.extensionLp g u))
-  filter_upwards [g.pathL2_ae p.val.1,s.extensionLp_ae g u,
-    Lp.coeFn_sub (g.pathL2 p.val.1) (s.extensionLp g u)] with t hv hu hs
+    (ρ.timeMap_bochnerNorm g w τ hq (g.pathL2 p.path - s.extensionLp g u))
+  filter_upwards [g.pathL2_ae p.path,s.extensionLp_ae g u,
+    Lp.coeFn_sub (g.pathL2 p.path) (s.extensionLp g u)] with t hv hu hs
   simp only [Pi.sub_apply] at hs
   rw [hs,hv,hu]
   rfl

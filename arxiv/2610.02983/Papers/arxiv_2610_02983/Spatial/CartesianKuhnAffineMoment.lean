@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.CartesianKuhnMass
-public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-! The actual normalized nodal moment reproduces every affine function
 at every interior grid node, including the first layer next to the boundary. -/

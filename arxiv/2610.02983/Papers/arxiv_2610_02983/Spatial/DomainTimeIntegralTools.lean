@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Spatial.SublevelHeatIdentity
 public import Papers.arxiv_2610_02983.Spatial.HeatTimeReflection
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 /-! Actual inner-domain estimates with constants chosen on the fixed outer domain. -/
 public noncomputable section
 

@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Control.DirichletNullControlState
 public import Papers.arxiv_2610_02983.Control.CartesianControlWeakAccumulation
 public import Papers.arxiv_2610_02983.Control.BoxCartesianFilteredControl
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! Weak limits of filtered Cartesian controls on independently refined box grids. -/
 

@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.TimeTestPrimitive
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-! A distributionally constant time function is genuinely constant a.e.;
 continuous representatives agree at every point of the closed period. -/

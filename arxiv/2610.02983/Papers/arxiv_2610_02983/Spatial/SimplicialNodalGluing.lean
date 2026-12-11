@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexNodalInterpolation
-public import Mathlib.Topology.LocallyFinite
+import Mathlib.Topology.LocallyFinite
 
 /-! Pointwise gluing of genuine local nodal interpolants on face-matching
 simplices. This constructs a continuous function on the closed domain;

@@ -17,8 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Weights.SmoothClosure
-public import Mathlib.LinearAlgebra.Multilinear.Basis
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Multilinear.Basis
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Intrinsic smoothness up to the boundary. Actual derivatives are taken only
 in the open domain. Their continuous extensions, not derivatives of arbitrary

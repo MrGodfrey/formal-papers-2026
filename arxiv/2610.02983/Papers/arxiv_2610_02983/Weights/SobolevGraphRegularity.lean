@@ -54,7 +54,10 @@ theorem parameterNorm_global_le (w : TimeWeight) (ρ : SpatialProfile ν) (τ t 
     exact (mul_le_mul hp hs (apply_nonneg _ _) (by positivity [w.nonneg t])).trans_eq (by ring)
   calc
     _ ≤ ∑ _k : Fin (n+1), w.max^n*B*‖u‖ := Finset.sum_le_sum fun k _ => hk k
-    _ = _ := by simp [B]; ring
+    _ = _ := by
+      simp only [← Submodule.norm_coe, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+          nsmul_eq_mul, Nat.cast_add, Nat.cast_one, B]
+      ring
 
 variable [IsLocallyFiniteMeasure ν]
 

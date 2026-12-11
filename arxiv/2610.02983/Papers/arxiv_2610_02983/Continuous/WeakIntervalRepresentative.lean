@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.TimeTraceBound
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeSpace
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! Every actual Hilbert-valued weak H¹ class on a positive interval has a
 unique continuous representative, including both endpoints. Continuity is

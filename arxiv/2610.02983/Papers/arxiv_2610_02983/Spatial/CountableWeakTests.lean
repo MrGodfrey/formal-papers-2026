@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.WeakIntervalRepresentative
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! A single null set suffices for all weak tests: use the separability of
 the actual L² test/derivative pairs and continuity of each slice pairing. -/

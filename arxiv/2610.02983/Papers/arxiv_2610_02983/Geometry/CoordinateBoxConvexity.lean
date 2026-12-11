@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.ClosedCoordinateFaces
-public import Mathlib.Analysis.Convex.Basic
-public import Mathlib.MeasureTheory.Measure.OpenPos
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.MeasureTheory.Measure.OpenPos
 
 /-! The actual coordinate box is convex and has positive finite volume when
 all side lengths are positive. The unit cube has a dimension-only diameter bound. -/

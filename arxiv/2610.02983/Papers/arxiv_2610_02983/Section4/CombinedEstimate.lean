@@ -86,6 +86,19 @@ private theorem combine_cell_rates {c d x y total F : ℝ}
   simpa only [mul_assoc] using
     combine_nonnegative_rates hc (mul_nonneg (by norm_num : (0:ℝ) ≤ 3) hd) hx hy hF
 
+omit [IsFiniteMeasureOnCompacts ν] in
+private theorem cell_l2_comparison {β τStar : ℝ}
+    (hw : TimeWeightRegularity w g β) (hτStar : 0 ≤ τStar) (hτ : |τ| ≤ τStar)
+    (hmesh : g.dt * w.max ^ 2 ≤ cellThreshold β (τStar + m) ρ.bound)
+    (esH : g.Sequence (Lp ℝ 2 ν)) : bochnerL2Norm g.timeMeasure (fun t => (ρ.multiplier w τ t).map
+      (s.extension g esH t)) ≤
+      3*g.l2Norm (ρ.nodeMap g w τ esH) := by
+    rw [ρ.timeMap_extension_bochnerNorm g w τ hw.aestronglyMeasurable]
+    have hh := (ρ.timeMap_extension_norm_comparison hw s τ (τStar+m) (by positivity)
+      (hτ.trans (le_add_of_nonneg_right (Nat.cast_nonneg m))) hmesh esH).1
+    rw [← ρ.nodeMap_l2Norm g w τ] at hh
+    exact hh
+
 theorem combined_estimate_of_spatial_temporal [SFinite ν]
     (hD : a.model.domain ≤ sobolevSubspace d (2 * m) ν S)
     {β τStar Kt Ks Kg aE a0 ηA : ℝ}
@@ -125,14 +138,7 @@ theorem combined_estimate_of_spatial_temporal [SFinite ν]
     WeakSobolevJet.spacetimeWeightedNorm_extension_le g s w ρ hw hτStar hτ hmesh Js
   have hsEc := hcellE.trans (mul_le_mul_of_nonneg_left hsE (by norm_num))
   let esH : g.Sequence (Lp ℝ 2 ν) := fun i => (u i : Lp ℝ 2 ν)-r.RH (z i)
-  have hcell0 : bochnerL2Norm g.timeMeasure (fun t => (ρ.multiplier w τ t).map
-      (s.extension g esH t)) ≤
-      3*g.l2Norm (ρ.nodeMap g w τ esH) := by
-    rw [ρ.timeMap_extension_bochnerNorm g w τ hw.aestronglyMeasurable]
-    have hh := (ρ.timeMap_extension_norm_comparison hw s τ (τStar+m) (by positivity)
-      (hτ.trans (le_add_of_nonneg_right (Nat.cast_nonneg m))) hmesh esH).1
-    rw [← ρ.nodeMap_l2Norm g w τ] at hh
-    exact hh
+  have hcell0 := cell_l2_comparison g s ρ w τ hw hτStar hτ hmesh esH
   have hs0c := hcell0.trans (mul_le_mul_of_nonneg_left hs0 (by norm_num))
   have hl2eq : (fun t => (ρ.multiplier w τ t).map (p.toTrajectory.value t-r.RH (s.extension g z t)))
       =

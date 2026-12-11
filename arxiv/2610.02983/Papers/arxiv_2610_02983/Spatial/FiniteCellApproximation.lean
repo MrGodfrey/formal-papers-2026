@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.FiniteCellReconstruction
 public import Papers.arxiv_2610_02983.Spatial.IsometricReconstructionProjection
-public import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.MeasureTheory.Measure.Real
 
 /-! A genuine L² cell approximation estimate retaining the uncovered boundary region. -/
 public noncomputable section

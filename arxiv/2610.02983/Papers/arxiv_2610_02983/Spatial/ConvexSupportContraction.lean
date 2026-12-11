@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplicialGlobalSobolev
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Topology.MetricSpace.Thickening
 
 /-! Inward homotheties put the closed support of a zero extension strictly
 inside an open convex domain, with a positive buffer for convolution. -/

@@ -17,8 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.RealL2Integral
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-! The segment fundamental theorem and its genuine L² derivative bound.
 These smooth statements will be applied to actual local mollifications. -/

@@ -55,9 +55,9 @@ theorem weighted_adjoint_remainder_uniform (m : ℕ) (hm : 0 < m)
             let W := ρ.neg.timeMap (E := ℝ) g w (-τ) h.aestronglyMeasurable
             let μ := extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))
             b.evolution g s.opposite μ Y = W (W e) ∧
-            g.pathL2 Z.val.1 = M (g.pathL2 Y.val.1) ∧
-            ‖M Y.val.2.1‖ ≤ 30*(‖W e‖ + ‖Z.val.2.2 - M Y.val.2.2‖) ∧
-            (Z.val.2.2 - M Y.val.2.2) =ᵐ[g.timeMeasure]
+            g.pathL2 Z.path = M (g.pathL2 Y.path) ∧
+            ‖M Y.derivative‖ ≤ 30*(‖W e‖ + ‖Z.operatorImage - M Y.operatorImage‖) ∧
+            (Z.operatorImage - M Y.operatorImage) =ᵐ[g.timeMeasure]
               allowedCommutatorPath b.operator ρ w τ hw hξ Z.toTrajectory.domainValue := by
   have hweighted := b.exists_weighted_frozen_graph_remainder_uniform
     hS hbounded hνS hD ρ hρ m hm β τStar hβ hτStar
@@ -84,10 +84,10 @@ theorem weighted_adjoint_remainder_uniform (m : ℕ) (hm : 0 < m)
   have hcancel : M (b.evolution g s.opposite μ Y) = W e := by
     rw [hY]
     exact ρ.timeMap_inverse g w τ h.aestronglyMeasurable (W e)
-  change ‖M Y.val.2.1‖ + ‖M Y.val.2.2‖ + ‖μ.map (M (g.pathL2 Y.val.1))‖ ≤
-    30*(‖M (b.evolution g s.opposite μ Y)‖ + ‖Z.val.2.2 - M Y.val.2.2‖) at hbound
+  change ‖M Y.derivative‖ + ‖M Y.operatorImage‖ + ‖μ.map (M (g.pathL2 Y.path))‖ ≤
+    30*(‖M (b.evolution g s.opposite μ Y)‖ + ‖Z.operatorImage - M Y.operatorImage‖) at hbound
   rw [hcancel] at hbound
-  change ‖M Y.val.2.1‖ ≤ _
-  linarith [norm_nonneg (M Y.val.2.2), norm_nonneg (μ.map (M (g.pathL2 Y.val.1)))]
+  change ‖M Y.derivative‖ ≤ _
+  linarith [norm_nonneg (M Y.operatorImage), norm_nonneg (μ.map (M (g.pathL2 Y.path)))]
 
 end Papers.arxiv_2610_02983.CoerciveForm

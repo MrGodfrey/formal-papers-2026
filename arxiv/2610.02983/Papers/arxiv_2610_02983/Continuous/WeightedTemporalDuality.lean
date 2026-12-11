@@ -47,7 +47,7 @@ theorem weighted_temporal_duality (μ : g.Sequence ℝ) (hμ : ∀ i, 0 ≤ μ i
     let u := fun i => (b.eulerSolution g s μ hμ f i : Lp E 2 ν)
     ‖ρ.timeMap g w τ hq (g.pathL2 p.val.1 - s.extensionLp g u)‖^2 =
       -s.sign * inner ℝ (ρ.timeMap g w τ hq (g.affineLp u - s.extensionLp g u))
-        (ρ.neg.timeMap g w (-τ) hq q.val.2.1) := by
+        (ρ.neg.timeMap g w (-τ) hq q.derivative) := by
   have he := b.temporal_error_duality g s μ hμ f p q hp
   dsimp only at he
   rw [hqeq, ρ.timeMap_inner_twice, ← ρ.timeMap_inner_inverse g w τ hq] at he
@@ -64,11 +64,11 @@ theorem weighted_temporal_duality_bound (μ : g.Sequence ℝ) (hμ : ∀ i, 0 �
     let u := fun i => (b.eulerSolution g s μ hμ f i : Lp E 2 ν)
     ‖ρ.timeMap g w τ hq (g.pathL2 p.val.1 - s.extensionLp g u)‖^2 ≤
       ‖ρ.timeMap g w τ hq (g.affineLp u - s.extensionLp g u)‖ *
-        ‖ρ.neg.timeMap g w (-τ) hq q.val.2.1‖ := by
+        ‖ρ.neg.timeMap g w (-τ) hq q.derivative‖ := by
   let u := fun i => (b.eulerSolution g s μ hμ f i : Lp E 2 ν)
   let e := ρ.timeMap g w τ hq (g.pathL2 p.val.1 - s.extensionLp g u)
   let d := ρ.timeMap g w τ hq (g.affineLp u - s.extensionLp g u)
-  let y := ρ.neg.timeMap g w (-τ) hq q.val.2.1
+  let y := ρ.neg.timeMap g w (-τ) hq q.derivative
   have hid := b.weighted_temporal_duality ρ g s w τ hq μ hμ f p q hp hqeq
   change ‖e‖^2 = -s.sign * inner ℝ d y at hid
   have he := congrArg abs hid
@@ -92,7 +92,8 @@ theorem weighted_temporal_duality_uniform (β τStar : ℝ) (hβ : 0 < β) (hτS
               (ρ.timeMap g w τ h.aestronglyMeasurable (g.pathL2 p.val.1 - s.extensionLp g u)) ∧
           ‖ρ.timeMap g w τ h.aestronglyMeasurable (g.pathL2 p.val.1 - s.extensionLp g u)‖^2 ≤
             (3*g.dt*g.weightedNorm (fun i => (ρ.multiplier w τ (g.nodeTime i)).seminorm)
-              (s.difference g u)) * ‖ρ.neg.timeMap g w (-τ) h.aestronglyMeasurable q.val.2.1‖ := by
+              (s.difference g u)) *
+                ‖ρ.neg.timeMap g w (-τ) h.aestronglyMeasurable q.derivative‖ := by
   obtain ⟨δ,hδ,hdef⟩ := ρ.weighted_affine_defect_uniform (E := E) β τStar hβ hτStar
   refine ⟨δ,hδ,?_⟩
   intro g s w h hmesh τ hτ μ hμ f u

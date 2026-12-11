@@ -62,11 +62,11 @@ theorem exists_box_classical_periodic_graph_approximation (hd : 0 < d) (a b : Fi
         (∀ n, Function.Periodic (F n) (g.period,0)) ∧
         (∀ n t, ∀ x ∈ frontier (openCoordinateBox a b), F n (t,x)=0) ∧
         (∀ n, ∀ t : Icc 0 g.period,
-          (P n).val.1 t =ᵐ[volume.restrict (openCoordinateBox a b)] (fun x => F n (t,x))) ∧
+          (P n).path t =ᵐ[volume.restrict (openCoordinateBox a b)] (fun x => F n (t,x))) ∧
         (∀ n, ∀ᵐ t ∂g.timeMeasure,
-          ((P n).val.2.1 t =ᵐ[volume.restrict (openCoordinateBox a b)]
+          ((P n).derivative t =ᵐ[volume.restrict (openCoordinateBox a b)]
             (fun x => deriv (fun s => F n (s,x)) t)) ∧
-          ((P n).val.2.2 t =ᵐ[volume.restrict (openCoordinateBox a b)]
+          ((P n).operatorImage t =ᵐ[volume.restrict (openCoordinateBox a b)]
             (fun x => -spatialLaplacian (fun y => F n (t,y)) x))) ∧
         Tendsto P atTop (𝓝 p) := by
   intro B p
@@ -80,12 +80,12 @@ theorem exists_box_classical_periodic_graph_approximation (hd : 0 < d) (a b : Fi
   have hF (n : ℕ) : ∃ F : (ℝ × SpatialCoordinates d) → ℝ,
       ContDiff ℝ ∞ F ∧ Function.Periodic F (g.period, 0) ∧
       (∀ t x, x ∈ frontier (openCoordinateBox a b) → F (t, x) = 0) ∧
-      (∀ t : Icc 0 g.period, (P n).val.1 t =ᵐ[volume.restrict (openCoordinateBox a b)]
+      (∀ t : Icc 0 g.period, (P n).path t =ᵐ[volume.restrict (openCoordinateBox a b)]
         (fun x => F (t, x))) ∧
       ∀ᵐ t ∂g.timeMeasure,
-        ((P n).val.2.1 t =ᵐ[volume.restrict (openCoordinateBox a b)]
+        ((P n).derivative t =ᵐ[volume.restrict (openCoordinateBox a b)]
           (fun x => smoothD (1, 0) F (t, x))) ∧
-        ((P n).val.2.2 t =ᵐ[volume.restrict (openCoordinateBox a b)]
+        ((P n).operatorImage t =ᵐ[volume.restrict (openCoordinateBox a b)]
           (fun x => -directionalLap spaceTimeSpatialDirection F (t, x))) := hP n
   let F := fun n => (hF n).choose
   have props (n : ℕ) := (hF n).choose_spec

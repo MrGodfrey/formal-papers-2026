@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.RayleighStep
-public import Mathlib.Algebra.QuadraticDiscriminant
+import Mathlib.Algebra.QuadraticDiscriminant
 
 /-! The spectral lower bound needed for Lemma 7.4, proved directly from
 the positive quadratic form, without choosing an eigenbasis. -/

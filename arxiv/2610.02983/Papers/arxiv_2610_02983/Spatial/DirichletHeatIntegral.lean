@@ -55,7 +55,7 @@ variable (a b : Fin d → ℝ) (hd : 0 < d) (g : TimeGrid)
     (openCoordinateBox_isBounded a b)).model.PeriodicGraph g)
   {F : (ℝ × SpatialCoordinates d) → ℝ} (hF : ContDiff ℝ ∞ F)
   (htrace : ∀ t : Icc 0 g.period,
-    p.val.1 t =ᵐ[volume.restrict (openCoordinateBox a b)] (fun x => F (t, x)))
+    p.path t =ᵐ[volume.restrict (openCoordinateBox a b)] (fun x => F (t, x)))
 
 include hq hρ hF htrace in
 theorem dirichletHeatLeft_eq_boxIntegral :
@@ -67,7 +67,7 @@ theorem dirichletHeatLeft_eq_boxIntegral :
   have hv := periodicGraph_value_classical_ae (openCoordinateBox_isOpen a b) hd
     (openCoordinateBox_isBounded a b) g p htrace
   have hzero := timeSq_eq_boxTimeIntegral_of_continuous a b g ρ w 3 hq hρ
-    (g.pathL2 p.val.1) (hF.continuous.pow 2) (by
+    (g.pathL2 p.path) (hF.continuous.pow 2) (by
       filter_upwards [hv] with t ht
       filter_upwards [ht] with x hx
       simp only [hx,Real.norm_eq_abs,sq_abs,Pi.pow_apply])
@@ -85,8 +85,9 @@ include hq hρ hF htrace in
 theorem dirichletHeatRight_eq_boxIntegral (ε : ℝ) (W : Set (SpatialCoordinates d))
     (hW : MeasurableSet W)
     (hfields : ∀ᵐ t ∂g.timeMeasure,
-      (p.val.2.1 t =ᵐ[volume.restrict (openCoordinateBox a b)] (fun x => smoothD (1, 0) F (t, x))) ∧
-      (p.val.2.2 t =ᵐ[volume.restrict (openCoordinateBox a b)]
+      (p.derivative t =ᵐ[volume.restrict (openCoordinateBox a b)] (fun x => smoothD (1, 0) F (t,
+        x))) ∧
+      (p.operatorImage t =ᵐ[volume.restrict (openCoordinateBox a b)]
         (fun x => -directionalLap spaceTimeSpatialDirection F (t, x)))) :
     dirichletHeatRight (openCoordinateBox_isOpen a b) hd (openCoordinateBox_isBounded a b)
       g ρ w ε W hW p =
@@ -97,14 +98,14 @@ theorem dirichletHeatRight_eq_boxIntegral (ε : ℝ) (W : Set (SpatialCoordinate
   have hr := periodicGraph_residual_classical_ae (openCoordinateBox_isOpen a b) hd
     (openCoordinateBox_isBounded a b) g p ε hF hfields
   have hres := timeSq_eq_boxTimeIntegral_of_continuous a b g ρ w 0 hq hρ
-    (ε • p.val.2.1+p.val.2.2) ((smooth_oriented_heat_continuous ε hF).pow 2) (by
+    (ε • p.derivative+p.operatorImage) ((smooth_oriented_heat_continuous ε hF).pow 2) (by
       filter_upwards [hr] with t ht
       filter_upwards [ht] with x hx
       simp only [hx,Real.norm_eq_abs,sq_abs,Pi.pow_apply])
   have ho := periodicGraph_observation_classical_ae (openCoordinateBox_isOpen a b) hd
     (openCoordinateBox_isBounded a b) g p W hW htrace
   have hobs := timeSq_eq_boxTimeIntegral_of_indicator a b g ρ w 3 hq hρ W hW
-    ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.val.1))
+    ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.path))
     (hF.continuous.pow 2) (by
       filter_upwards [ho] with t ht
       filter_upwards [ht] with x hx

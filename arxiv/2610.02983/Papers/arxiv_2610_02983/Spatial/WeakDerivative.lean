@@ -17,9 +17,10 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.OperatorMultiplier
-public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Const
+import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-! Spatial weak derivatives on L² classes. Every compactly supported smooth
 scalar test function is admissible; its L² membership and that of its actual

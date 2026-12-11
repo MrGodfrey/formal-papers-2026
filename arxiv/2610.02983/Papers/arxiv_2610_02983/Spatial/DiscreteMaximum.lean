@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Linarith
 
 /-! A finite maximum principle for nonnegative log-convex sequences. -/
 public section

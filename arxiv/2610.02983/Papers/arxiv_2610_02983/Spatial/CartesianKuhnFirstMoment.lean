@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.CartesianKuhnHatSymmetry
-public import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Group.Integral
 
 /-! The actual interior-node hat has zero vector first moment. Compact
 support and continuity supply genuine integrability before cancellation. -/

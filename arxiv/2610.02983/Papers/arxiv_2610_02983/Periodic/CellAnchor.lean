@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Periodic.CellIntegral
-public import Mathlib.Algebra.Field.Periodic
+import Mathlib.Algebra.Field.Periodic
 
 /-! Closed-cell anchors retain the endpoint T before reducing the node modulo N. -/
 public noncomputable section

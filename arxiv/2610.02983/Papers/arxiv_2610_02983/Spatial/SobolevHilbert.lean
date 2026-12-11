@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SobolevTopology
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! The actual weak Sobolev fields with the Hilbert norm given by the sum
 of their L² squares. This is the energy topology, not the scalar H norm. -/

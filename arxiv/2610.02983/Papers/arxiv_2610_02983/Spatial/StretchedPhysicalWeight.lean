@@ -104,8 +104,8 @@ private theorem local_weighted_energy (f : CartesianInteriorIndex G.count → �
     (b : ∀ j, Fin (G.count j)) (r : Fin d)
     (H : ∀ j ≠ r, G.meanWidth (G.cellIndex b) j ≤ Q * G.width j (G.cellIndex b j))
     (hactive : ∀ j ≠ r, 0 < (b j).val)
-    (hσ : ∀ x ∈ simplicialCell (G.cell b (firstOrder r)).points, |w (b, r)| ≤ K * |σ.value x|) :
-    G.conservativeCoefficient (G.cellIndex b) r * (w (b,r)*G.jump f (G.cellIndex b) r)^2 ≤
+    (hσ : ∀ x ∈ simplicialCell (G.cell b (firstOrder r)).points, |w ⟨b, r⟩| ≤ K * |σ.value x|) :
+    G.conservativeCoefficient (G.cellIndex b) r * (w ⟨b, r⟩*G.jump f (G.cellIndex b) r)^2 ≤
       ((Fintype.card (Equiv.Perm (Fin d)) : ℝ)*Q^d*K^2) *
         ∫ x in simplicialCell (G.cell b (firstOrder r)).points,
           |σ.value x|^2 * ‖WeakSobolevJet.field 1 (G.reconstructionJet f) x‖^2 := by
@@ -121,9 +121,9 @@ private theorem local_weighted_energy (f : CartesianInteriorIndex G.count → �
     (σ.integrable_density g).mono_measure
       (G.partition.cell_measure_le_domain (openCoordinateBox_isOpen _ _)
         (openCoordinateBox_convex _ _) (b,firstOrder r))
-  have hpoint : V * (w (b,r)*(D/L))^2 ≤ K^2 * ∫ x in U, |σ.value x|^2 * ‖g x‖^2 := by
+  have hpoint : V * (w ⟨b, r⟩*(D/L))^2 ≤ K^2 * ∫ x in U, |σ.value x|^2 * ‖g x‖^2 := by
     rw [← integral_const_mul]
-    have hle : (∫ _x in U, (w (b,r)*(D/L))^2) ≤
+    have hle : (∫ _x in U, (w ⟨b, r⟩*(D/L))^2) ≤
         ∫ x in U, K^2 * (|σ.value x|^2 * ‖g x‖^2) := by
       apply integral_mono_ae (integrable_const _) (hint.const_mul _)
       filter_upwards [G.leading_gradient f b r, ae_restrict_mem (simplicialCell_measurable
@@ -135,8 +135,8 @@ private theorem local_weighted_energy (f : CartesianInteriorIndex G.count → �
       simpa only [sq_abs, mul_pow, mul_assoc] using hsq
     simpa only [integral_const, measureReal_restrict_apply_univ, smul_eq_mul] using hle
   calc
-    _ ≤ (C*(V/L^2)) * (w (b,r)*D)^2 := mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
-    _ = C*(V*(w (b,r)*(D/L))^2) := by ring
+    _ ≤ (C*(V/L^2)) * (w ⟨b, r⟩*D)^2 := mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
+    _ = C*(V*(w ⟨b, r⟩*(D/L))^2) := by ring
     _ ≤ _ := (mul_le_mul_of_nonneg_left hpoint hC).trans_eq (mul_assoc _ _ _).symm
 
 
@@ -147,7 +147,7 @@ theorem edgeNorm_le_gradient (σ : BoundedMultiplier (volume.restrict G.domain))
     (hwidth : ∀ (b : ∀ j, Fin (G.count j)) (j : Fin d), 0 < (b j).val →
       G.meanWidth (G.cellIndex b) j ≤ Q * G.width j (G.cellIndex b j))
     (hσ : ∀ (b : ∀ j, Fin (G.count j)) (p : Equiv.Perm (Fin d)) (r : Fin d),
-      ∀ x ∈ simplicialCell (G.cell b p).points, |w (b, r)| ≤ K * |σ.value x|)
+      ∀ x ∈ simplicialCell (G.cell b p).points, |w ⟨b, r⟩| ≤ K * |σ.value x|)
     (f : CartesianInteriorIndex G.count → ℝ) :
     G.edgeNorm w f ≤ Real.sqrt ((d:ℝ)*Fintype.card (Equiv.Perm (Fin d))*Q^d*K^2) *
       σ.seminorm (WeakSobolevJet.field 1 (G.reconstructionJet f)) := by
@@ -160,7 +160,7 @@ theorem edgeNorm_le_gradient (σ : BoundedMultiplier (volume.restrict G.domain))
     (pow_nonneg (zero_le_one.trans hQ) _)) (sq_nonneg K)
   have hE (b p) : 0 ≤ E b p := integral_nonneg fun x => mul_nonneg (sq_nonneg _) (sq_nonneg _)
   have hlocal (b : ∀ j, Fin (G.count j)) (r : Fin d) :
-      G.conservativeCoefficient (G.cellIndex b) r * (w (b,r)*G.jump f (G.cellIndex b) r)^2 ≤
+      G.conservativeCoefficient (G.cellIndex b) r * (w ⟨b, r⟩*G.jump f (G.cellIndex b) r)^2 ≤
         C * ∑ p, E b p := by
     by_cases hb : ∀ j ≠ r, 0 < (b j).val
     · apply (G.local_weighted_energy f σ w hK hQ b r
@@ -175,9 +175,9 @@ theorem edgeNorm_le_gradient (σ : BoundedMultiplier (volume.restrict G.domain))
         (openCoordinateBox_convex _ _)
         _ (σ.integrable_density g), Fintype.sum_prod_type]
     rfl
-  have bound : (∑ e : G.Edges, G.conservativeCoefficient (G.cellIndex e.1) e.2 *
-      (w e * G.jump f (G.cellIndex e.1) e.2)^2) ≤ ((d:ℝ)*C) * (σ.seminorm g)^2 := by
-    rw [Fintype.sum_prod_type, ← hsum]
+  have bound : (∑ e : G.Edges, G.conservativeCoefficient (G.cellIndex e.lowerNode) e.axis *
+      (w e * G.jump f (G.cellIndex e.lowerNode) e.axis)^2) ≤ ((d:ℝ)*C) * (σ.seminorm g)^2 := by
+    rw [G.sum_edges, ← hsum]
     calc
       _ ≤ ∑ b, ∑ _r : Fin d, C*∑ p, E b p := sum_le_sum fun b _ => sum_le_sum fun r _ =>
         hlocal b r
@@ -300,7 +300,7 @@ theorem physical_stiffness_defect {L : ℝ} (hL : 0 ≤ L) :
   refine ⟨C*(A*A), mul_nonneg hC (mul_self_nonneg A), ?_⟩
   intro N h hh hmesh G ρ hρ w τ t η hη hm f g
   let S (η' τ' : ℝ) := (ρ.scaled η').multiplier w τ' t
-  let W (η' τ' : ℝ) (e : G.Edges) := (S η' τ').value (G.node (G.cellIndex e.1))
+  let W (η' τ' : ℝ) (e : G.Edges) := (S η' τ').value (G.node (G.cellIndex e.lowerNode))
   have hmax (j) (k : Fin (G.count j)) : G.width j (k.val : ℤ) ≤ h := by
     rw [F.width_nat]
     exact hmesh j k
@@ -321,7 +321,7 @@ theorem physical_stiffness_defect {L : ℝ} (hL : 0 ≤ L) :
     rw [Real.rpow_neg (w.nonneg t)]
     rw [neg_mul, neg_mul, Real.exp_neg, mul_inv_rev, mul_comm]
   have herr := HC N h hmesh (W η τ)
-    (fun e => ρ.scaled_multiplier_pos η w τ t (G.node (G.cellIndex e.1))) f g
+    (fun e => ρ.scaled_multiplier_pos η w τ t (G.node (G.cellIndex e.lowerNode))) f g
   rw [hinv] at herr
   rw [G.reconstruction_gradient_pairing f g]
   apply herr.trans

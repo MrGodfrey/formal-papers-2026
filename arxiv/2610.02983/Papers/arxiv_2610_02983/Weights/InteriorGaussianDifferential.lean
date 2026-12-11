@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Weights.InteriorHeatMatrix
 public import Papers.arxiv_2610_02983.Spatial.SmoothDirectionalEnergy
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Actual Laplacian and gradient-energy derivatives of the Gaussian profile. -/
 public noncomputable section

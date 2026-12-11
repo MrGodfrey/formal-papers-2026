@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Transfer.Weights
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.MeasureTheory.Function.Floor
+import Mathlib.MeasureTheory.Function.Floor
 
 /-! Exact integration of the existing two half-open periodic extensions. -/
 public noncomputable section

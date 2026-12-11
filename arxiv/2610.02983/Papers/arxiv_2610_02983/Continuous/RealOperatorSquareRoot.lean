@@ -17,9 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
-public import Mathlib.Analysis.InnerProductSpace.Rayleigh
-public import Mathlib.Topology.Order.MonotoneConvergence
-public import Mathlib.Topology.MetricSpace.Cauchy
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import Mathlib.Topology.Order.MonotoneConvergence
+import Mathlib.Topology.MetricSpace.Cauchy
 /-! A norm-convergent real Banach algebra iteration constructs positive square roots
 on arbitrary real Hilbert spaces, without a complex functional-calculus assumption. -/
 public noncomputable section

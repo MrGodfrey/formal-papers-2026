@@ -17,7 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.AllowedWeight
-public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Spatial derivatives of the actual exponential weights

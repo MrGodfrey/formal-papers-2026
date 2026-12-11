@@ -18,6 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivative
 public import Papers.arxiv_2610_02983.Spatial.MultiplierContinuity
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 /-! Multiplication of actual weak derivatives by a bounded smooth spatial
 weight. Smoothness is required only on the open domain, not on all of space. -/

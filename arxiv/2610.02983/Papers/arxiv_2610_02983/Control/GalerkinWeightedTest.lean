@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Control.GalerkinNumericalData
 public import Papers.arxiv_2610_02983.Weights.TemporalMultiplier
-public import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! The actual weighted Galerkin test is Pi_X(sigma² z), equivalently F*F
 for F=sigma times the inclusion. This includes its true time derivative. -/

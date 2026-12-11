@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivative
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.FDeriv.Prod
-public import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 /-! Actual compactly supported product tests and their genuine derivative
 in the interval coordinate. -/

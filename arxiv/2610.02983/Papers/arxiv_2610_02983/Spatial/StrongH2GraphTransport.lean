@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Spatial.GraphShearHessianTransport
 public import Papers.arxiv_2610_02983.Spatial.SpatialTestAllOrders
-public import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Analysis.Normed.Operator.Banach
 /-! Actual graph pullback is continuous in the full H² graph topology.
 Closed graph is used only for this fixed map, after genuine H² preservation. -/
 public noncomputable section

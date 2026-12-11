@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplicialNeighbors
-public import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Data.Finset.Lattice.Fold
 
 /-! A single positive weight at each geometric vertex, from neighboring cell weights. -/
 public noncomputable section

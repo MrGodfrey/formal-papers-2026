@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.FiniteCartesianKuhnCover
-public import Mathlib.Order.Preorder.Finite
+import Mathlib.Order.Preorder.Finite
 
 /-! Actual interior separation of the Cartesian Kuhn cells. -/
 public noncomputable section

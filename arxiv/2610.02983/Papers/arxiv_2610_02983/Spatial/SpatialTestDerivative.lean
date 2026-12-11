@@ -17,7 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivativeUnique
-public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 /-! Differentiating an actual compactly supported smooth test retains its
 support. The two classical test derivatives commute as actual L² classes. -/

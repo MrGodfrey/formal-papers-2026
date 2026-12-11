@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.L2BoundedMultiplierLimit
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivativeStrongLimit
 public import Papers.arxiv_2610_02983.Spatial.StrongMollifierLimit
-public import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-! The actual scalar C¹ chain rule for full-space weak L² derivatives.
 The proof uses the original mollifications and genuine strong L² limits. -/

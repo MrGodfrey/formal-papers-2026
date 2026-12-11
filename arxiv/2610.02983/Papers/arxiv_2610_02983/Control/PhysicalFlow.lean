@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.PhysicalLemma
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! Actual terminal-to-initial and terminal-to-observation maps of the
 physical adjoint scheme. Auxiliary foundations for the HUM construction. -/

@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.CoordinateReflection
 public import Mathlib.Analysis.Convolution
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-! Genuine convolution vanishes on a reflecting plane under local oddness and an even kernel. -/
 public noncomputable section

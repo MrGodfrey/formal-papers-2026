@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Weights.TemporalDerivatives
 public import Papers.arxiv_2610_02983.Spatial.WeightedTime
-public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-! The temporal perturbation in Lemma 3.1 as a genuine Bochner L² estimate.
 Both sides are proved measurable and square integrable before comparing norms.

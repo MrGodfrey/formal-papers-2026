@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.ConformingHeatControl
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! Pointwise parabolic scaling in Remarks 7.1 and 7.3 of the public first version. -/
 

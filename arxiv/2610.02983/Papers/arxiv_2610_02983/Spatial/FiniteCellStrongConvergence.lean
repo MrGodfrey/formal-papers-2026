@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.FiniteCellApproximation
 public import Papers.arxiv_2610_02983.Spatial.DenseReconstructionConvergence
-public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.Topology.UniformSpace.HeineCantor
 
 /-! Actual cell averages converge strongly when their diameter and uncovered measure vanish. -/
 public noncomputable section

@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.L2Pairing
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivativeUnique
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-! The actual vector-valued weak time derivative is a closed relation on
 Bochner L² classes, with uniqueness. No pointwise derivative is postulated. -/

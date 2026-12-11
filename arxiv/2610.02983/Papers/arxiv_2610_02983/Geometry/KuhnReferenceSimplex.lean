@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.AffineSimplex
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.LinearAlgebra.Matrix.Block
 
 /-! The genuine reference Kuhn simplex, with vertices 0, e₀, e₀+e₁, ... .
 An actual unit upper triangular map constructs its affine independence. -/

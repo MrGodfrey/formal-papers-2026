@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.PhysicalFiniteSpace
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Comp
-public import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 /-! Continuous diagonal families on the actual finite physical Hilbert space. -/
 public noncomputable section

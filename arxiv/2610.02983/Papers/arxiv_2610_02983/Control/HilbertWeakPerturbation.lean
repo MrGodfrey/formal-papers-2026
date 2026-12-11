@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 /-! A strong zero perturbation preserves genuine Hilbert weak limits. -/
 public noncomputable section

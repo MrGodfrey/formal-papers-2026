@@ -17,8 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.TimeInterval
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-! Vector-valued L² testing uses actual scalar test functions. It is a
 continuous Hilbert pairing, so weak derivative identities pass to limits. -/

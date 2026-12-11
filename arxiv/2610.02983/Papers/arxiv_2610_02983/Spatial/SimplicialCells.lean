@@ -17,10 +17,10 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.PiecewiseAffinePartition
-public import Mathlib.Analysis.Convex.Measure
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.Analysis.Convex.Measure
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 /-! Actual convex hull cells from finite vertex arrays. Affine independence
 and mesh quality are separate geometric properties; none are inferred here. -/

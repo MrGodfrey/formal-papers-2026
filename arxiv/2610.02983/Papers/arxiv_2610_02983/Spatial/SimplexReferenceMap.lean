@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.AffineSimplexShapeInverse
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 /-! A genuine affine change between any two full-dimensional simplices. -/
 public noncomputable section

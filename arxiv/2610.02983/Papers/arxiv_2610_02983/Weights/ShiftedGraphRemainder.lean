@@ -87,11 +87,11 @@ theorem weighted_shift_graph_remainder_uniform (m : ℕ) (hm : 0 < m)
         L₀ ≤ L → |τ| ≤ τStar → ∀ p q : b.PeriodicGraph g,
         let M := ρ.timeMap g w τ h.aestronglyMeasurable
         let μ := h.shiftMultiplier m L hLpos
-        let B := (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.val.1))).toLp
-          (fun t => ρ.logDerivativeAction h τ t (g.pathL2 q.val.1 t))
-        g.pathL2 q.val.1 = M (g.pathL2 p.val.1) → q.val.2.1 = B + M p.val.2.1 →
-          ‖M p.val.2.1‖ + ‖M p.val.2.2‖ + ‖μ.map (M (g.pathL2 p.val.1))‖ ≤
-            30*(‖M (b.evolution g s μ p)‖ + ‖q.val.2.2 - M p.val.2.2‖) := by
+        let B := (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.path))).toLp
+          (fun t => ρ.logDerivativeAction h τ t (g.pathL2 q.path t))
+        g.pathL2 q.path = M (g.pathL2 p.path) → q.derivative = B + M p.derivative →
+          ‖M p.derivative‖ + ‖M p.operatorImage‖ + ‖μ.map (M (g.pathL2 p.path))‖ ≤
+            30*(‖M (b.evolution g s μ p)‖ + ‖q.operatorImage - M p.operatorImage‖) := by
   have hshift := continuous_shift_margin_uniform m hm (4*m*β)
   let L₁ := hshift.choose
   have hL₁ := hshift.choose_spec.1
@@ -103,13 +103,13 @@ theorem weighted_shift_graph_remainder_uniform (m : ℕ) (hm : 0 < m)
   have hsmall := hsmallness.choose_spec.2
   refine ⟨max L₁ L₂,hL₁.trans (le_max_left _ _),?_⟩
   intro g s w h L τ hLpos hL hτ p q M μ B hv hd
-  let R := q.val.2.2 - M p.val.2.2
+  let R := q.operatorImage - M p.operatorImage
   let F := M (b.evolution g s μ p)
-  have hB : ‖B‖ ≤ (1/24)*‖μ.map (g.pathL2 q.val.1)‖ :=
+  have hB : ‖B‖ ≤ (1/24)*‖μ.map (g.pathL2 q.path)‖ :=
     hsmall g w h L τ hLpos ((le_max_right _ _).trans hL) hτ _
   have hs : |s.sign| = 1 := by cases s <;> norm_num [Orientation.sign]
-  have hcomm := ρ.timeMap_commute_multiplier g w τ h.aestronglyMeasurable μ (g.pathL2 p.val.1)
-  change M (μ.map (g.pathL2 p.val.1)) = μ.map (M (g.pathL2 p.val.1)) at hcomm
+  have hcomm := ρ.timeMap_commute_multiplier g w τ h.aestronglyMeasurable μ (g.pathL2 p.path)
+  change M (μ.map (g.pathL2 p.path)) = μ.map (M (g.pathL2 p.path)) at hcomm
   have he : b.evolution g s μ q = F + R + s.sign • B :=
     b.weighted_evolution_identity g s μ M p q B hv hd hcomm
   have heN : ‖b.evolution g s μ q‖ ≤ ‖F‖ + ‖R‖ + ‖B‖ := by
@@ -123,24 +123,25 @@ theorem weighted_shift_graph_remainder_uniform (m : ℕ) (hm : 0 < m)
     linarith
   have hg0 := b.shifted_periodic_graph_sq g s h hm hLpos zero_lt_one w.lower q
   simp only [one_pow,mul_one] at hg0
-  have hr : ‖q.val.2.1‖^2+‖q.val.2.2‖^2+‖μ.map (g.pathL2 q.val.1)‖^2 ≤
+  have hr : ‖q.derivative‖^2+‖q.operatorImage‖^2+‖μ.map (g.pathL2 q.path)‖^2 ≤
       2*‖b.evolution g s μ q‖^2 := by
-    change ‖q.val.2.1‖^2+‖q.val.2.2‖^2+(1-(2*m:ℝ)*β/L^(2*m))*‖μ.map (g.pathL2 q.val.1)‖^2 ≤ _ at hg0
-    nlinarith [mul_le_mul_of_nonneg_right hratio (sq_nonneg ‖μ.map (g.pathL2 q.val.1)‖),
-      sq_nonneg ‖q.val.2.1‖,sq_nonneg ‖q.val.2.2‖]
-  have hG : ‖q.val.2.1‖ + ‖q.val.2.2‖ + ‖μ.map (g.pathL2 q.val.1)‖ ≤
+    change ‖q.derivative‖^2+‖q.operatorImage‖^2+(1-(2*m:ℝ)*β/L^(2*m))*‖μ.map (g.pathL2 q.path)‖^2 ≤
+      _ at hg0
+    nlinarith [mul_le_mul_of_nonneg_right hratio (sq_nonneg ‖μ.map (g.pathL2 q.path)‖),
+      sq_nonneg ‖q.derivative‖,sq_nonneg ‖q.operatorImage‖]
+  have hG : ‖q.derivative‖ + ‖q.operatorImage‖ + ‖μ.map (g.pathL2 q.path)‖ ≤
       12*‖b.evolution g s μ q‖ := shifted_sum_of_squares_bound (norm_nonneg _) hr
-  have hD : ‖M p.val.2.1‖ ≤ ‖q.val.2.1‖ + ‖B‖ := by
-    have hid : M p.val.2.1 = q.val.2.1 - B := by rw [hd]; abel
+  have hD : ‖M p.derivative‖ ≤ ‖q.derivative‖ + ‖B‖ := by
+    have hid : M p.derivative = q.derivative - B := by rw [hd]; abel
     rw [hid]
     exact norm_sub_le _ _
-  have hA : ‖M p.val.2.2‖ ≤ ‖q.val.2.2‖ + ‖R‖ := by
-    have hid : M p.val.2.2 = q.val.2.2 - R := by dsimp [R]; abel
+  have hA : ‖M p.operatorImage‖ ≤ ‖q.operatorImage‖ + ‖R‖ := by
+    have hid : M p.operatorImage = q.operatorImage - R := by dsimp [R]; abel
     rw [hid]
     exact norm_sub_le _ _
   rw [← hv]
   change _ ≤ 30*(‖F‖+‖R‖)
-  linarith [norm_nonneg q.val.2.1,norm_nonneg q.val.2.2,norm_nonneg F,norm_nonneg R]
+  linarith [norm_nonneg q.derivative,norm_nonneg q.operatorImage,norm_nonneg F,norm_nonneg R]
 
 end CoerciveForm
 end Papers.arxiv_2610_02983

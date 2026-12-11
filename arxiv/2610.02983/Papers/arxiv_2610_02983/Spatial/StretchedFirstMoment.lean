@@ -326,7 +326,10 @@ private theorem first_moment_from_contrast (i : CartesianInteriorIndex G.count) 
     _ ≤ ∑ p, ∑ k, ∑ l, B := (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun p _ =>
       (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun k _ =>
         (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => hlocal p k l)))
-    _ = _ := by simp [nsmul_eq_mul]; ring
+    _ = _ := by
+      simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add,
+          Nat.cast_one]
+      ring
 
 end TensorGrid
 

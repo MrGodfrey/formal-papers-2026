@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.SubdomainRestriction
 public import Papers.arxiv_2610_02983.Spatial.LipschitzWeakDerivative
 public import Papers.arxiv_2610_02983.Spatial.FirstOrderSobolevJet
-public import Mathlib.Analysis.Calculus.FDeriv.Affine
+import Mathlib.Analysis.Calculus.FDeriv.Affine
 
 /-! The genuine weak gradient of an affine L² representative is its
 actual affine derivative. This applies to every weak H¹ state locally. -/

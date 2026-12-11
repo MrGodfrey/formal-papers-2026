@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.RealL2Integral
-public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
-public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Integral.Prod
 
 /-! Fatou passage for actual scalar L² energies and pairwise differences.

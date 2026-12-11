@@ -59,12 +59,12 @@ theorem humOperator_bijective (O : X →L[ℝ] U) (ε : ℝ) (hε : 0 < ε) :
 theorem hum_optimality (R : X →L[ℝ] X) (O : X →L[ℝ] U) (ε : ℝ) (hε : 0 < ε) (y : X) :
     ∃! z : X, ∀ v : X, inner ℝ (O z) (O v)+ε^2*inner ℝ z v = inner ℝ y (R v) := by
   have hb := humOperator_bijective O ε hε
-  obtain ⟨z,hz⟩ := hb.2 (R.adjoint y)
+  obtain ⟨z,hz⟩ := hb.surjective (R.adjoint y)
   have he (v : X) : inner ℝ (O z) (O v)+ε^2*inner ℝ z v = inner ℝ y (R v) := by
     rw [← humOperator_pairing,hz,R.adjoint_inner_left]
   refine ⟨z,he,?_⟩
   intro w hw
-  apply hb.1
+  apply hb.injective
   apply ext_inner_right ℝ
   intro v
   rw [humOperator_pairing,humOperator_pairing,hw,he]

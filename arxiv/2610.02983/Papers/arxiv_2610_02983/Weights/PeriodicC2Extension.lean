@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Weights.PeriodicPrimitive
-public import Mathlib.Analysis.Calculus.TangentCone.Real
+import Mathlib.Analysis.Calculus.TangentCone.Real
 
 /-! A genuine C² periodic extension from closed-interval data with matching derivatives. -/
 public noncomputable section

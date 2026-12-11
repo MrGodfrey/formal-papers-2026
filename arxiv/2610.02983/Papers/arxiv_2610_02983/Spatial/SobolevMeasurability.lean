@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.GraphMeasurability
 public import Papers.arxiv_2610_02983.Continuous.SobolevGraph
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! Genuine graph measurability of the full weak Sobolev jet, inferred from
 its scalar L² value. This does not assume a bounded inverse in the L² norm. -/

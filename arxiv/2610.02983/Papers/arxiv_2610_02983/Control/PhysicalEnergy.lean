@@ -17,9 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.PhysicalDuality
-public import Mathlib.Order.Fin.Basic
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Order.Fin.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Real.Sqrt
 
 /-! Physical-time energy bounds uniform in the number of nodes and the
 spatial dimension. No periodic endpoint condition is used. -/

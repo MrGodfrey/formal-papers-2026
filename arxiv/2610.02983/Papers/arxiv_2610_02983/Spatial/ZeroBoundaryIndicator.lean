@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.PiecewiseSmoothContraction
-public import Mathlib.Analysis.Convex.Measure
+import Mathlib.Analysis.Convex.Measure
 
 /-! The true zero extension of a smooth boundary-zero function is Lipschitz
 and C1 away from the actual boundary, which is null on a convex domain. -/

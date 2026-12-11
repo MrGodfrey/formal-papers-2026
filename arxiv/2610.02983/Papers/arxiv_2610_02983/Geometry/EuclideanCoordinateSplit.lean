@@ -17,9 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SobolevJet
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-public import Mathlib.MeasureTheory.Constructions.Pi
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-! Split any Euclidean coordinate into the interval factor. Both the
 actual continuous linear equivalence and its exact volume preservation

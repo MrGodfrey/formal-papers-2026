@@ -18,9 +18,9 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.DiscreteMaximum
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! A finite interpolation maximum principle. It is applied below only to
 norms of actual weak derivative components after the analytic neighbor bound. -/

@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Control.PhysicalQClass
 public import Papers.arxiv_2610_02983.Weights.IntervalQClass
-public import Mathlib.Analysis.Calculus.TangentCone.Real
-public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.TangentCone.Real
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! The actual physical weight satisfies the original interval class,
    including both derivative traces. -/

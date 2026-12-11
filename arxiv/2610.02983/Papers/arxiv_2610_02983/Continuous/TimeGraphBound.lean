@@ -31,15 +31,15 @@ variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [Complet
 theorem time_state_bound {g : TimeGrid} (s : Orientation) (r α : ℝ)
     (hα : ∀ x : b.domain, α * ‖(x : H)‖ ^ 2 ≤ inner ℝ (x : H) (b.operator x))
     (p : b.PeriodicGraph g) :
-    (α+r) * ‖g.pathL2 p.val.1‖ ≤ ‖b.evolution g s (g.constantMultiplier r) p‖ := by
-  let v := g.pathL2 p.val.1
+    (α+r) * ‖g.pathL2 p.path‖ ≤ ‖b.evolution g s (g.constantMultiplier r) p‖ := by
+  let v := g.pathL2 p.path
   let f := b.evolution g s (g.constantMultiplier r) p
   have hpos := b.time_graph_positive α hα p
-  have he : inner ℝ v f = inner ℝ v p.val.2.2 + r * ‖v‖^2 := by
+  have he : inner ℝ v f = inner ℝ v p.operatorImage + r * ‖v‖^2 := by
     dsimp only [f]
     rw [b.evolution_constant, inner_add_right, inner_add_right, real_inner_smul_right,
       real_inner_smul_right, real_inner_self_eq_norm_sq]
-    have hz : inner ℝ v p.val.2.1 = 0 := by
+    have hz : inner ℝ v p.derivative = 0 := by
       rw [real_inner_comm]
       exact b.periodic_time_inner_zero p
     rw [hz, mul_zero, zero_add]
@@ -53,23 +53,23 @@ theorem time_state_bound {g : TimeGrid} (s : Orientation) (r α : ℝ)
     exact (mul_le_mul_iff_left₀ hv).mp hh
 
 theorem periodic_trace_bound {g : TimeGrid} (p : b.PeriodicGraph g) :
-    ‖p.val.1‖ ≤ (Real.sqrt g.period / g.period) * ‖g.pathL2 p.val.1‖ +
-      Real.sqrt g.period * ‖p.val.2.1‖ := by
+    ‖p.path‖ ≤ (Real.sqrt g.period / g.period) * ‖g.pathL2 p.path‖ +
+      Real.sqrt g.period * ‖p.derivative‖ := by
   have hT := g.period_pos
   apply (ContinuousMap.norm_le _ (by positivity)).mpr
   intro t
   have hb := p.toTrajectory.weak_derivative.trace_bound p.toTrajectory.continuous
     p.toTrajectory.derivative_L2 t.property
   have hv : (g.memLp_of_continuousOn p.toTrajectory.continuous).toLp p.toTrajectory.value =
-      g.pathL2 p.val.1 := by
+      g.pathL2 p.path := by
     apply Lp.ext
     exact (g.memLp_of_continuousOn p.toTrajectory.continuous).coeFn_toLp.trans
-      (g.pathL2_ae p.val.1).symm
-  have hd : p.toTrajectory.derivative_L2.toLp p.toTrajectory.derivative = p.val.2.1 := by
+      (g.pathL2_ae p.path).symm
+  have hd : p.toTrajectory.derivative_L2.toLp p.toTrajectory.derivative = p.derivative := by
     apply Lp.ext
     exact p.toTrajectory.derivative_L2.coeFn_toLp
   rw [hv, hd] at hb
-  change ‖g.clampPath p.val.1 t‖ ≤ _ at hb
+  change ‖g.clampPath p.path t‖ ≤ _ at hb
   rw [g.clampPath_on _ _ t.property] at hb
   exact hb
 
@@ -87,21 +87,21 @@ theorem regularTimeCore_norm_bound (g : TimeGrid) (s : Orientation) (r : ℝ) (h
   let F := ‖b.evolution g s (g.constantMultiplier r) p‖
   have hF : 0 ≤ F := norm_nonneg _
   have hg := b.regularTimeCore_graph_sq s r hr p hp
-  have hd : ‖p.val.2.1‖ ≤ F := by
+  have hd : ‖p.derivative‖ ≤ F := by
     dsimp [F]
-    nlinarith [sq_nonneg ‖p.val.2.2‖, mul_nonneg (sq_nonneg r) (sq_nonneg ‖g.pathL2 p.val.1‖),
-      norm_nonneg p.val.2.1, hF]
-  have ha : ‖p.val.2.2‖ ≤ F := by
+    nlinarith [sq_nonneg ‖p.operatorImage‖, mul_nonneg (sq_nonneg r) (sq_nonneg ‖g.pathL2 p.path‖),
+      norm_nonneg p.derivative, hF]
+  have ha : ‖p.operatorImage‖ ≤ F := by
     dsimp [F]
-    nlinarith [sq_nonneg ‖p.val.2.1‖, mul_nonneg (sq_nonneg r) (sq_nonneg ‖g.pathL2 p.val.1‖),
-      norm_nonneg p.val.2.2, hF]
-  have hv : ‖g.pathL2 p.val.1‖ ≤ α⁻¹ * F := by
+    nlinarith [sq_nonneg ‖p.derivative‖, mul_nonneg (sq_nonneg r) (sq_nonneg ‖g.pathL2 p.path‖),
+      norm_nonneg p.operatorImage, hF]
+  have hv : ‖g.pathL2 p.path‖ ≤ α⁻¹ * F := by
     have hb := b.time_state_bound s r α hα p
-    have hvn := norm_nonneg (g.pathL2 p.val.1)
-    have hh : α * ‖g.pathL2 p.val.1‖ ≤ F := by nlinarith [mul_nonneg hr hvn]
+    have hvn := norm_nonneg (g.pathL2 p.path)
+    have hh : α * ‖g.pathL2 p.path‖ ≤ F := by nlinarith [mul_nonneg hr hvn]
     exact (le_inv_mul_iff₀ hαpos).mpr hh
   have ht := b.periodic_trace_bound p
-  have ht' : ‖p.val.1‖ ≤ C*F := by
+  have ht' : ‖p.path‖ ≤ C*F := by
     have h₁ := mul_le_mul_of_nonneg_left hv (by positivity : 0 ≤ Real.sqrt g.period / g.period)
     have h₂ := mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg g.period)
     dsimp [C]
@@ -111,7 +111,7 @@ theorem regularTimeCore_norm_bound (g : TimeGrid) (s : Orientation) (r : ℝ) (h
     dsimp [C]
     linarith
   have hFC : F ≤ C*F := by nlinarith
-  change max ‖p.val.1‖ (max ‖p.val.2.1‖ ‖p.val.2.2‖) ≤ C*F
+  change max ‖p.path‖ (max ‖p.derivative‖ ‖p.operatorImage‖) ≤ C*F
   exact max_le ht' (max_le (hd.trans hFC) (ha.trans hFC))
 
 end Papers.arxiv_2610_02983.CoerciveForm

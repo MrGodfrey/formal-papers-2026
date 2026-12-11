@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.ConvolutionL2
-public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 /-! Integration by parts on the genuine smooth convolutions of a weak
 derivative chain. Compact support of the original state is not required. -/

@@ -41,14 +41,6 @@ theorem SpatialTest.sobolevJet_derivative (φ : SpatialTest S) (i : Fin d) :
   rw [hx,hy,hz]
   rfl
 
-theorem derivativeComponent_norm_le {k : ℕ} {ν : Measure (SpatialCoordinates d)}
-    (α : Sym (Fin d) k) (u : Lp (DerivativeFiber d k) 2 ν) :
-    ‖derivativeComponent α u‖ ≤ ‖u‖ := by
-  apply Lp.norm_le_norm_of_ae_le
-  filter_upwards [derivativeComponent_ae α u] with x hx
-  rw [hx]
-  exact PiLp.norm_apply_le (u x) α
-
 theorem dirichlet_poincare (hS : IsOpen S) (i : Fin d) {R : ℝ} (hR0 : 0 ≤ R)
     (hR : ∀ x ∈ S, |x i| ≤ R) (u : WeakSobolevJet d 1 (volume.restrict S) S)
     (hu : u ∈ dirichletJetSpace S) :

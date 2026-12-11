@@ -18,7 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.ClosedCoordinateFaces
 public import Papers.arxiv_2610_02983.Spatial.SmoothDirectionalCalculus
-public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-! The actual Euclidean divergence theorem on coordinate boxes.
 Face integrals use the standard coordinate parametrizations and Lebesgue measure. -/

@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.EuclideanCoordinateSplit
 public import Papers.arxiv_2610_02983.Spatial.AffineWeakTransport
-public import Mathlib.MeasureTheory.Group.Measure
-public import Mathlib.MeasureTheory.Group.Prod
+import Mathlib.MeasureTheory.Group.Measure
+import Mathlib.MeasureTheory.Group.Prod
 
 /-! Arbitrarily located coordinate boxes, with their actual product chart and
 restricted Lebesgue measures. No coordinate side is normalized by scaling. -/

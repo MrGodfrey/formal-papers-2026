@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeakProduct
 public import Papers.arxiv_2610_02983.Weights.CoordinateDerivatives
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! The weak product rule specialized to the very same allowed exponential
 multiplier used by the transfer norms. Only the fixed profile derivative
@@ -78,7 +79,7 @@ theorem weightDirectionalMultiplier_value (w : TimeWeight) (τ t : ℝ) :
     (w.q t)).exp.const_mul (w.q t^τ)
   change HasFDerivAt (ρ.multiplier w τ t).value _ x at hd
   rw [hd.fderiv]
-  simp [weightDirectionalMultiplier, multiplier]
+  simp only [weightDirectionalMultiplier, multiplier, smul_apply, smul_eq_mul]
   ring
 
 omit [IsFiniteMeasureOnCompacts ν] in

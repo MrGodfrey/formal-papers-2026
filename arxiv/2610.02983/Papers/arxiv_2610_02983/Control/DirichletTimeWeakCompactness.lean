@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Control.TimeReconstructionEstimates
 public import Papers.arxiv_2610_02983.Spatial.DirichletForm
 public import Papers.arxiv_2610_02983.Spatial.HilbertWeakSubsequence
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! Actual H¹₀-valued Bochner reconstructions and weak compactness,
    with both spatial fields retained. -/

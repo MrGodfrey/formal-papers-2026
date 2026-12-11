@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Continuous.VariableTimeEnergy
 public import Papers.arxiv_2610_02983.Continuous.VariablePeriodicExistence
 public import Papers.arxiv_2610_02983.Weights.TemporalDerivatives
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-! The actual paper coefficient μ=(Lq)^(2m): its time graph estimate uses
 the already proved derivative ratio and retains q_c and T uniformity. -/
@@ -107,8 +108,8 @@ variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [Complet
 theorem shifted_periodic_graph_sq {w : TimeWeight} {β : ℝ} (h : TimeWeightRegularity w g β)
     {m : ℕ} (hm : 0 < m) {L qc : ℝ} (hL : 0 < L) (hqc : 0 < qc)
     (hlower : ∀ t, qc ≤ w.q t) (p : b.PeriodicGraph g) :
-    ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 +
-      (1-(2*m : ℝ)*β/(L^(2*m)*qc^(2*m-1))) * ‖(h.shiftMultiplier m L hL).map (g.pathL2 p.val.1)‖^2 ≤
+    ‖p.derivative‖^2 + ‖p.operatorImage‖^2 +
+      (1-(2*m : ℝ)*β/(L^(2*m)*qc^(2*m-1))) * ‖(h.shiftMultiplier m L hL).map (g.pathL2 p.path)‖^2 ≤
       ‖b.evolution g s (h.shiftMultiplier m L hL) p‖^2 :=
   b.variable_periodic_graph_sq g s (h.shiftMultiplier m L hL)
     (Filter.Eventually.of_forall (h.shiftMultiplier_nonneg m L hL))
@@ -122,7 +123,8 @@ theorem shifted_periodic_wellposed {w : TimeWeight} {β : ℝ} (h : TimeWeightRe
     (hsmall : (2 * m : ℝ) * β / (L ^ (2 * m) * qc ^ (2 * m - 1)) ≤ 1 / 2)
     (f : Lp H 2 g.timeMeasure) :
     ∃! p : b.PeriodicGraph g, b.evolution g s (h.shiftMultiplier m L hL) p = f ∧
-      ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + ‖(h.shiftMultiplier m L hL).map (g.pathL2 p.val.1)‖^2 ≤
+      ‖p.derivative‖^2 + ‖p.operatorImage‖^2 +
+        ‖(h.shiftMultiplier m L hL).map (g.pathL2 p.path)‖^2 ≤
         2*‖f‖^2 := by
   obtain ⟨p, hp, huniq⟩ := b.existsUnique_variable_periodic g s (h.shiftMultiplier m L hL)
     (Filter.Eventually.of_forall (h.shiftMultiplier_nonneg m L hL)) f
@@ -130,7 +132,7 @@ theorem shifted_periodic_wellposed {w : TimeWeight} {β : ℝ} (h : TimeWeightRe
   have he := b.shifted_periodic_graph_sq g s h hm hL hqc hlower p
   rw [hp] at he
   have hh := mul_le_mul_of_nonneg_right hsmall (sq_nonneg ‖(h.shiftMultiplier m L hL).map
-      (g.pathL2 p.val.1)‖)
-  nlinarith [sq_nonneg ‖p.val.2.1‖, sq_nonneg ‖p.val.2.2‖]
+      (g.pathL2 p.path)‖)
+  nlinarith [sq_nonneg ‖p.derivative‖, sq_nonneg ‖p.operatorImage‖]
 
 end Papers.arxiv_2610_02983.CoerciveForm

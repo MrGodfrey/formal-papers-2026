@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.ConformingTransferData
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-! Actual consistent-mass Galerkin stiffness on every finite conforming L2
 subspace. Symmetry, positivity and the zero stiffness defect are conclusions. -/

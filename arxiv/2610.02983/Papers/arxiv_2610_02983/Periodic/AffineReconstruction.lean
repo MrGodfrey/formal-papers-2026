@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Continuous.EulerTimeEmbedding
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeProduct
 public import Papers.arxiv_2610_02983.Periodic.CellAnchor
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! The genuine periodic affine interpolant of every H-valued grid state.
 It is constructed as a Bochner primitive. Cell formulas, endpoint traces and

@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.FiniteCellApproximation
 public import Papers.arxiv_2610_02983.Spatial.CartesianCellControlSupport
-public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 
 /-! Quantitative approximation by the original Cartesian cell averages,
    with the true boundary strip. -/

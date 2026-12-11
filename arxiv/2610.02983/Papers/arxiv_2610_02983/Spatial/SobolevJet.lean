@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivative
 public import Papers.arxiv_2610_02983.Spatial.ExpressionTimeNorm
-public import Mathlib.Data.Fintype.Vector
+import Mathlib.Data.Fintype.Vector
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
 /-!
@@ -54,6 +54,14 @@ theorem derivativeComponent_ae {d k : ℕ} {ν : Measure (SpatialCoordinates d)}
     (α : Sym (Fin d) k) (u : Lp (DerivativeFiber d k) 2 ν) :
     derivativeComponent α u =ᵐ[ν] (fun x => u x α) :=
   OperatorMultiplier.const_map_ae (EuclideanSpace.proj α) u
+
+theorem derivativeComponent_norm_le {d k : ℕ} {ν : Measure (SpatialCoordinates d)}
+    (α : Sym (Fin d) k) (u : Lp (DerivativeFiber d k) 2 ν) :
+    ‖derivativeComponent α u‖ ≤ ‖u‖ := by
+  apply Lp.norm_le_norm_of_ae_le
+  filter_upwards [derivativeComponent_ae α u] with x hx
+  rw [hx]
+  exact PiLp.norm_apply_le (u x) α
 
 /-- All orders up to m linked by the actual weak derivative identity. -/
 @[expose]

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.CartesianDiagonalTest
-public import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-! Actual continuous diagonal operators on the full finite nodal space.
 The coefficient map is continuous linear, so coordinate derivatives give

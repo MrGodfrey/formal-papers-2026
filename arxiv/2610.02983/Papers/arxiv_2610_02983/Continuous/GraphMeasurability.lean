@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.RegularTimeCore
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! Measurability of the actual closed operator graph. A domain-valued path
 need only be strongly measurable as an H-valued path. -/

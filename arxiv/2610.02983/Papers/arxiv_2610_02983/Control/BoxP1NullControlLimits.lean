@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.P1ControlRefinement
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 public noncomputable section
 

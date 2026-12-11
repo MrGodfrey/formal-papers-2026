@@ -58,7 +58,7 @@ heat estimate. -/
 @[expose]
 def dirichletIntervalHeatLeft
     (p : (boundedDirichletOriginalForm hS hd hb).model.PeriodicGraph g) : ℝ :=
-  timeSq g q 3 (fun t => (ρ.expMultiplier (q t)).seminorm) (g.pathL2 p.val.1)+
+  timeSq g q 3 (fun t => (ρ.expMultiplier (q t)).seminorm) (g.pathL2 p.path)+
     timeSq g q 1 (fun t => (ρ.expMultiplier (q t)).seminorm)
       (dirichletPeriodicGradient hS hd hb g p)
 
@@ -67,15 +67,15 @@ heat estimate. -/
 @[expose]
 def dirichletIntervalHeatRight (ε : ℝ) (W : Set (SpatialCoordinates d)) (hW : MeasurableSet W)
     (p : (boundedDirichletOriginalForm hS hd hb).model.PeriodicGraph g) : ℝ :=
-  timeSq g q 0 (fun t => (ρ.expMultiplier (q t)).seminorm) (ε • p.val.2.1+p.val.2.2)+
+  timeSq g q 0 (fun t => (ρ.expMultiplier (q t)).seminorm) (ε • p.derivative+p.operatorImage)+
     timeSq g q 3 (fun t => (ρ.expMultiplier (q t)).seminorm)
-      ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.val.1))
+      ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.path))
 
 theorem dirichletHeatLeft_eq_interval (w : TimeWeight) (he : EqOn w.q q (Icc 0 g.period))
     (p : (boundedDirichletOriginalForm hS hd hb).model.PeriodicGraph g) :
     dirichletHeatLeft hS hd hb g ρ w p=dirichletIntervalHeatLeft hS hd hb g ρ q p := by
   exact congrArg₂ (fun x y : ℝ => x+y)
-    (ρ.timeSq_eq_exp_of_eqOn (E := ℝ) g w q he 3 (g.pathL2 p.val.1))
+    (ρ.timeSq_eq_exp_of_eqOn (E := ℝ) g w q he 3 (g.pathL2 p.path))
     (ρ.timeSq_eq_exp_of_eqOn (E := DerivativeFiber d 1) g w q he 1
       (dirichletPeriodicGradient hS hd hb g p))
 
@@ -84,9 +84,9 @@ theorem dirichletHeatRight_eq_interval (w : TimeWeight) (he : EqOn w.q q (Icc 0 
     (p : (boundedDirichletOriginalForm hS hd hb).model.PeriodicGraph g) :
     dirichletHeatRight hS hd hb g ρ w ε W hW p=
       dirichletIntervalHeatRight hS hd hb g ρ q ε W hW p := by
-  let r : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure := ε • p.val.2.1+p.val.2.2
+  let r : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure := ε • p.derivative+p.operatorImage
   let o : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure :=
-    ((BoundedMultiplier.cutoff W hW).continuousLinearMap (E := ℝ)).compLp (g.pathL2 p.val.1)
+    ((BoundedMultiplier.cutoff W hW).continuousLinearMap (E := ℝ)).compLp (g.pathL2 p.path)
   exact congrArg₂ (fun x y : ℝ => x+y)
     (ρ.timeSq_eq_exp_of_eqOn (E := ℝ) g w q he 0 r)
     (ρ.timeSq_eq_exp_of_eqOn (E := ℝ) g w q he 3 o)

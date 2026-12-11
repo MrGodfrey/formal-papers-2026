@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.CoordinateBoxConvexity
 public import Papers.arxiv_2610_02983.Spatial.AffineChangeVolume
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! Positive diagonal coordinate changes, their actual determinant and Euclidean
 norm bounds. These are the physical-box scaling maps, not assigned norm models. -/

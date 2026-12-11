@@ -60,7 +60,7 @@ def ContinuousEstimate (g : TimeGrid) (s : Orientation) (w : TimeWeight)
     (∃! p : b.PeriodicGraph g, b.evolution g s μ p = f) ∧
     ∀ p : b.PeriodicGraph g, b.evolution g s μ p = f →
       MemLp (fun t => domainSobolevJet hS hν hD (p.toTrajectory.domainValue t)) 2 g.timeMeasure ∧
-      ‖ρ.timeMap g w τ hq p.val.2.1‖ +
+      ‖ρ.timeMap g w τ hq p.derivative‖ +
         WeakSobolevJet.spacetimeParameterNorm g w.q (ρ.multiplier w τ)
           (fun t => domainSobolevJet hS hν hD (p.toTrajectory.domainValue t)) ≤
         K*‖ρ.timeMap g w τ hq f‖

@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.MollifiedGradientEnergy
 public import Papers.arxiv_2610_02983.Spatial.PairwiseL2Limit
 public import Papers.arxiv_2610_02983.Spatial.FullSpaceInterpolation
-public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.MetricSpace.Thickening
 
 /-! Mean Poincaré for genuine weak derivatives on compact convex subsets
 strictly inside the original open domain. The derivative bound is the

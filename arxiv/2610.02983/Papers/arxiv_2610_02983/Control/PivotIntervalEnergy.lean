@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Control.PivotTimeTrace
 public import Papers.arxiv_2610_02983.Control.ObservedRegionLp
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 public noncomputable section
 

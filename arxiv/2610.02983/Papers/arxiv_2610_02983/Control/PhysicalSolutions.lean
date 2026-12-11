@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.FiniteResolvent
-public import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Fin
 
 /-! Initial and terminal value problems on N+1 physical nodes. The step
 index i : Fin N corresponds to manuscript n=i+1, with no periodic wrap. -/

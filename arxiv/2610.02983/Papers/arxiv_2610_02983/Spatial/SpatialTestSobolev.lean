@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.LipschitzWeakDerivative
 public import Papers.arxiv_2610_02983.Spatial.FirstOrderSobolevJet
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-! Actual H¹ jets of every smooth compactly supported spatial test. -/
 public noncomputable section

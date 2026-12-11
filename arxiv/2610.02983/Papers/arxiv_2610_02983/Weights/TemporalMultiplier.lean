@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.ExponentialDerivative
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeProduct
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-! Actual allowed-weight operators: genuine operator-norm time derivatives,
 absolute continuity, periodic endpoints and the original logarithmic action. -/

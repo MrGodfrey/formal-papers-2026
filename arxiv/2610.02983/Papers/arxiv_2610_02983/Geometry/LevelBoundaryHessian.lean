@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Geometry.SmoothGraphHeightExtension
 public import Papers.arxiv_2610_02983.Spatial.SmoothLaplacianProduct
-public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 /-! Original zero data on a regular level force the true normal gradient
 and tangential Hessian relations. The original exponential sum has positive
 semidefinite actual Hessian, and its level is the true frontier. -/

@@ -100,23 +100,23 @@ theorem interpolated_weighted_temporal_l2_uniform (hm : 0 < m)
     linarith [g.l2Norm_nonneg (ρ.nodeMap g w τ (fun i => b.operator
         (b.eulerSolution g s μ hμ f i))),
       g.l2Norm_nonneg (fun i => μ i • ρ.nodeMap g w τ u i)]
-  have hY : ‖I q.val.2.1‖ ≤ 60*‖M e‖ := by
+  have hY : ‖I q.derivative‖ ≤ 60*‖M e‖ := by
     have he := hAdj g s.opposite s w h L (-τ) ((le_max_right _ _).trans hL)
       (hmesh.trans ((min_le_right _ _).trans (min_le_left _ _))) (by simpa only [abs_neg] using hτ)
       inv.domain_preserving inv.inverse_preserving inv.commutator q
     have hcancel : I (b.evolution g s.opposite (s.frozenMultiplier g μ) q) = M e := by
       rw [hq]
       exact ρ.inverse_timeMap_left g w τ h.aestronglyMeasurable (M e)
-    change ‖I q.val.2.1‖+‖I q.val.2.2‖+
-      ‖(s.frozenMultiplier g μ).map (I (g.pathL2 q.val.1))‖ ≤
+    change ‖I q.derivative‖+‖I q.operatorImage‖+
+      ‖(s.frozenMultiplier g μ).map (I (g.pathL2 q.path))‖ ≤
       60*‖I (b.evolution g s.opposite (s.frozenMultiplier g μ) q)‖ at he
     rw [hcancel] at he
-    linarith [norm_nonneg (I q.val.2.2),norm_nonneg ((s.frozenMultiplier g μ).map (I
-        (g.pathL2 q.val.1)))]
+    linarith [norm_nonneg (I q.operatorImage),norm_nonneg ((s.frozenMultiplier g μ).map (I
+        (g.pathL2 q.path)))]
   change ‖M e‖ ≤ 2160*g.dt*fN
   change ‖M e‖^2 ≤ (3*g.dt*g.weightedNorm
     (fun i => (ρ.multiplier w τ (g.nodeTime i)).seminorm)
-      (s.difference g u))*‖I q.val.2.1‖ at herror
+      (s.difference g u))*‖I q.derivative‖ at herror
   have he : ‖M e‖^2 ≤ (2160*g.dt*fN)*‖M e‖ := by
     apply herror.trans
     have hb := mul_le_mul (mul_le_mul_of_nonneg_left hDu (show 0 ≤ 3*g.dt by positivity [g.dt_pos]))

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.KuhnOrderedCell
-public import Mathlib.Order.Interval.Finset.Fin
+import Mathlib.Order.Interval.Finset.Fin
 
 /-! Coordinate rounding inside a Kuhn simplex selects one of that same simplex's vertices. -/
 public noncomputable section

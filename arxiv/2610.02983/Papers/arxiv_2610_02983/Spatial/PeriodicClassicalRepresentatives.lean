@@ -31,26 +31,27 @@ variable {d : ℕ} {S : Set (SpatialCoordinates d)} (hS : IsOpen S) (hd : 0 < d)
   {F : (ℝ × SpatialCoordinates d) → ℝ}
 
 theorem periodicGraph_value_classical_ae
-    (htrace : ∀ t : Icc 0 g.period, p.val.1 t =ᵐ[volume.restrict S] (fun x => F (t,x))) :
-    ∀ᵐ t ∂g.timeMeasure, g.pathL2 p.val.1 t =ᵐ[volume.restrict S] (fun x => F (t,x)) := by
-  filter_upwards [g.pathL2_ae p.val.1,ae_restrict_mem measurableSet_Ioo] with t ht hmem
+    (htrace : ∀ t : Icc 0 g.period, p.path t =ᵐ[volume.restrict S] (fun x => F (t,x))) :
+    ∀ᵐ t ∂g.timeMeasure, g.pathL2 p.path t =ᵐ[volume.restrict S] (fun x => F (t,x)) := by
+  filter_upwards [g.pathL2_ae p.path,ae_restrict_mem measurableSet_Ioo] with t ht hmem
   rw [ht,g.clampPath_on _ t ⟨hmem.1.le,hmem.2.le⟩]
   exact htrace ⟨t,⟨hmem.1.le,hmem.2.le⟩⟩
 
 theorem periodicGraph_residual_classical_ae (ε : ℝ) (hF : ContDiff ℝ ∞ F)
     (hfields : ∀ᵐ t ∂g.timeMeasure,
-      (p.val.2.1 t =ᵐ[volume.restrict S] (fun x => smoothD (1, 0) F (t, x))) ∧
-      (p.val.2.2 t =ᵐ[volume.restrict S]
+      (p.derivative t =ᵐ[volume.restrict S] (fun x => smoothD (1, 0) F (t, x))) ∧
+      (p.operatorImage t =ᵐ[volume.restrict S]
         (fun x => -directionalLap spaceTimeSpatialDirection F (t, x)))) :
     ∀ᵐ t ∂g.timeMeasure,
-      (ε • p.val.2.1+p.val.2.2 : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
+      (ε • p.derivative+p.operatorImage : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
         =ᵐ[volume.restrict S] (fun x => spaceTimeOrientedHeat ε F (t,x)) := by
-  filter_upwards [hfields,Lp.coeFn_add (ε • p.val.2.1) p.val.2.2,Lp.coeFn_smul ε p.val.2.1]
+  filter_upwards [hfields,Lp.coeFn_add (ε • p.derivative) p.operatorImage,
+    Lp.coeFn_smul ε p.derivative]
     with t hf ha hs
   rw [ha]
   simp only [Pi.add_apply,hs,Pi.smul_apply]
-  filter_upwards [Lp.coeFn_add (ε • p.val.2.1 t) (p.val.2.2 t),Lp.coeFn_smul ε (p.val.2.1 t),hf.1,
-      hf.2]
+  filter_upwards [Lp.coeFn_add (ε • p.derivative t) (p.operatorImage t),
+    Lp.coeFn_smul ε (p.derivative t), hf.left, hf.right]
     with x hadd hsmul hdt hA
   rw [hadd]
   simp only [Pi.add_apply,hsmul,Pi.smul_apply,smul_eq_mul,hdt,hA,
@@ -59,16 +60,16 @@ theorem periodicGraph_residual_classical_ae (ε : ℝ) (hF : ContDiff ℝ ∞ F)
 
 theorem periodicGraph_observation_classical_ae (W : Set (SpatialCoordinates d))
     (hW : MeasurableSet W)
-    (htrace : ∀ t : Icc 0 g.period, p.val.1 t =ᵐ[volume.restrict S] (fun x => F (t,x))) :
+    (htrace : ∀ t : Icc 0 g.period, p.path t =ᵐ[volume.restrict S] (fun x => F (t,x))) :
     ∀ᵐ t ∂g.timeMeasure,
-      ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.val.1)) t
+      ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.path)) t
         =ᵐ[volume.restrict S] (fun x => W.indicator (fun y => F (t,y)) x) := by
   filter_upwards [periodicGraph_value_classical_ae hS hd hb g p htrace,
-    (BoundedMultiplier.cutoff W hW).continuousLinearMap.coeFn_compLp (g.pathL2 p.val.1)]
+    (BoundedMultiplier.cutoff W hW).continuousLinearMap.coeFn_compLp (g.pathL2 p.path)]
     with t hv ho
   rw [ho]
-  filter_upwards [(BoundedMultiplier.cutoff W hW).map_ae (g.pathL2 p.val.1 t),hv] with x hx hval
-  change (BoundedMultiplier.cutoff W hW).map (g.pathL2 p.val.1 t) x=_
+  filter_upwards [(BoundedMultiplier.cutoff W hW).map_ae (g.pathL2 p.path t),hv] with x hx hval
+  change (BoundedMultiplier.cutoff W hW).map (g.pathL2 p.path t) x=_
   rw [hx,hval]
   by_cases hw : x ∈ W <;> simp [BoundedMultiplier.cutoff,hw]
 

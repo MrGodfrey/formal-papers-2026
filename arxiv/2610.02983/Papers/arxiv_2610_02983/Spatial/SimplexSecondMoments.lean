@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.BoundedSecondMoment
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-! Exact second moments of genuine simplex barycentric coordinates. -/
 public noncomputable section

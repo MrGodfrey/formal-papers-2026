@@ -16,7 +16,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Geometry.SmoothLevelCutoff
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 /-! Classical convex level-domain Hessian estimate, with an actual thin-layer limit. -/
 public noncomputable section
 

@@ -16,7 +16,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yu Wang
 -/
 
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

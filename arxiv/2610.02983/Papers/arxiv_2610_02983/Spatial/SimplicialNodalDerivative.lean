@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplicialNodalOperator
-public import Mathlib.Analysis.Calculus.FDeriv.Affine
+import Mathlib.Analysis.Calculus.FDeriv.Affine
 
 /-! The actual classical derivative off the mesh skeleton. Its L² existence
 is proved, but the distributional identity is a separate obligation. -/

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.LipschitzGlobalSobolev
-public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-! Every actual compactly supported Lipschitz function has a full-space
 H¹ jet with its genuine a.e. Frechet derivative. -/

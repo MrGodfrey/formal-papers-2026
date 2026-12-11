@@ -20,7 +20,7 @@ public import Papers.arxiv_2610_02983.Spatial.DomainConvolution
 public import Papers.arxiv_2610_02983.Spatial.MollifiedInterpolation
 public import Papers.arxiv_2610_02983.Spatial.RealL2Integral
 public import Papers.arxiv_2610_02983.Spatial.ConvexSmoothPoincare
-public import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-! The actual derivative energy of a local convolution is controlled by
 the original weak coordinate derivatives. Zero extension is only L² data;

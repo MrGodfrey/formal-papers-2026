@@ -22,16 +22,16 @@ The original Lean code and its port are copyright 2026 Yu Wang and distributed u
 
 Each row gives the printed result, a package declaration, and the corresponding public PDF page. Declaration names below are relative to `Papers.arxiv_2610_02983`. Several results have distinct finite-element and Cartesian implementations. The original repository gives the [complete cross-reference to 120 declarations](https://github.com/MrGodfrey/LeanTransferDiscreteCarleman/blob/617dbd4cc8a13b9a5026644b51088d721b9bddf6/governance/PAPER_COVERAGE.md).
 
-| Printed result | Subject | One corresponding declaration |
+| Printed result | Subject | Lean declarations |
 | --- | --- | --- |
 | [Theorem 2.1](https://arxiv.org/pdf/2610.02983v2#page=10) | Uniform transfer with load and state estimates | `OriginalForm.transfer_uniform` |
 | [Corollary 2.2](https://arxiv.org/pdf/2610.02983v2#page=11) | Uniform mesh-scale criterion | `OriginalForm.scale_uniform` |
 | [Corollary 2.3](https://arxiv.org/pdf/2610.02983v2#page=11) | Heat-equation scaling | `OriginalForm.heat_scale_uniform` |
-| [Lemma 3.1](https://arxiv.org/pdf/2610.02983v2#page=11) | Conjugated forms and coercivity | `Section3.Conclusions.form_coercive` |
+| [Lemma 3.1](https://arxiv.org/pdf/2610.02983v2#page=11) | Weighted parabolic regularity and shifted-form boundedness and coercivity | `Section3.complete_uniform`, `Section3.shift_solved_uniform` |
 | [Lemma 3.2](https://arxiv.org/pdf/2610.02983v2#page=13) | Time-cell weight bounds | `CellEstimates.global_cell_bounds` |
-| [Lemma 3.3](https://arxiv.org/pdf/2610.02983v2#page=14) | Euler defect | `Section3.Conclusions.euler` |
-| [Lemma 3.4](https://arxiv.org/pdf/2610.02983v2#page=15) | Frozen continuous estimate | `Section3.Conclusions.frozen` |
-| [Theorem 3.5](https://arxiv.org/pdf/2610.02983v2#page=16) | Time-discrete Carleman estimate | `Section3.temporal_arbitrary_uniform` |
+| [Lemma 3.3](https://arxiv.org/pdf/2610.02983v2#page=14) | Weighted backward-Euler maximal regularity | `Section3.euler_solved_uniform` |
+| [Lemma 3.4](https://arxiv.org/pdf/2610.02983v2#page=15) | Frozen continuous maximal regularity | `Section3.frozen_solved_uniform` |
+| [Theorem 3.5](https://arxiv.org/pdf/2610.02983v2#page=16) | Weighted temporal discretization error estimate | `Section3.temporal_arbitrary_uniform` |
 | [Lemma 4.1](https://arxiv.org/pdf/2610.02983v2#page=17) | Spatial estimate | `OriginalForm.spatial_uniform` |
 | [Theorem 4.2](https://arxiv.org/pdf/2610.02983v2#page=19) | Combined error estimate | `OriginalForm.combined_uniform` |
 | [Proposition 6.1](https://arxiv.org/pdf/2610.02983v2#page=21) | Conforming piecewise affine finite elements | `finite_halfspace_p1_realization` |
@@ -48,7 +48,7 @@ Each row gives the printed result, a package declaration, and the corresponding 
 | [Proposition A.1](https://arxiv.org/pdf/2610.02983v2#page=36) | Spatial operators | `higherCoefficient_spatial_operators` |
 | [Corollary A.2](https://arxiv.org/pdf/2610.02983v2#page=37) | Finite-element and Cartesian analytic data | `box_full_spatial_analytic_realization` |
 | [Proposition A.3](https://arxiv.org/pdf/2610.02983v2#page=37) | Continuous heat input | `box_heat_continuous_data` |
-| [Lemma B.1](https://arxiv.org/pdf/2610.02983v2#page=38) | Boundary and corner estimates | `physicalBox_two_faces_affine_zero` |
+| [Lemma B.1](https://arxiv.org/pdf/2610.02983v2#page=38) | Boundary and corner affine approximation in H² | `physicalBox_h2_boundary_affine` |
 | [Lemma B.2](https://arxiv.org/pdf/2610.02983v2#page=39) | Weighted Kuhn approximation | `allowed_weight_cartesianKuhn_approximation` |
 
 ## Formalization Notes

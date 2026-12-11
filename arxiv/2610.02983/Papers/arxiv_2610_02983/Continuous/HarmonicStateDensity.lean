@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.HarmonicGraphContinuity
 public import Papers.arxiv_2610_02983.Continuous.PeriodicSolutionOperator
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! Finite harmonics are dense in the full periodic operator graph, not just in value L². -/
 public noncomputable section

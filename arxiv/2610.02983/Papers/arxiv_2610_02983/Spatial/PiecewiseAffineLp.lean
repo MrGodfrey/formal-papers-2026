@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SobolevJet
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-! Concrete finite affine-coordinate generators in L² on measurable cells.
 No Sobolev or boundary assertion is inferred from piecewise affinity alone. -/

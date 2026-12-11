@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexWithinInterpolation
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-! The actual derivative field of a smooth scalar times an affine function,
 with a quantitative Lipschitz bound that retains both product-rule terms. -/

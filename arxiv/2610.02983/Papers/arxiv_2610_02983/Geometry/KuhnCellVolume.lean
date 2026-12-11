@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.KuhnReflection
 public import Papers.arxiv_2610_02983.Spatial.SimplicialIntegrals
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-! Exact box volume and translation invariance of the actual Kuhn cells.
 The sum of permutation-cell volumes is the volume of one grid box. -/

@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.WeakSolution
 public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-public import Mathlib.Topology.Order.ProjIcc
+import Mathlib.Topology.Order.ProjIcc
 
 /-! Continuous H representatives on the closed period, with a bounded
 linear extension to real time and their actual Bochner L² classes. -/

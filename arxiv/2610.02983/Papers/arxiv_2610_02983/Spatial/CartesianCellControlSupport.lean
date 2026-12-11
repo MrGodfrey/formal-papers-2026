@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.CartesianCellReconstruction
 public import Papers.arxiv_2610_02983.Geometry.KuhnAllowedWeightComparison
-public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.MetricSpace.Thickening
 
 /-! Compactly contained active nodes give actual control support inside the original region. -/
 public noncomputable section

@@ -40,7 +40,8 @@ namespace Papers.arxiv_2610_02983.StretchedCartesian.ChartFamily
     have h := ((hasDerivAt_id x).add ((hasDerivAt_id x).pow 2)).deriv
     change 1 ≤ deriv ((id : ℝ → ℝ) + id ^ 2) x
     rw [h]
-    simp
+    simp only [Nat.cast_ofNat, id_eq, Nat.add_one_sub_one, pow_one, mul_one,
+        le_add_iff_nonneg_right, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left]
     linarith [hx.1]
 
 /-- Adjacent physical spacings differ by exactly `2 / n²`. -/

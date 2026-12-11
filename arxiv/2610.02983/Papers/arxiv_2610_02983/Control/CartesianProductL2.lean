@@ -57,8 +57,12 @@ theorem cartesian_time_product_reconstruction
   · rw [Set.indicator_of_mem (show z∈Prod.fst ⁻¹' g.physicalTimeCell i from hti),hez i]
     apply Finset.sum_congr rfl
     intro a _
-    by_cases hxa : z.2∈cartesianDualCell o δ N a <;>
-      simp [cartesianSpacetimeCell,hti,hxa,PhysicalFiniteSpace.valuesEquiv]; rfl
+    by_cases hxa : z.2 ∈ cartesianDualCell o δ N a
+    · simp only [hxa, indicator_of_mem, cartesianSpacetimeCell, PhysicalFiniteSpace.valuesEquiv,
+        mem_prod, hti, and_self]
+      rfl
+    · simp only [hxa, not_false_eq_true, indicator_of_notMem, cartesianSpacetimeCell,
+        PhysicalFiniteSpace.valuesEquiv, mem_prod, hti, and_false]
   · simp [cartesianSpacetimeCell,hti]
 
 theorem cartesian_time_product_potential

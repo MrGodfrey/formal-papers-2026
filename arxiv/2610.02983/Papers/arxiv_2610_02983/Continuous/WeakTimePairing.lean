@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeProduct
 public import Papers.arxiv_2610_02983.Continuous.WeakPeriodicUnique
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Periodic integration by parts for arbitrary H-valued weak H¹ paths.
 The actual continuous endpoint representatives are used, with no pointwise

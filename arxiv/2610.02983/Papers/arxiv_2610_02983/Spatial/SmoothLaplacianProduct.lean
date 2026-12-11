@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.CompactTestH2Jet
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! The classical Laplacian product rule for actual smooth functions,
 and compactly supported localization by an original spatial test. -/

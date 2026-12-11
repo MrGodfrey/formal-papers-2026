@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.CoordinateBoxChart
-public import Mathlib.Topology.NhdsWithin
+import Mathlib.Topology.NhdsWithin
 
 /-! Closed coordinate boxes and their actual closed faces, including edges.
 The open transverse box is dense in the closed one when every side is positive. -/

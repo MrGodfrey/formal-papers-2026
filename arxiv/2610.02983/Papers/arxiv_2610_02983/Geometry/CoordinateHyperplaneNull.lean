@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.KuhnNearestVertex
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-! Actual coordinate midplanes are null; nearest-vertex geometry holds almost everywhere. -/
 public noncomputable section

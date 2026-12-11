@@ -59,7 +59,7 @@ theorem secondOrder_weighted_frozen_graph_uniform (c C Ccomm β τStar : ℝ)
         ∀ p : b.PeriodicGraph g,
         let M := ρ.timeMap g w τ h.aestronglyMeasurable
         let μ := extension.frozenMultiplier g (fun i => (L*w.nodes g i)^2)
-        ‖M p.val.2.1‖ + ‖M p.val.2.2‖ + ‖μ.map (M (g.pathL2 p.val.1))‖ ≤
+        ‖M p.derivative‖ + ‖M p.operatorImage‖ + ‖μ.map (M (g.pathL2 p.path))‖ ≤
           60*‖M (b.evolution g s μ p)‖ := by
   have hExistsH := secondOrder_commutator_small_shift hS hν hV hDV hD a b.operator
     htest hbounded ρ hρ c C Ccomm (1/60) hc hCcomm (by norm_num)
@@ -82,28 +82,28 @@ theorem secondOrder_weighted_frozen_graph_uniform (c C Ccomm β τStar : ℝ)
   intro g s extension w h L τ hL hmesh hτ hwV hw hξ ha hA2 Creg hell p M μ
   obtain ⟨q,hv,hg⟩ := hgraph g s extension w h L τ ((le_max_right _ _).trans hL)
     (hmesh.trans (min_le_right _ _)) hτ hw hξ Ccomm Creg hCcomm hell hA2 p
-  let R := q.val.2.2 - M p.val.2.2
+  let R := q.operatorImage - M p.operatorImage
   have hlow : ∀ᵐ t ∂g.timeMeasure, H*w.q t^2 ≤ μ.value t :=
     hshift g extension w h L ((le_max_left _ _).trans hL) (hmesh.trans (min_le_left _ _))
-  have hR : ‖R‖ ≤ (1/60)*(‖M p.val.2.2‖+‖μ.map (M (g.pathL2 p.val.1))‖) := by
-    apply lp_norm_le_two R (M p.val.2.2) (μ.map (M (g.pathL2 p.val.1))) (by norm_num)
+  have hR : ‖R‖ ≤ (1/60)*(‖M p.operatorImage‖+‖μ.map (M (g.pathL2 p.path))‖) := by
+    apply lp_norm_le_two R (M p.operatorImage) (μ.map (M (g.pathL2 p.path))) (by norm_num)
     filter_upwards [hlow,b.weighted_graph_commutator_ae ρ g w τ h.aestronglyMeasurable hw hξ p q hv,
       b.weighted_graph_domain_ae ρ g w τ h.aestronglyMeasurable hw p q hv,
-      p.toTrajectory_operator_ae,p.toTrajectory.domainValue_ae,g.pathL2_ae p.val.1,
-      ρ.timeMap_ae g w τ h.aestronglyMeasurable p.val.2.2,
-      ρ.timeMap_ae g w τ h.aestronglyMeasurable (g.pathL2 p.val.1),
-      μ.map_ae (M (g.pathL2 p.val.1))] with t ht hr hd hpA hpD hpv hMA hMv hμ
+      p.toTrajectory_operator_ae,p.toTrajectory.domainValue_ae,g.pathL2_ae p.path,
+      ρ.timeMap_ae g w τ h.aestronglyMeasurable p.operatorImage,
+      ρ.timeMap_ae g w τ h.aestronglyMeasurable (g.pathL2 p.path),
+      μ.map_ae (M (g.pathL2 p.path))] with t ht hr hd hpA hpD hpv hMA hMv hμ
     have he := hsmall w τ t (μ.value t) ht (hwV t) (hw t) (hξ t) (ha t) (hA2 t)
       (p.toTrajectory.domainValue t)
-    change g.pathL2 p.val.1 t = p.toTrajectory.value t at hpv
+    change g.pathL2 p.path t = p.toTrajectory.value t at hpv
     change R t = allowedCommutatorPath b.operator ρ w τ hw hξ q.toTrajectory.domainValue t at hr
-    change M p.val.2.2 t = _ at hMA
-    change M (g.pathL2 p.val.1) t = _ at hMv
+    change M p.operatorImage t = _ at hMA
+    change M (g.pathL2 p.path) t = _ at hMv
     rw [hr]
     unfold allowedCommutatorPath
     rw [hd,hMA,hμ,hMv,hpv,← hpD,← hpA]
     exact he
-  change ‖M p.val.2.1‖+‖M p.val.2.2‖+‖μ.map (M (g.pathL2 p.val.1))‖ ≤
+  change ‖M p.derivative‖+‖M p.operatorImage‖+‖μ.map (M (g.pathL2 p.path))‖ ≤
     30*(‖M (b.evolution g s μ p)‖+‖R‖) at hg
-  linarith [norm_nonneg (M p.val.2.1)]
+  linarith [norm_nonneg (M p.derivative)]
 end Papers.arxiv_2610_02983.CoerciveForm

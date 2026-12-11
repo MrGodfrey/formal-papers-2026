@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.FullSpaceInterpolation
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-! Actual bounded weak coordinate derivatives supply a Lipschitz representative,
 via genuine smooth convolution, its a.e. limit, and real Lipschitz extension. -/
@@ -63,7 +63,9 @@ theorem spatialLinearMap_norm_of_basis_bound (A : SpatialCoordinates d →L[ℝ]
       intro i _
       rw [norm_mul]
       exact mul_le_mul (PiLp.norm_apply_le x i) (hb i) (norm_nonneg _) (norm_nonneg _)
-    _ = d*B*‖x‖ := by simp; ring
+    _ = d*B*‖x‖ := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      ring
 
 theorem convolution_lipschitz_of_bounded_weak_derivatives
     (κ : SpatialTest (univ : Set (SpatialCoordinates d)))

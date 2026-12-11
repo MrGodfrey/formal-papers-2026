@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SpatialTestSobolev
 public import Papers.arxiv_2610_02983.Spatial.SobolevTopology
-public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
 /-! H¹₀ is defined by the closure of genuine compactly supported smooth
 functions in the weak H¹ graph norm. Its scalar realization is dense in L²

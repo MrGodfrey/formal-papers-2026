@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Control.PhysicalLoadCarleman
 public import Papers.arxiv_2610_02983.Transfer.ScaleExponents
 public import Papers.arxiv_2610_02983.Transfer.Geometry
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-! The physical q³ load estimate is a consequence of the full heat transfer
 estimate on the same periodic states, loads and observation operator. -/

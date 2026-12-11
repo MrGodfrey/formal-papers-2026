@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.AffineWeakTransport
 public import Papers.arxiv_2610_02983.Spatial.SobolevJet
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-! Reflection across an actual coordinate hyperplane as a volume-preserving
 smooth affine isometry, with exact coordinate and derivative formulas. -/

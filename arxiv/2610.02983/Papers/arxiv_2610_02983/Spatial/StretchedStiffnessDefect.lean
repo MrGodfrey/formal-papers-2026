@@ -42,25 +42,45 @@ namespace TensorGrid
 variable (G : TensorGrid d)
 
 /-- A forward edge is indexed by its lower node and one coordinate axis. -/
-abbrev Edges := (∀ j, Fin (G.count j)) × Fin d
+structure Edges where
+  /-- Lower node of the forward difference. -/
+  lowerNode : ∀ j, Fin (G.count j)
+  /-- Axis of the forward difference. -/
+  axis : Fin d
+  deriving DecidableEq
+
+/-- Enumerate edges by first choosing their lower node and then their axis. -/
+@[expose] def edgeEquiv : ((∀ j, Fin (G.count j)) × Fin d) ≃ G.Edges where
+  toFun p := ⟨p.fst, p.snd⟩
+  invFun e := (e.lowerNode, e.axis)
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+instance : Fintype G.Edges := Fintype.ofEquiv _ G.edgeEquiv
+
+theorem sum_edges (f : G.Edges → ℝ) :
+    ∑ e, f e = ∑ b : ∀ j, Fin (G.count j), ∑ r : Fin d, f ⟨b, r⟩ := by
+  rw [← G.edgeEquiv.sum_comp f, Fintype.sum_prod_type]
+  rfl
 
 /-- Physical weighted difference norm, measured with the conservative edge conductances. -/
 @[expose] def edgeNorm (w : G.Edges → ℝ) (f : CartesianInteriorIndex G.count → ℝ) : ℝ :=
-  Real.sqrt (∑ e : G.Edges, G.conservativeCoefficient (G.cellIndex e.1) e.2 *
-    (w e * G.jump f (G.cellIndex e.1) e.2)^2)
+  Real.sqrt (∑ e : G.Edges, G.conservativeCoefficient (G.cellIndex e.lowerNode) e.axis *
+    (w e * G.jump f (G.cellIndex e.lowerNode) e.axis)^2)
 
 private def weightedJump (w : G.Edges → ℝ) (f : CartesianInteriorIndex G.count → ℝ)
     (e : G.Edges) : ℝ :=
-  Real.sqrt (G.conservativeCoefficient (G.cellIndex e.1) e.2) *
-    |w e * G.jump f (G.cellIndex e.1) e.2|
+  Real.sqrt (G.conservativeCoefficient (G.cellIndex e.lowerNode) e.axis) *
+    |w e * G.jump f (G.cellIndex e.lowerNode) e.axis|
 
 private theorem weightedJump_sq (w : G.Edges → ℝ) (f : CartesianInteriorIndex G.count → ℝ)
     (e : G.Edges) :
-    (G.weightedJump w f e)^2 = G.conservativeCoefficient (G.cellIndex e.1) e.2 *
-      (w e * G.jump f (G.cellIndex e.1) e.2)^2 := by
-  by_cases hb : ∀ j ≠ e.2, 0 < (e.1 j).val
-  · rw [weightedJump, mul_pow, Real.sq_sqrt (G.conservativeCoefficient_nonneg e.1 e.2 hb), sq_abs]
-  · simp [weightedJump, G.jump_zero_transverse_face f e.1 e.2 hb]
+    (G.weightedJump w f e)^2 = G.conservativeCoefficient (G.cellIndex e.lowerNode) e.axis *
+      (w e * G.jump f (G.cellIndex e.lowerNode) e.axis)^2 := by
+  by_cases hb : ∀ j ≠ e.axis, 0 < (e.lowerNode j).val
+  · rw [weightedJump, mul_pow, Real.sq_sqrt (G.conservativeCoefficient_nonneg
+      e.lowerNode e.axis hb), sq_abs]
+  · simp [weightedJump, G.jump_zero_transverse_face f e.lowerNode e.axis hb]
 
 private theorem energy_defect_sum (f g : CartesianInteriorIndex G.count → ℝ) :
     (∑ i : CartesianInteriorIndex G.count, G.mass (cartesianInteriorLatticeIndex G.count i) *
@@ -68,10 +88,11 @@ private theorem energy_defect_sum (f g : CartesianInteriorIndex G.count → ℝ)
       (∑ b : ∀ j, Fin (G.count j), ∑ p : Equiv.Perm (Fin d),
         inner ℝ (simplexNodalGradientLp (G.cell b p) (G.cellValues f b p))
           (simplexNodalGradientLp (G.cell b p) (G.cellValues g b p))) =
-    ∑ e : G.Edges, (G.conservativeCoefficient (G.cellIndex e.1) e.2 -
-      G.edgeCoefficient (G.cellIndex e.1) e.2) * G.jump f (G.cellIndex e.1) e.2 *
-        G.jump g (G.cellIndex e.1) e.2 := by
-  rw [G.conservative_summation_by_parts, G.assembled_gradient_pairing, Fintype.sum_prod_type,
+    ∑ e : G.Edges, (G.conservativeCoefficient (G.cellIndex e.lowerNode) e.axis -
+      G.edgeCoefficient (G.cellIndex e.lowerNode) e.axis) *
+      G.jump f (G.cellIndex e.lowerNode) e.axis *
+        G.jump g (G.cellIndex e.lowerNode) e.axis := by
+  rw [G.conservative_summation_by_parts, G.assembled_gradient_pairing, G.sum_edges,
     ← sum_sub_distrib]
   apply sum_congr rfl
   intro b _
@@ -92,31 +113,32 @@ theorem stiffness_defect_of_edge_bound {B : ℝ} (hB : 0 ≤ B)
           (simplexNodalGradientLp (G.cell b p) (G.cellValues g b p)))| ≤
       B * (G.edgeNorm w f * G.edgeNorm (fun e => (w e)⁻¹) g) := by
   classical
-  let T (e : G.Edges) := (G.conservativeCoefficient (G.cellIndex e.1) e.2 -
-    G.edgeCoefficient (G.cellIndex e.1) e.2) * G.jump f (G.cellIndex e.1) e.2 *
-      G.jump g (G.cellIndex e.1) e.2
+  let T (e : G.Edges) := (G.conservativeCoefficient (G.cellIndex e.lowerNode) e.axis -
+    G.edgeCoefficient (G.cellIndex e.lowerNode) e.axis) *
+      G.jump f (G.cellIndex e.lowerNode) e.axis *
+      G.jump g (G.cellIndex e.lowerNode) e.axis
   let X := G.weightedJump w f
   let Y := G.weightedJump (fun e => (w e)⁻¹) g
   have hterm (e : G.Edges) : |T e| ≤ B * (X e * Y e) := by
-    by_cases hb : ∀ j ≠ e.2, 0 < (e.1 j).val
-    · let c := G.conservativeCoefficient (G.cellIndex e.1) e.2
-      let u := G.jump f (G.cellIndex e.1) e.2
-      let v := G.jump g (G.cellIndex e.1) e.2
-      have hc : 0 ≤ c := G.conservativeCoefficient_nonneg e.1 e.2 hb
+    by_cases hb : ∀ j ≠ e.axis, 0 < (e.lowerNode j).val
+    · let c := G.conservativeCoefficient (G.cellIndex e.lowerNode) e.axis
+      let u := G.jump f (G.cellIndex e.lowerNode) e.axis
+      let v := G.jump g (G.cellIndex e.lowerNode) e.axis
+      have hc : 0 ≤ c := G.conservativeCoefficient_nonneg e.lowerNode e.axis hb
       have he : X e * Y e = c * |u| * |v| := by
         change (Real.sqrt c * |w e * u|) * (Real.sqrt c * |(w e)⁻¹ * v|) = _
         rw [abs_mul, abs_mul, abs_of_pos (hw e), abs_of_pos (inv_pos.mpr (hw e))]
         calc
           _ = (Real.sqrt c)^2 * (w e * (w e)⁻¹) * |u| * |v| := by ring
           _ = _ := by rw [Real.sq_sqrt hc, mul_inv_cancel₀ (hw e).ne', mul_one]
-      have hh := H e.1 e.2 hb
+      have hh := H e.lowerNode e.axis hb
       rw [abs_sub_comm] at hh
       rw [he]
       dsimp only [T]
       rw [abs_mul, abs_mul]
       exact (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right hh (abs_nonneg u)) (abs_nonneg v)).trans_eq (by ring)
-    · simp [T, X, Y, weightedJump, G.jump_zero_transverse_face f e.1 e.2 hb]
+    · simp [T, X, Y, weightedJump, G.jump_zero_transverse_face f e.lowerNode e.axis hb]
   rw [G.energy_defect_sum]
   change |∑ e, T e| ≤ _
   calc
@@ -182,7 +204,7 @@ theorem active_edge_defect :
   have hn (j : Fin d) (hj : j ≠ r) : k j + 2 ≤ N j := by
     have := (b j).isLt
     have := hb j hj
-    simp [k, hj]
+    simp only [hj, ↓reduceIte, ge_iff_le, k]
     omega
   have hs := H r N k (hk r) hn h (fun j => hmesh j ⟨k j, hk j⟩)
   let L (j : Fin d) := G.width j (G.cellIndex b j - 1)
@@ -205,7 +227,7 @@ theorem active_edge_defect :
       rw [hz, F.width_nat])
   change |kuhnEdgeCoefficient r L R _ - conservativeEdgeCoefficient r L R _| ≤
     C*h^2*conservativeEdgeCoefficient r L R _
-  rw [he.1, he.2, hlen]
+  rw [he.left, he.right, hlen]
   exact hs
 
 

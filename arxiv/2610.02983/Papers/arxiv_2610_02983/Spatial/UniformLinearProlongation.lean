@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.LinearRefinementCell
+import Mathlib.Tactic.Ring
 
 /-! Genuine piecewise linear interpolation of coarse nodal values on a
 uniform fine grid, and its exact cell decomposition. -/

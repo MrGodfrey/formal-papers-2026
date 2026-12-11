@@ -33,7 +33,7 @@ variable {d : ℕ} {S : Set (SpatialCoordinates d)} (hS : IsOpen S) (hd : 0 < d)
 /-- The weighted state and spatial derivative terms on the left of the Dirichlet heat estimate. -/
 @[expose]
 def dirichletHeatLeft (p : (boundedDirichletOriginalForm hS hd hb).model.PeriodicGraph g) : ℝ :=
-  timeSq g w.q 3 (fun t => (ρ.multiplier w 0 t).seminorm) (g.pathL2 p.val.1) +
+  timeSq g w.q 3 (fun t => (ρ.multiplier w 0 t).seminorm) (g.pathL2 p.path) +
     timeSq g w.q 1 (fun t => (ρ.multiplier w 0 t).seminorm)
       (dirichletPeriodicGradient hS hd hb g p)
 
@@ -41,9 +41,9 @@ def dirichletHeatLeft (p : (boundedDirichletOriginalForm hS hd hb).model.Periodi
 estimate. -/
 @[expose] def dirichletHeatRight (ε : ℝ) (W : Set (SpatialCoordinates d)) (hW : MeasurableSet W)
     (p : (boundedDirichletOriginalForm hS hd hb).model.PeriodicGraph g) : ℝ :=
-  timeSq g w.q 0 (fun t => (ρ.multiplier w 0 t).seminorm) (ε • p.val.2.1+p.val.2.2) +
+  timeSq g w.q 0 (fun t => (ρ.multiplier w 0 t).seminorm) (ε • p.derivative+p.operatorImage) +
     timeSq g w.q 3 (fun t => (ρ.multiplier w 0 t).seminorm)
-      ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.val.1))
+      ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.path))
 
 theorem continuous_dirichletHeatLeft (hq : AEStronglyMeasurable w.q g.timeMeasure) :
     Continuous (dirichletHeatLeft hS hd hb g ρ w) := by

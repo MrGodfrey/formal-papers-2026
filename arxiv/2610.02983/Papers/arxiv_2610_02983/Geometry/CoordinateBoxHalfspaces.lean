@@ -109,6 +109,7 @@ theorem coordinateBox_face_witness (a b : Fin d → ℝ) (hpos : ∀ i, a i < b 
       cases hj : j.2 <;> cases e <;>
         simp_all [w,coordinateBoxThreshold]
     · have hmid := hpos i
-      cases e <;> simp [w,coordinateBoxThreshold,hi] <;> linarith
+      cases e <;> simp only [coordinateBoxThreshold, Bool.false_eq_true, ↓reduceIte, ne_eq,
+          hi, not_false_eq_true, Function.update_of_ne, gt_iff_lt, w, neg_lt_neg_iff] <;> linarith
 
 end Papers.arxiv_2610_02983

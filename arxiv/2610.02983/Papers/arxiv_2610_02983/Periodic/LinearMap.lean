@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Periodic.SummationByParts
-public import Mathlib.LinearAlgebra.Pi
+import Mathlib.LinearAlgebra.Pi
 
 /-!
 # Time-independent maps on the shared periodic sequences

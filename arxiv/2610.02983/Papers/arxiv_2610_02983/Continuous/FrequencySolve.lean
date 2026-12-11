@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.FormOperator
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! Real sine/cosine frequency equations for the original associated operator.
 A skew time-frequency coupling is solved by the original coercive form, on

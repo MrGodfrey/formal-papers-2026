@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.SecondOrderJetAssembly
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivativeBoundedTest
 public import Papers.arxiv_2610_02983.Spatial.WeakMixedDerivative
-public import Mathlib.Data.Sym.Sym2
+import Mathlib.Data.Sym.Sym2
 
 /-! Quantitative H² membership from bounds on the distributional
 coordinate derivatives of the original weak gradient. The actual mixed

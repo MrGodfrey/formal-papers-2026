@@ -89,7 +89,9 @@ theorem smoothLaplacianCorrection_norm_le (hS : IsOpen S)
         (intrinsicWordMultiplier hS hν hσ [i,i]).map (WeakSobolevJet.value u)‖ := norm_sum_le _ _
     _ ≤ ∑ _i : Fin d, 2*C*q*WeakSobolevJet.parameterNorm q σ u :=
       Finset.sum_le_sum fun i _ => ht i
-    _ = _ := by simp; ring
+    _ = _ := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      ring
 
 theorem allowed_laplacian_correction_uniform (hS : IsOpen S) (hb : Bornology.IsBounded S)
     (ρ : SpatialProfile (volume.restrict S)) (hρ : SmoothOnClosure ρ.value S) :

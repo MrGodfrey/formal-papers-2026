@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.RegularTimeCore
-public import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Analysis.Normed.Operator.Banach
 
 /-! Harmonic trajectories depend continuously on both coefficients in the actual operator graph. -/
 public noncomputable section

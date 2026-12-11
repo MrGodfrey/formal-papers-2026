@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.Normed.Module.WeakDual
+import Mathlib.Analysis.Normed.Module.WeakDual
 
 /-! Actual weak subsequences of bounded sequences in a separable Hilbert
 space, with their uniform norm bound retained. -/

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.ContractedNodalSobolev
-public import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-! A concrete inward sequence and actual derivative convergence on locally
 affine pieces; the simplicial interfaces have zero Lebesgue measure. -/

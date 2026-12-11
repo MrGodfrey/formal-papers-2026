@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexNodalLp
 public import Papers.arxiv_2610_02983.Spatial.FirstOrderSobolevJet
-public import Mathlib.Analysis.Calculus.FDeriv.Affine
+import Mathlib.Analysis.Calculus.FDeriv.Affine
 
 /-! An actual inverse estimate on a fixed simplex, uniform over every
 affine polynomial. Affine scaling and mesh-uniform shape bounds are separate. -/

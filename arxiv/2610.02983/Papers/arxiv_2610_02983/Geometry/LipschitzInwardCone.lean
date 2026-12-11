@@ -17,13 +17,13 @@ Authors: Yu Wang
 -/
 
 public import Mathlib.Analysis.Normed.Operator.Basic
-public import Mathlib.Topology.MetricSpace.Lipschitz
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.MetricSpace.ProperSpace
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Abel
-public import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-! Genuine inward balls in Lipschitz graph charts. Only Lipschitz regularity
 of the graph is used; no high-order reflection or Sobolev extension is asserted. -/
@@ -93,7 +93,8 @@ def InwardConePatch.ofGraph (S : Set E) (c : E) (R : ℝ) (hR : 0 < R)
     rw [show x+t • v-c=(x-c)+t • v by abel,map_add,map_smul]
     dsimp only [v]
     rw [e.apply_symm_apply]
-    ext <;> simp
+    ext <;> simp only [map_sub, Prod.smul_mk, smul_zero, smul_eq_mul, Prod.fst_add, Prod.fst_sub,
+      Prod.snd_add, Prod.snd_sub, add_zero, add_right_inj]
     ring
   have hball : e (z-c) ∈ closedBall
       ((e (x-c)).1,(e (x-c)).2+(K+2)*(A*t)) (A*t) := by

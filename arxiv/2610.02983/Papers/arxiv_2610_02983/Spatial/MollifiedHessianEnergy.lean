@@ -112,6 +112,10 @@ theorem WeakSobolevJet.mollified_hessian_energy_le (hS : MeasurableSet S) (hK : 
       apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
       exact Finset.sum_le_sum fun w _ => (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr (hn (w 0)
           (w 1))
-    _ = _ := by simp; ring
+    _ = _ := by
+      simp only [Nat.reduceAdd, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod,
+        Finset.sum_const, Finset.card_univ, Fintype.card_pi, Fintype.card_fin, Finset.prod_const,
+        nsmul_eq_mul, Nat.cast_pow]
+      ring
 
 end Papers.arxiv_2610_02983

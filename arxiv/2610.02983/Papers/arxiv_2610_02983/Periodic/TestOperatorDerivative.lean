@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Periodic.OperatorEnergy
 public import Papers.arxiv_2610_02983.Periodic.CellAnchor
-public import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-! Convert the actual time derivative of a test quadratic form to cyclic
 nodal increments. Endpoint compatibility handles the last cell explicitly.

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.CartesianPhysicalTest
-public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 
 /-! The prescribed physical weighted norms, as actual seminorms used by the
 transfer interface. Positivity and weight homogeneity are proved explicitly. -/

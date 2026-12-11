@@ -28,13 +28,6 @@ open scoped BigOperators
 namespace Papers.arxiv_2610_02983
 variable {d : ℕ}
 
-theorem derivativeComponent_norm_le_field {k : ℕ} {ν : Measure (SpatialCoordinates d)}
-    (α : Sym (Fin d) k) (u : Lp (DerivativeFiber d k) 2 ν) : ‖derivativeComponent α u‖ ≤ ‖u‖ := by
-  apply Lp.norm_le_norm_of_ae_le
-  filter_upwards [derivativeComponent_ae α u] with x hx
-  rw [hx]
-  exact PiLp.norm_apply_le _ _
-
 theorem exists_box_dirichlet_H2_bound (a b : Fin d → ℝ) (hpos : ∀ i, a i < b i) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (u : WeakSobolevJet d 1 (volume.restrict (openCoordinateBox a b)) (openCoordinateBox a b)),
@@ -67,7 +60,7 @@ theorem exists_box_dirichlet_H2_bound (a b : Fin d → ℝ) (hpos : ∀ i, a i <
       (d:ℝ)*(4^d*‖WeakSobolevJet.field 1 u‖) := by
     calc
       _ ≤ ∑ _i : Fin d, ‖WeakSobolevJet.field 1 U‖ :=
-        Finset.sum_le_sum fun i _ => derivativeComponent_norm_le_field _ _
+        Finset.sum_le_sum fun i _ => derivativeComponent_norm_le _ _
       _ = (d:ℝ)*‖WeakSobolevJet.field 1 U‖ := by simp
       _ ≤ _ := mul_le_mul_of_nonneg_left hG (Nat.cast_nonneg d)
   have hb : ‖F‖+2*(∑ i : Fin d,

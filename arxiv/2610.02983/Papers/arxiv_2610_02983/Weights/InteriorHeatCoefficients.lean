@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Weights.InteriorGaussianDifferential
 public import Papers.arxiv_2610_02983.Spatial.SeparableHeatPhase
 public import Papers.arxiv_2610_02983.Spatial.PeriodicHeatFlux
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! The manuscript's actual time-dependent Gaussian phase, correction, and k coefficient. -/
 public noncomputable section

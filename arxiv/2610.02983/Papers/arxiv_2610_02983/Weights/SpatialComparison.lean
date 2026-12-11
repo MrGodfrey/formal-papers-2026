@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Weights.SpatialDerivatives
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Analysis.Calculus.TangentCone.Real
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.TangentCone.Real
 
 /-! Actual spatial comparisons for both signs of the allowed exponential.
 The fixed profile supplies the Lipschitz constant; the power q^tau cancels. -/

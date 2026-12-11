@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.MollifiedInterpolation
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
 /-! The homogeneous L² interpolation inequality for a full-space weak
 derivative chain. The mollifier, its contraction and weak exchange, and the

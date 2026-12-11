@@ -17,7 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.WeightedNorm
-public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
 # Actual spatial weighted L² norms

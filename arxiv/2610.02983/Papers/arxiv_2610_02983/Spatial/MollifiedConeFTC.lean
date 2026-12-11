@@ -18,7 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.InwardConeTube
 public import Papers.arxiv_2610_02983.Spatial.DomainConvolution
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-! Fundamental theorem of calculus along genuine inward-cone segments for
 the mollifications of a domain weak derivative pair. The domain margin is

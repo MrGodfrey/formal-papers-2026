@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Weights.CoordinateDerivatives
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Smoothness on an open neighborhood of a compact set supplies actual
 derivative bounds. This explicitly uses the smooth-neighborhood representation

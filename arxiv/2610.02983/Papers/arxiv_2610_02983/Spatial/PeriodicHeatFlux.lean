@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SpacetimeHeatIdentity
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.Algebra.Ring.Periodic
+import Mathlib.Algebra.Ring.Periodic
 
 /-! Exact cancellation of the actual smooth heat time flux over a period. -/
 public noncomputable section

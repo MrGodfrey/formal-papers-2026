@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.TimeInterval
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! Classical H-valued trajectories supply the genuine distributional
 identity. This is used for approximants only, not imposed on B1 solutions. -/

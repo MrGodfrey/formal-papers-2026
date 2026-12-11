@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeConstant
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! The Bochner primitive of an L² derivative satisfies the actual weak
 identity. Scalar absolute continuity is used only inside the proof. -/

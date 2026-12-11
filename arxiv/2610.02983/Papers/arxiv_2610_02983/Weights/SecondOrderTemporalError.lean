@@ -151,15 +151,15 @@ theorem secondOrder_weighted_temporal_error_uniform (c C Ccomm β τStar : ℝ)
     have hh := (ρ.timeMap_extension_norm_comparison h s τ τStar hτStar hτ hm5 (s.difference g U)).1
     rw [← ρ.nodeMap_l2Norm g w τ] at hh
     linarith
-  have hCt : ‖M p.val.2.1‖ ≤ 180*F := by
+  have hCt : ‖M p.derivative‖ ≤ 180*F := by
     have he := hCont g s s w h L τ hL3 hm3 hτ pos.form_preserving pos.domain_preserving
       pos.inverse_preserving pos.coercive pos.commutator Creg hell p
     change _ ≤ 60*‖M (b.evolution g s (s.frozenMultiplier g μ) p)‖ at he
     rw [hp] at he
     have hh := (ρ.timeMap_extension_norm_comparison h s τ τStar hτStar hτ hm5 f).1
     rw [← ρ.nodeMap_l2Norm g w τ] at hh
-    linarith [norm_nonneg (M p.val.2.2),norm_nonneg ((s.frozenMultiplier g μ).map (M
-        (g.pathL2 p.val.1)))]
+    linarith [norm_nonneg (M p.operatorImage),norm_nonneg ((s.frozenMultiplier g μ).map (M
+        (g.pathL2 p.path)))]
   have henergy := hEnergy L hL4 g s ρ w τ c h hm4 pos.form_preserving
     (by simpa only [pow_one] using pos.coercive)
     (p.toTrajectory.domainError s u) hJ (p.toTrajectory.domainError_operator_L2 s u)
@@ -196,7 +196,7 @@ theorem secondOrder_weighted_temporal_error_uniform (c C Ccomm β τStar : ℝ)
   have hN : c*N^2 ≤ 466560*g.dt*F^2 := by
     have hf0 : 0 ≤ F := g.l2Norm_nonneg _
     have hprod := mul_le_mul (hnorm.trans (add_le_add hDt hCt)) herr
-      (norm_nonneg (M (g.pathL2 p.val.1-s.extensionLp g U))) (by positivity)
+      (norm_nonneg (M (g.pathL2 p.path-s.extensionLp g U))) (by positivity)
     calc
       c*N^2 ≤ _ := henergy
       _ ≤ (36*F+180*F)*(2160*g.dt*F) := hprod

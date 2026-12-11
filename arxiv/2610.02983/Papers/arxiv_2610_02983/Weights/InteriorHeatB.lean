@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Weights.InteriorHeatCoefficients
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-! Exact differentiation of the genuine heat B coefficient for the Gaussian phase. -/
 public noncomputable section

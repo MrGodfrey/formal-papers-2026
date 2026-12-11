@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Weights.SpatialDerivatives
 public import Papers.arxiv_2610_02983.Spatial.AffineProductDerivative
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! Uniform actual first and second derivatives within the closed domain for
 the square of the very same allowed exponential weight. -/

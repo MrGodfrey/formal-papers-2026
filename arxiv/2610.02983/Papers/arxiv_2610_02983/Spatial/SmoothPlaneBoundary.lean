@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SpacetimeHeatIdentity
-public import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Local zero data on an actual plane force the true tangential derivative
 to vanish. Normal derivative representations are derived, not assumed. -/

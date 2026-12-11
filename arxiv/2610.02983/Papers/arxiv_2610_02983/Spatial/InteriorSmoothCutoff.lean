@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SpatialTestDerivative
 public import Papers.arxiv_2610_02983.Spatial.SobolevJet
-public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Topology.MetricSpace.Thickening
 
 /-! A genuine compactly supported smooth cutoff inside an arbitrary open
 Euclidean domain, equal to one on a prescribed compact subset. -/

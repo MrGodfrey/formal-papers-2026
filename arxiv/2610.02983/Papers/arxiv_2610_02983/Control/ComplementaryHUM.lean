@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.PenalizedHUM
-public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-! Actual complementary orthogonal penalty: the retained terminal component vanishes exactly. -/
 public noncomputable section
@@ -65,14 +65,14 @@ theorem complementary_hum_optimality (R : X →L[ℝ] X) (O : X →L[ℝ] U)
       inner ℝ (O z) (O v)+η^2*inner ℝ (Fᗮ.starProjection z) (Fᗮ.starProjection v) =
         inner ℝ y (R v) := by
   have hb := complementaryHumOperator_bijective R O F η C hR hobs
-  obtain ⟨z,hz⟩ := hb.2 (R.adjoint y)
+  obtain ⟨z,hz⟩ := hb.surjective (R.adjoint y)
   have he (v : X) :
       inner ℝ (O z) (O v)+η^2*inner ℝ (Fᗮ.starProjection z) (Fᗮ.starProjection v) =
         inner ℝ y (R v) := by
     rw [← complementaryHumOperator_pairing,hz,R.adjoint_inner_left]
   refine ⟨z,he,?_⟩
   intro w hw
-  apply hb.1
+  apply hb.injective
   apply ext_inner_right ℝ
   intro v
   rw [complementaryHumOperator_pairing,complementaryHumOperator_pairing,hw,he]

@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Weights.SpatialDerivatives
 public import Papers.arxiv_2610_02983.Spatial.SobolevJet
-public import Mathlib.Data.Multiset.Sort
+import Mathlib.Data.Multiset.Sort
 
 /-! Fréchet tensors evaluated on coordinate directions are actual iterated
 coordinate derivatives. The derivative collection uses each multi-index once,

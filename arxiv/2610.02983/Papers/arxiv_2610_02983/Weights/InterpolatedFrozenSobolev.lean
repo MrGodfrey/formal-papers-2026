@@ -57,7 +57,7 @@ theorem interpolated_weighted_frozen_sobolev_uniform (hm : 0 < m)
         let J := fun t => domainSobolevJet hS hν hD
           (p.toTrajectory.domainValue t)
         MemLp J 2 g.timeMeasure ∧
-          ‖M p.val.2.1‖+WeakSobolevJet.spacetimeParameterNorm g w.q (ρ.multiplier w τ) J ≤
+          ‖M p.derivative‖+WeakSobolevJet.spacetimeParameterNorm g w.q (ρ.multiplier w τ) J ≤
             K*‖M (b.evolution g s μ p)‖ := by
   have hGraphParameters := interpolated_parameter_graph_uniform hS hν hD b.operator
     hbounded ρ hρ Ci Creg Ccomm hCi hCcomm hI hell
@@ -88,33 +88,34 @@ theorem interpolated_weighted_frozen_sobolev_uniform (hm : 0 < m)
   have hlow : ∀ᵐ t ∂g.timeMeasure, H*w.q t^(2*m) ≤ μ.value t :=
     hshift g extension w h L ((le_max_left _ _).trans hL) (hmesh.trans (min_le_left _ _))
   have hsum : WeakSobolevJet.spacetimeParameterNorm g w.q (ρ.multiplier w τ) J ≤
-      (2*m+1)*K*(‖M p.val.2.2‖+‖μ.map (M (g.pathL2 p.val.1))‖) := by
+      (2*m+1)*K*(‖M p.operatorImage‖+‖μ.map (M (g.pathL2 p.path))‖) := by
     have hpoint : ∀ᵐ t ∂g.timeMeasure,
         WeakSobolevJet.parameterNorm (w.q t) (ρ.multiplier w τ t) (J t) ≤
-          K * (‖M p.val.2.2 t‖ + ‖μ.map (M (g.pathL2 p.val.1)) t‖) := by
+          K * (‖M p.operatorImage t‖ + ‖μ.map (M (g.pathL2 p.path)) t‖) := by
       filter_upwards [hlow,p.toTrajectory_operator_ae,p.toTrajectory.domainValue_ae,
-        g.pathL2_ae p.val.1,ρ.timeMap_ae g w τ h.aestronglyMeasurable p.val.2.2,
-        ρ.timeMap_ae g w τ h.aestronglyMeasurable (g.pathL2 p.val.1),
-        μ.map_ae (M (g.pathL2 p.val.1))] with t ht hA hDval hval hMA hMv hμ
+        g.pathL2_ae p.path,ρ.timeMap_ae g w τ h.aestronglyMeasurable p.operatorImage,
+        ρ.timeMap_ae g w τ h.aestronglyMeasurable (g.pathL2 p.path),
+        μ.map_ae (M (g.pathL2 p.path))] with t ht hA hDval hval hMA hMv hμ
       have he := hR w τ t (μ.value t) ht (hw t) (hξ t) (hA2 t) (p.toTrajectory.domainValue t)
-      change M p.val.2.2 t = _ at hMA
-      change M (g.pathL2 p.val.1) t = _ at hMv
-      change g.pathL2 p.val.1 t = p.toTrajectory.value t at hval
+      change M p.operatorImage t = _ at hMA
+      change M (g.pathL2 p.path) t = _ at hMv
+      change g.pathL2 p.path t = p.toTrajectory.value t at hval
       rw [hMA,hμ,hMv,hval,← hDval,← hA]
       exact he
     simpa only [Nat.cast_mul, Nat.cast_ofNat] using
       WeakSobolevJet.spacetimeParameterNorm_le_two g w ρ τ h.aestronglyMeasurable hJ
-        (M p.val.2.2) (μ.map (M (g.pathL2 p.val.1))) hK.le hpoint
+        (M p.operatorImage) (μ.map (M (g.pathL2 p.path))) hK.le hpoint
   have hg := hgraph g s extension w h L τ ((le_max_right _ _).trans hL)
     (hmesh.trans (min_le_right _ _)) hτ hw hξ hA2 p
   refine ⟨hJ,?_⟩
-  have hd0 := norm_nonneg (M p.val.2.1)
-  have hx0 := norm_nonneg (M p.val.2.2)
-  have hy0 := norm_nonneg (μ.map (M (g.pathL2 p.val.1)))
-  change ‖M p.val.2.1‖+‖M p.val.2.2‖+‖μ.map (M (g.pathL2 p.val.1))‖ ≤
+  have hd0 := norm_nonneg (M p.derivative)
+  have hx0 := norm_nonneg (M p.operatorImage)
+  have hy0 := norm_nonneg (μ.map (M (g.pathL2 p.path)))
+  change ‖M p.derivative‖+‖M p.operatorImage‖+‖μ.map (M (g.pathL2 p.path))‖ ≤
     60*‖M (b.evolution g s μ p)‖ at hg
   have hmul := mul_le_mul_of_nonneg_left
-    (show ‖M p.val.2.2‖+‖μ.map (M (g.pathL2 p.val.1))‖ ≤ 60*‖M (b.evolution g s μ p)‖ by linarith)
+    (show ‖M p.operatorImage‖+‖μ.map (M (g.pathL2 p.path))‖ ≤
+      60*‖M (b.evolution g s μ p)‖ by linarith)
     (show 0 ≤ (2*m+1)*K by positivity)
   nlinarith
 end Papers.arxiv_2610_02983.CoerciveForm

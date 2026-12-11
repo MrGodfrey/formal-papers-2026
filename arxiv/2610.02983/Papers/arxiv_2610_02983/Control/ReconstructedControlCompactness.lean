@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Control.TimeCellReconstruction
 public import Papers.arxiv_2610_02983.Spatial.HilbertWeakSubsequence
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! Actual reconstructed controls in a common Bochner space,
    with weak subsequences and the original cost. -/

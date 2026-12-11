@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SpacetimeWeightedNorm
 public import Papers.arxiv_2610_02983.Spatial.SubdomainContinuity
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 /-! Square summation over actual measurable patches. The upper bound uses
 pointwise multiplicity, never the total number of mesh cells. -/

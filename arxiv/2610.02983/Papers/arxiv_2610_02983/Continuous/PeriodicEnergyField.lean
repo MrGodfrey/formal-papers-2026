@@ -34,14 +34,14 @@ variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     ((g.fieldsOperator+g.fieldsValue).comp (b.periodicGraphSubmodule g).subtypeL)
 
 theorem periodicEnergy_eq (p : b.PeriodicGraph g) :
-    b.periodicEnergy g p=b.timeEnergy (g.pathL2 p.val.1) p.val.2.2 := rfl
+    b.periodicEnergy g p=b.timeEnergy (g.pathL2 p.path) p.operatorImage := rfl
 
 theorem periodicEnergy_embed (p : b.PeriodicGraph g) :
-    b.embed.compLp (b.periodicEnergy g p)=g.pathL2 p.val.1 :=
+    b.embed.compLp (b.periodicEnergy g p)=g.pathL2 p.path :=
   b.timeEnergy_embed (((b.periodicGraph_mem g p.val).mp p.property).2.1)
 
 theorem periodicEnergy_embed_ae (p : b.PeriodicGraph g) :
-    (fun t => b.embed (b.periodicEnergy g p t)) =ᵐ[g.timeMeasure] g.pathL2 p.val.1 := by
+    (fun t => b.embed (b.periodicEnergy g p t)) =ᵐ[g.timeMeasure] g.pathL2 p.path := by
   have h := b.embed.coeFn_compLp (b.periodicEnergy g p)
   rw [b.periodicEnergy_embed] at h
   filter_upwards [h] with t ht

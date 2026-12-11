@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexTaylorInterpolation
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-! True Lebesgue squared interpolation errors on a simplex, including the
 actual Euclidean gradient fiber. These use classical derivative bounds. -/

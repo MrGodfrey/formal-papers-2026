@@ -17,6 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SpatialTestSobolev
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Poincare's inequality for actual compactly supported smooth functions
 in a slab. The estimate follows from the exact weak integration identity. -/

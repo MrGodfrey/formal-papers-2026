@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Control.PhysicalWeightSecond
 public import Papers.arxiv_2610_02983.Control.PhysicalRamp
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-! Localization of the original sine weight near the endpoints and on
 the middle third of the physical time interval. -/

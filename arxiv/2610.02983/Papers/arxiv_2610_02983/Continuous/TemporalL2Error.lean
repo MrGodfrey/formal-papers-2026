@@ -41,9 +41,9 @@ theorem temporal_l2_error_uniform (m : ℕ) (hm : 0 < m) (β : ℝ) (hβ : 0 < �
         let u := fun i => (b.eulerSolution g s μ hμ f i : H)
         ∃! p : b.PeriodicGraph g,
           b.evolution g s (s.frozenMultiplier g μ) p = s.extensionLp g f ∧
-          ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 +
-            ‖(s.frozenMultiplier g μ).map (g.pathL2 p.val.1)‖^2 ≤ 16*(g.l2Norm f)^2 ∧
-          ‖g.pathL2 p.val.1 - s.extensionLp g u‖ ≤ 12*g.dt*g.l2Norm f := by
+          ‖p.derivative‖^2 + ‖p.operatorImage‖^2 +
+            ‖(s.frozenMultiplier g μ).map (g.pathL2 p.path)‖^2 ≤ 16*(g.l2Norm f)^2 ∧
+          ‖g.pathL2 p.path - s.extensionLp g u‖ ≤ 12*g.dt*g.l2Norm f := by
   obtain ⟨L₁,δ₁,hL₁,hδ₁,hsolve⟩ := b.frozen_periodic_uniform m hm β hβ
   refine ⟨max L₁ (eulerShiftThreshold m β), min δ₁ (cellThreshold β 0 0),
     hL₁.trans (le_max_left _ _), lt_min hδ₁ (cellThreshold_pos hβ le_rfl le_rfl), ?_⟩
@@ -55,21 +55,21 @@ theorem temporal_l2_error_uniform (m : ℕ) (hm : 0 < m) (β : ℝ) (hβ : 0 < �
   obtain ⟨p,hp,huniq⟩ := hsolve g s s w h L hLf hmf (s.extensionLp g f)
   refine ⟨p, ⟨hp.1, ?_, ?_⟩, ?_⟩
   · simpa only [s.extensionLp_norm] using hp.2
-  · let e := g.pathL2 p.val.1 - s.extensionLp g u
+  · let e := g.pathL2 p.path - s.extensionLp g u
     let Δ := g.affineLp u - s.extensionLp g u
     obtain ⟨q,hq,_⟩ := hsolve g s.opposite s w h L hLf hmf e
-    have hd : ‖q.val.2.1‖ ≤ 4*‖e‖ := by
-      nlinarith [hq.2, sq_nonneg ‖q.val.2.2‖,
-        sq_nonneg ‖(s.frozenMultiplier g μ).map (g.pathL2 q.val.1)‖,
-        norm_nonneg q.val.2.1, norm_nonneg e]
+    have hd : ‖q.derivative‖ ≤ 4*‖e‖ := by
+      nlinarith [hq.2, sq_nonneg ‖q.operatorImage‖,
+        sq_nonneg ‖(s.frozenMultiplier g μ).map (g.pathL2 q.path)‖,
+        norm_nonneg q.derivative, norm_nonneg e]
     have he := b.temporal_error_duality g s μ hμ f p q hp.1
     change inner ℝ e (b.evolution g s.opposite (s.frozenMultiplier g μ) q) =
-      -s.sign * inner ℝ Δ q.val.2.1 at he
+      -s.sign * inner ℝ Δ q.derivative at he
     rw [hq.1,real_inner_self_eq_norm_sq] at he
     have hab := congrArg abs he
     have hs : |s.sign|=1 := by cases s <;> norm_num [Orientation.sign]
     rw [abs_of_nonneg (sq_nonneg _), abs_mul, abs_neg, hs, one_mul] at hab
-    have hcs : ‖e‖^2 ≤ ‖Δ‖*‖q.val.2.1‖ := hab.trans_le (abs_real_inner_le_norm _ _)
+    have hcs : ‖e‖^2 ≤ ‖Δ‖*‖q.derivative‖ := hab.trans_le (abs_real_inner_le_norm _ _)
     have hdef := g.affineLp_defect_le s u
     change ‖Δ‖ ≤ g.dt*g.l2Norm (s.difference g u) at hdef
     have hg := b.eulerExtension_graph_bound g s hm hLe w h hme f

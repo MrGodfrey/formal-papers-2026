@@ -20,6 +20,7 @@ public import Papers.arxiv_2610_02983.Control.PhysicalObservationUniform
 public import Papers.arxiv_2610_02983.Spatial.MultiplierContinuity
 public import Papers.arxiv_2610_02983.Spatial.Observation
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-! Actual L2 conforming subspace operators: orthogonal loads, multiplication
 potentials and observed-region controls. No concrete mesh is asserted here. -/

@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Weights.IntrinsicSmoothClosure
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! Uniform relative bounds for actual interior derivatives of the allowed
 weights. Neither derivatives on the boundary nor an exterior extension occur. -/

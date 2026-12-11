@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.PhysicalFiniteDiagonal
 public import Papers.arxiv_2610_02983.Spatial.CartesianReconstructionInterface
 public import Papers.arxiv_2610_02983.Spatial.AllowedCartesianTestTime
-public import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! The original squared-weight test on the actual physical Hilbert space,
 including its genuine operator-norm derivative. -/

@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.HilbertWeakSubsequence
 public import Papers.arxiv_2610_02983.Spatial.DirichletSpace
 public import Papers.arxiv_2610_02983.Spatial.SobolevHilbert
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! The original H¹₀ space is retained under a bounded weak subsequence.
 Both actual L² derivative fields converge weakly along the same extraction. -/

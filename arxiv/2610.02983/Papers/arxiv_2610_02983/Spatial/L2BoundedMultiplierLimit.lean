@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.StrongL2NormLimit
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! Strong L² convergence under actual bounded scalar multipliers. These
 limits are used to pass a smooth scalar chain rule to weak derivatives. -/

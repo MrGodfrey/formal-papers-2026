@@ -75,7 +75,7 @@ theorem cartesianKuhnSimplex_points_step (o δ : Fin d → ℝ) (hδ : ∀ j, 0 
   · subst j
     simp only [Equiv.symm_apply_apply,Fin.val_succ,Fin.val_castSucc,Nat.lt_succ_self,
       lt_self_iff_false,ite_true,ite_false,add_zero,EuclideanSpace.basisFun_apply]
-    simp
+    simp only [add_sub_add_left_eq_sub, PiLp.single_eq_same, mul_one]
     ring
   · have hn : π.symm j ≠ k := fun ht => he (by rw [← ht,π.apply_symm_apply])
     have hc : π.symm j ≤ k ↔ π.symm j < k :=

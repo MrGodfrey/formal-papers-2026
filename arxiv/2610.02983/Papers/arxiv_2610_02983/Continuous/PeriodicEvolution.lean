@@ -61,7 +61,7 @@ variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [Complet
 estimate is inferred from this continuity statement. -/
 @[expose]
 def evolutionFields (s : Orientation) (μ : BoundedMultiplier g.timeMeasure) :
-    g.PeriodicFields (H := H) →L[ℝ] Lp H 2 g.timeMeasure :=
+    g.PeriodicFieldSpace (H := H) →L[ℝ] Lp H 2 g.timeMeasure :=
   s.sign • g.fieldsDerivative + g.fieldsOperator + μ.continuousLinearMap.comp g.fieldsValue
 
 /-- The signed time derivative plus the form operator and the potential, acting on periodic
@@ -75,10 +75,14 @@ theorem evolution_ae (s : Orientation) (μ : BoundedMultiplier g.timeMeasure)
     (p : b.PeriodicGraph g) :
     b.evolution g s μ p =ᵐ[g.timeMeasure] (fun t => s.sign • p.toTrajectory.derivative t +
       b.operator (p.toTrajectory.domainValue t) + μ.value t • p.toTrajectory.value t) := by
-  change s.sign • p.val.2.1 + p.val.2.2 + μ.map (g.pathL2 p.val.1) =ᵐ[g.timeMeasure] _
-  filter_upwards [Lp.coeFn_add (s.sign • p.val.2.1 + p.val.2.2) (μ.map (g.pathL2 p.val.1)),
-    Lp.coeFn_add (s.sign • p.val.2.1) p.val.2.2, Lp.coeFn_smul s.sign p.val.2.1,
-    μ.map_ae (g.pathL2 p.val.1), g.pathL2_ae p.val.1, p.toTrajectory_operator_ae]
+  change s.sign • p.derivative + p.operatorImage +
+    μ.map (g.pathL2 p.path) =ᵐ[g.timeMeasure] _
+  filter_upwards [Lp.coeFn_add (s.sign • p.derivative +
+    p.operatorImage) (μ.map (g.pathL2 p.path)),
+    Lp.coeFn_add (s.sign • p.derivative) p.operatorImage,
+      Lp.coeFn_smul s.sign p.derivative,
+    μ.map_ae (g.pathL2 p.path), g.pathL2_ae p.path,
+    p.toTrajectory_operator_ae]
     with t ht hsum hsmul hμ hv ha
   simp only [Pi.add_apply, Pi.smul_apply] at ht hsum hsmul
   rw [ht, hsum, hsmul, hμ, hv, ← ha]
@@ -99,10 +103,10 @@ omit [CompleteSpace H] in
 /-- A strong limit of genuine graph trajectories retains the original weak
 regularity and endpoint traces. This proves preservation, not existence of limits. -/
 theorem periodicGraph_mem_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
-    (p : ι → b.PeriodicGraph g) (q : g.PeriodicFields (H := H))
-    (htrace : Tendsto (fun i => (p i).val.1) l (𝓝 q.1))
-    (hderivative : Tendsto (fun i => (p i).val.2.1) l (𝓝 q.2.1))
-    (hoperator : Tendsto (fun i => (p i).val.2.2) l (𝓝 q.2.2)) :
+    (p : ι → b.PeriodicGraph g) (q : g.PeriodicFieldSpace (H := H))
+    (htrace : Tendsto (fun i => (p i).path) l (𝓝 q.fields.path))
+    (hderivative : Tendsto (fun i => (p i).derivative) l (𝓝 q.fields.derivative))
+    (hoperator : Tendsto (fun i => (p i).operatorImage) l (𝓝 q.fields.operatorImage)) :
     q ∈ b.periodicGraphSubmodule g := by
   apply (b.periodicGraph_isClosed g).mem_of_tendsto
     (htrace.prodMk_nhds (hderivative.prodMk_nhds hoperator))

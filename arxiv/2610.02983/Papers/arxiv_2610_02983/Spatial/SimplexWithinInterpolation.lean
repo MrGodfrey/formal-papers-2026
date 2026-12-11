@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexTaylorInterpolation
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-! Nodal Taylor estimates from genuine derivatives within a closed simplex.
 The derivative field is linked by HasFDerivWithinAt; no exterior extension is used. -/

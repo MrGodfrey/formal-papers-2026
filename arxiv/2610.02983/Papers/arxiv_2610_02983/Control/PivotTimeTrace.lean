@@ -18,6 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeEnergy
 public import Papers.arxiv_2610_02983.Continuous.TimeTraceBound
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! The full closed-interval H trace is bounded by the actual value and mass-weighted derivative L2
    norms. -/

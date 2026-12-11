@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.PhysicalCutoff
-public import Mathlib.Algebra.Order.Group.MinMax
+import Mathlib.Algebra.Order.Group.MinMax
 
 /-! A concrete Lipschitz cutoff, sufficient for the discrete argument.
 Replacing the manuscript's smooth cutoff preserves its node values,

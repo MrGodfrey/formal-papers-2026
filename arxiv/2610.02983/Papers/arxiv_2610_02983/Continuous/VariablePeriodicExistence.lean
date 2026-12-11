@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.PeriodicSolutionOperator
-public import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Topology.MetricSpace.Contracting
 
 /-! Arbitrary nonnegative bounded measurable coefficients, including
 frozen nodal coefficients: existence follows from the constructed constant

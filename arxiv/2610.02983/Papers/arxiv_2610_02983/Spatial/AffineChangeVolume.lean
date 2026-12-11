@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexReferenceInverse
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-! Actual invertible affine changes of Euclidean coordinates, including
 the Jacobian in restricted volume and scalar integrals. -/

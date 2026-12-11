@@ -17,7 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplicialPartition
-public import Mathlib.Analysis.Convex.Combination
+import Mathlib.Analysis.Convex.Combination
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 /-! Actual barycentric nodal interpolation on a genuine Euclidean simplex.
 Only pointwise functions are interpolated here; no L² class is evaluated at

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.TensorCoordinateL2
-public import Mathlib.Topology.UniformSpace.UniformApproximation
+import Mathlib.Topology.UniformSpace.UniformApproximation
 
 /-! Strong convergence of the finitely many actual H² components yields a
 uniformly Cauchy sequence and a continuous limit on the same convex compact

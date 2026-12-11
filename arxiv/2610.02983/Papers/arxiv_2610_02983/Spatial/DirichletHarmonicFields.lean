@@ -32,15 +32,15 @@ variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [Complet
   (B : CoerciveForm H V) (g : TimeGrid) (j : ℤ) (x y : B.operatorGraph)
 
 private theorem harmonicGraphValueLp :
-    g.pathL2 (B.harmonicGraph g j x y).val.1=g.harmonicLp j (B.graphH x) (B.graphH y) := by
+    g.pathL2 (B.harmonicGraph g j x y).path=g.harmonicLp j (B.graphH x) (B.graphH y) := by
   apply Lp.ext
-  filter_upwards [g.pathL2_ae (B.harmonicGraph g j x y).val.1,
+  filter_upwards [g.pathL2_ae (B.harmonicGraph g j x y).path,
     g.harmonicLp_ae j (B.graphH x) (B.graphH y),ae_restrict_mem measurableSet_Ioo]
     with t h1 h2 ht
   rw [h1,g.clampPath_on _ t ⟨ht.1.le,ht.2.le⟩,B.harmonicGraph_trace,h2]
 
 private theorem harmonicGraphDerivativeLp :
-    (B.harmonicGraph g j x y).val.2.1=
+    (B.harmonicGraph g j x y).derivative=
       g.harmonicLp j (g.angularFrequency j • B.graphH y) (-g.angularFrequency j • B.graphH x) := by
   apply Lp.ext
   filter_upwards [B.harmonicGraph_derivative_ae g j x y,
@@ -54,18 +54,18 @@ end
 
 theorem dirichlet_harmonic_value_Lp :
     let B := (boundedDirichletOriginalForm hS hd hb).model
-    g.pathL2 (B.harmonicGraph g j x y).val.1=g.harmonicLp j (B.graphH x) (B.graphH y) := by
+    g.pathL2 (B.harmonicGraph g j x y).path=g.harmonicLp j (B.graphH x) (B.graphH y) := by
   exact harmonicGraphValueLp (boundedDirichletOriginalForm hS hd hb).model g j x y
 
 theorem dirichlet_harmonic_derivative_Lp :
     let B := (boundedDirichletOriginalForm hS hd hb).model
-    (B.harmonicGraph g j x y).val.2.1=
+    (B.harmonicGraph g j x y).derivative=
       g.harmonicLp j (g.angularFrequency j • B.graphH y) (-g.angularFrequency j • B.graphH x) := by
   exact harmonicGraphDerivativeLp (boundedDirichletOriginalForm hS hd hb).model g j x y
 
 theorem dirichlet_harmonic_operator_Lp :
     let B := (boundedDirichletOriginalForm hS hd hb).model
-    (B.harmonicGraph g j x y).val.2.2=g.harmonicLp j (B.graphA x) (B.graphA y) := by
+    (B.harmonicGraph g j x y).operatorImage=g.harmonicLp j (B.graphA x) (B.graphA y) := by
   intro B
   exact Lp.ext ((B.harmonicGraph_operator_ae g j x y).trans (g.harmonicLp_ae j _ _).symm)
 

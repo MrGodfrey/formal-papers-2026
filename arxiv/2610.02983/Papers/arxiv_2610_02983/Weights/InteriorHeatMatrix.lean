@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Weights.InteriorGaussianGeometry
 public import Papers.arxiv_2610_02983.Spatial.SmoothLaplacianProduct
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 /-! The genuine Hessian and Laplacian in the spatial matrix of the heat
 Carleman identity, specialized to the manuscript's Gaussian profile. -/

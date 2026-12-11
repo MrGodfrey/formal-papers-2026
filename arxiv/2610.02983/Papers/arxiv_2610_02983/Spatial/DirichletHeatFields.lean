@@ -47,7 +47,7 @@ theorem dirichletHeatFields_apply {S : Set (SpatialCoordinates d)} (hS : IsOpen 
     (hb : Bornology.IsBounded S) (g : TimeGrid)
     (p : (boundedDirichletOriginalForm hS hd hb).model.PeriodicGraph g) :
     dirichletHeatFields hS hd hb g p=
-      (g.pathL2 p.val.1,p.val.2.1,p.val.2.2,dirichletPeriodicGradient hS hd hb g p) := rfl
+      (g.pathL2 p.path,p.derivative,p.operatorImage,dirichletPeriodicGradient hS hd hb g p) := rfl
 
 /-- Extends each of the four Dirichlet heat fields by zero from the subdomain. -/
 @[expose]

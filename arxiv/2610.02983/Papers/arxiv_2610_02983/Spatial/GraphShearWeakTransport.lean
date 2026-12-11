@@ -43,8 +43,7 @@ theorem IsWeakSpatialDerivative.graphShear_normal_pullback
   let hm := spatialGraphShear_measurePreserving_restrict r ψ hψ htrans T
   have hST : F.symm ⁻¹' (F ⁻¹' T) ⊆ T := by
     intro x hx
-    change F (F.symm x) ∈ T at hx
-    simpa only [F.apply_symm_apply] using hx
+    simpa only [Set.mem_preimage, F.apply_symm_apply] using hx
   rw [IsWeakSpatialDerivative.iff_integral] at hw ⊢
   intro φ
   rw [integral_mul_homeomorphPullbackLp,integral_mul_homeomorphPullbackLp]
@@ -79,6 +78,51 @@ theorem IsWeakSpatialDerivative.mul_of_derivative_zero {S : Set (SpatialCoordina
   have hh := hu.mul hS (ae_restrict_mem hS.measurableSet) w z hw hdz
   simpa only [hz,add_zero] using hh
 
+private theorem graphShear_test_derivative
+    (r : Fin d) (ψ : SpatialCoordinates d → ℝ) (hψ : ContDiff ℝ ∞ ψ)
+    {C : NNReal} (hC : LipschitzWith C ψ)
+    (htrans : ∀ (x : SpatialCoordinates d) (t : ℝ),
+      ψ (x + t • EuclideanSpace.basisFun (Fin d) ℝ r) = ψ x) (i : Fin d) :
+    let F := spatialGraphShear r ψ hψ.continuous htrans
+    let hm := spatialGraphShear_measurePreserving_restrict r ψ hψ htrans T
+    let P := homeomorphPullbackLp F hm
+    let S := F ⁻¹' T
+    let w := (graphSlopeMultiplier ψ hψ hC i).restrictMeasure (ν :=
+      volume.restrict S) Measure.restrict_le_self
+    ∀ (hST : F.symm ⁻¹' S ⊆ T) (φ : SpatialTest S),
+    let χ := φ.pullbackSmoothHomeomorph F.symm (spatialGraphShear_symm_contDiff r ψ hψ htrans) hST
+    P (χ.derivativeLp (volume.restrict T) (EuclideanSpace.basisFun (Fin d) ℝ i))=
+      φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ i)-
+        w.map (φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ r)) := by
+  intro F hm P S w hST φ χ
+  apply Lp.ext
+  filter_upwards [homeomorphPullbackLp_ae F hm (χ.derivativeLp (volume.restrict T)
+      (EuclideanSpace.basisFun (Fin d) ℝ i)),
+    hm.quasiMeasurePreserving.ae (χ.derivativeLp_ae (volume.restrict T) (EuclideanSpace.basisFun
+        (Fin d) ℝ i)),
+    φ.derivativeLp_ae (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ i),
+    φ.derivativeLp_ae (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ r),
+    w.map_ae (φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ r)),
+    Lp.coeFn_sub (φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ i))
+      (w.map (φ.derivativeLp (volume.restrict S)
+        (EuclideanSpace.basisFun (Fin d) ℝ r)))] with x hx hy hdi hdr hw hs
+  rw [hx]
+  -- Expand composition with F at the derivative representative.
+  change χ.derivativeLp (volume.restrict T) (EuclideanSpace.basisFun (Fin d) ℝ i) (F x)=_
+  rw [hy,hs]
+  simp only [Pi.sub_apply,hw,hdi,hdr,smul_eq_mul]
+  rw [SpatialTest.pullbackGraphShear_symm_derivative φ r ψ hψ htrans hST (F x)
+    (EuclideanSpace.basisFun (Fin d) ℝ i)]
+  -- Expand the inverse-shear test and the pointwise slope multiplier.
+  change fderiv ℝ φ.value (F.symm (F x)) _ -
+    fderiv ℝ ψ (F x) _ * fderiv ℝ φ.value (F.symm (F x)) _ = _
+  rw [F.symm_apply_apply]
+  have hi' := spatialGraphShear_fderiv_invariant r ψ hψ htrans x (ψ x)
+  -- The forward shear translates x by ψ x in the normal direction.
+  change fderiv ℝ ψ (F x)=fderiv ℝ ψ x at hi'
+  rw [hi']
+  rfl
+
 theorem IsWeakSpatialDerivative.graphShear_pullback (hT : IsOpen T)
     (r : Fin d) (ψ : SpatialCoordinates d → ℝ) (hψ : ContDiff ℝ ∞ ψ)
     {C : NNReal} (hC : LipschitzWith C ψ)
@@ -104,11 +148,13 @@ theorem IsWeakSpatialDerivative.graphShear_pullback (hT : IsOpen T)
   have hS : IsOpen S := hT.preimage F.continuous
   have hST : F.symm ⁻¹' S ⊆ T := by
     intro x hx
+    -- Membership in S unfolds to membership in the preimage of T under F.
     change F (F.symm x) ∈ T at hx
     simpa only [F.apply_symm_apply] using hx
   have hwr := hr.graphShear_normal_pullback r ψ hψ htrans
   have hp := hwr.mul_of_derivative_zero hS w (graphSlopeMultiplier_contDiff ψ hψ hC i).contDiffOn
     (Eventually.of_forall fun x => graphSlopeMultiplier_normal_derivative r ψ hψ hC htrans i x)
+  -- The local names P and w expand to the pullback and restricted slope maps.
   change IsWeakSpatialDerivative (volume.restrict S) S (EuclideanSpace.basisFun (Fin d) ℝ i) (P u)
     (P vi+w.map (P vr))
   intro φ
@@ -119,40 +165,16 @@ theorem IsWeakSpatialDerivative.graphShear_pullback (hT : IsOpen T)
       hm.quasiMeasurePreserving.ae (χ.toLp_ae (volume.restrict T)),φ.toLp_ae (volume.restrict S)]
           with x hx hy hz
     rw [hx]
+    -- Evaluation of the composed pullback uses the representative at F x.
     change χ.toLp (volume.restrict T) (F x)=_
     rw [hy,hz]
     exact congrArg φ.value (F.symm_apply_apply x)
-  have hd : P (χ.derivativeLp (volume.restrict T) (EuclideanSpace.basisFun (Fin d) ℝ i))=
-      φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ i)-
-        w.map (φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ r)) := by
-    apply Lp.ext
-    filter_upwards [homeomorphPullbackLp_ae F hm (χ.derivativeLp (volume.restrict T)
-        (EuclideanSpace.basisFun (Fin d) ℝ i)),
-      hm.quasiMeasurePreserving.ae (χ.derivativeLp_ae (volume.restrict T) (EuclideanSpace.basisFun
-          (Fin d) ℝ i)),
-      φ.derivativeLp_ae (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ i),
-      φ.derivativeLp_ae (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ r),
-      w.map_ae (φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ r)),
-      Lp.coeFn_sub (φ.derivativeLp (volume.restrict S) (EuclideanSpace.basisFun (Fin d) ℝ i))
-        (w.map (φ.derivativeLp (volume.restrict S)
-          (EuclideanSpace.basisFun (Fin d) ℝ r)))] with x hx hy hdi hdr hw hs
-    rw [hx]
-    change χ.derivativeLp (volume.restrict T) (EuclideanSpace.basisFun (Fin d) ℝ i) (F x)=_
-    rw [hy,hs]
-    simp only [Pi.sub_apply,hw,hdi,hdr,smul_eq_mul]
-    rw [SpatialTest.pullbackGraphShear_symm_derivative φ r ψ hψ htrans hST (F x)
-      (EuclideanSpace.basisFun (Fin d) ℝ i)]
-    change fderiv ℝ φ.value (F.symm (F x)) _ -
-      fderiv ℝ ψ (F x) _ * fderiv ℝ φ.value (F.symm (F x)) _ = _
-    rw [F.symm_apply_apply]
-    have hi' := spatialGraphShear_fderiv_invariant r ψ hψ htrans x (ψ x)
-    change fderiv ℝ ψ (F x)=fderiv ℝ ψ x at hi'
-    rw [hi']
-    rfl
+  have hd := graphShear_test_derivative r ψ hψ hC htrans i hST φ
   have he := hi χ
   rw [← P.inner_map_map u _,← P.inner_map_map vi _,hd,hv,inner_sub_right] at he
   have hpφ := hp φ
   rw [w.inner_map_left] at hpφ
+  -- The weak derivative identity uses the L² inner product.
   change inner ℝ (P u) _ = -inner ℝ (P vi+w.map (P vr)) _
   rw [inner_add_left]
   linarith
@@ -217,11 +239,13 @@ theorem graphShearPullback_tendsto {U : ℕ → WeakSobolevJet d 1 (volume.restr
   apply tendsto_pi_nhds.mpr
   intro k
   fin_cases k
+  -- Order zero of the pulled-back jet is its scalar value field.
   · change Tendsto (fun n => (OperatorMultiplier.const scalarZeroFiber).continuousLinearMap (P
       (value (U n)))) atTop
       (𝓝 ((OperatorMultiplier.const scalarZeroFiber).continuousLinearMap (P (value u))))
     exact ((OperatorMultiplier.const scalarZeroFiber).continuousLinearMap.continuous.tendsto _).comp
       ((P.continuous.tendsto _).comp (valueCLM.continuous.tendsto u |>.comp ht))
+  -- Order one assembles the pulled-back directional derivatives.
   · change Tendsto (fun n => firstGradientAssembly (fun i => P (derivativeComponent
       (Sym.cons i Sym.nil) (field 1 (U n)))+
         (w i).map (P (derivativeComponent (Sym.cons r Sym.nil) (field 1 (U n)))))) atTop
@@ -268,11 +292,13 @@ theorem graphShearPullback_gradient_bound (u : WeakSobolevJet d 1 (volume.restri
   let w i := (graphSlopeMultiplier ψ hψ hC i).restrictMeasure (ν :=
     volume.restrict (F ⁻¹' T)) Measure.restrict_le_self
   let G i := derivativeComponent (Sym.cons i Sym.nil) (field 1 u)
+  -- Expand the first-order field of the pulled-back jet.
   change ‖firstGradientAssembly (fun i => P (G i)+(w i).map (P (G r)))‖^2 ≤ _
   rw [firstGradientAssembly_norm_sq]
   have hn (i : Fin d) : ‖P (G i)+(w i).map (P (G r))‖ ≤ (1+(C : ℝ))*‖field 1 u‖ := by
     apply (norm_add_le _ _).trans
     have hw := (w i).seminorm_le (P (G r))
+    -- Restriction of the slope multiplier preserves its defining bound C.
     change ‖(w i).map (P (G r))‖ ≤ (C : ℝ)*‖P (G r)‖ at hw
     rw [P.norm_map] at hw ⊢
     calc

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.WeakH2LocalContinuous
-public import Mathlib.MeasureTheory.Measure.OpenPos
+import Mathlib.MeasureTheory.Measure.OpenPos
 
 /-! Every original weak H² state in dimensions at most three has a genuine
 continuous representative on its open domain. This is an interior result;

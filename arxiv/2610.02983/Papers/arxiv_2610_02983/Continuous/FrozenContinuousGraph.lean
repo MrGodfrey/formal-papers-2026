@@ -72,31 +72,31 @@ omit [CompleteSpace H] in
 theorem periodic_graph_perturbation (μ ξ : BoundedMultiplier g.timeMeasure)
     (hrel : ∀ᵐ t ∂g.timeMeasure, |μ.value t - ξ.value t| ≤ (1 / 4 : ℝ) * |μ.value t|)
     (p : b.PeriodicGraph g)
-    (hgraph : ‖p.val.2.1‖ ^ 2 + ‖p.val.2.2‖ ^ 2 + ‖μ.map (g.pathL2 p.val.1)‖ ^ 2 ≤
+    (hgraph : ‖p.derivative‖ ^ 2 + ‖p.operatorImage‖ ^ 2 + ‖μ.map (g.pathL2 p.path)‖ ^ 2 ≤
       2 * ‖b.evolution g s μ p‖ ^ 2) :
-    ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + ‖ξ.map (g.pathL2 p.val.1)‖^2 ≤
+    ‖p.derivative‖^2 + ‖p.operatorImage‖^2 + ‖ξ.map (g.pathL2 p.path)‖^2 ≤
       16*‖b.evolution g s ξ p‖^2 := by
-  let v := g.pathL2 p.val.1
+  let v := g.pathL2 p.path
   have hd := μ.map_sub_norm_le ξ (1/4) hrel v
   have he : b.evolution g s μ p = b.evolution g s ξ p + (μ.map v - ξ.map v) := by
-    change s.sign • p.val.2.1 + p.val.2.2 + μ.map v =
-      (s.sign • p.val.2.1 + p.val.2.2 + ξ.map v) + (μ.map v - ξ.map v)
+    change s.sign • p.derivative + p.operatorImage + μ.map v =
+      (s.sign • p.derivative + p.operatorImage + ξ.map v) + (μ.map v - ξ.map v)
     abel
   have hnorm : ‖b.evolution g s μ p‖ ≤ ‖b.evolution g s ξ p‖ + (1/4)*‖μ.map v‖ := by
     rw [he]
     exact (norm_add_le _ _).trans (add_le_add le_rfl hd)
   have hsq := (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr hnorm
   have hyoung := sq_nonneg (‖b.evolution g s ξ p‖ - (1/4)*‖μ.map v‖)
-  have htotal : ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + ‖μ.map v‖^2 ≤
+  have htotal : ‖p.derivative‖^2 + ‖p.operatorImage‖^2 + ‖μ.map v‖^2 ≤
       8*‖b.evolution g s ξ p‖^2 := by
-    change ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + ‖μ.map v‖^2 ≤ _ at hgraph
-    nlinarith [sq_nonneg ‖p.val.2.1‖, sq_nonneg ‖p.val.2.2‖]
+    change ‖p.derivative‖^2 + ‖p.operatorImage‖^2 + ‖μ.map v‖^2 ≤ _ at hgraph
+    nlinarith [sq_nonneg ‖p.derivative‖, sq_nonneg ‖p.operatorImage‖]
   have hx : ‖ξ.map v‖ ≤ (5/4)*‖μ.map v‖ := by
     have hh := norm_sub_le (μ.map v) (μ.map v - ξ.map v)
     rw [sub_sub_cancel] at hh
     linarith
   have hxsq := (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr hx
-  nlinarith [sq_nonneg ‖p.val.2.1‖, sq_nonneg ‖p.val.2.2‖, sq_nonneg ‖μ.map v‖]
+  nlinarith [sq_nonneg ‖p.derivative‖, sq_nonneg ‖p.operatorImage‖, sq_nonneg ‖μ.map v‖]
 
 /-- Both directions, full weak space, original nodal shift, constant independent of T/L/qmax. -/
 theorem frozen_periodic_graph_sq (extension : Orientation) {w : TimeWeight} {β : ℝ}
@@ -107,16 +107,16 @@ theorem frozen_periodic_graph_sq (extension : Orientation) {w : TimeWeight} {β 
     (hcell : β * g.dt * w.max ^ 2 ≤ 1 / 2)
     (hmesh : (2 * (2 * m : ℝ) * 2 ^ (2 * m - 1) * β) * g.dt * w.max ^ 2 ≤ 1 / 4)
     (p : b.PeriodicGraph g) :
-    ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 +
-      ‖(extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))).map (g.pathL2 p.val.1)‖^2 ≤
+    ‖p.derivative‖^2 + ‖p.operatorImage‖^2 +
+      ‖(extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))).map (g.pathL2 p.path)‖^2 ≤
       16*‖b.evolution g s (extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))) p‖^2 := by
   apply b.periodic_graph_perturbation g s (h.shiftMultiplier m L hL)
   · filter_upwards [h.shift_frozen_relative extension hm hL hcell] with t ht
     exact ht.trans (mul_le_mul_of_nonneg_right hmesh (abs_nonneg _))
   · have he := b.shifted_periodic_graph_sq g s h hm hL hqc hlower p
     have hh := mul_le_mul_of_nonneg_right hsmall (sq_nonneg ‖(h.shiftMultiplier m L hL).map
-        (g.pathL2 p.val.1)‖)
-    nlinarith [sq_nonneg ‖p.val.2.1‖, sq_nonneg ‖p.val.2.2‖]
+        (g.pathL2 p.path)‖)
+    nlinarith [sq_nonneg ‖p.derivative‖, sq_nonneg ‖p.operatorImage‖]
 
 /-- Every L² load, with the time sign and the cell extension chosen independently. -/
 theorem frozen_periodic_wellposed (extension : Orientation)
@@ -129,8 +129,8 @@ theorem frozen_periodic_wellposed (extension : Orientation)
     (f : Lp H 2 g.timeMeasure) :
     ∃! p : b.PeriodicGraph g,
       b.evolution g s (extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))) p = f ∧
-      ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 +
-        ‖(extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))).map (g.pathL2 p.val.1)‖^2 ≤
+      ‖p.derivative‖^2 + ‖p.operatorImage‖^2 +
+        ‖(extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))).map (g.pathL2 p.path)‖^2 ≤
         16*‖f‖^2 := by
   have hn : ∀ᵐ t ∂g.timeMeasure,
       0 ≤ (extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))).value t := by
@@ -150,9 +150,9 @@ theorem frozen_periodic_uniform (m : ℕ) (hm : 0 < m) (β : ℝ) (hβ : 0 < β)
         (_h : TimeWeightRegularity w g β) (L : ℝ), L₀ ≤ L → g.dt*w.max^2 ≤ δ →
         ∀ f : Lp H 2 g.timeMeasure, ∃! p : b.PeriodicGraph g,
           b.evolution g s (extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))) p = f ∧
-          ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 +
+          ‖p.derivative‖^2 + ‖p.operatorImage‖^2 +
             ‖(extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))).map
-                (g.pathL2 p.val.1)‖^2 ≤
+                (g.pathL2 p.path)‖^2 ≤
             16*‖f‖^2 := by
   let C : ℝ := 2*(2*m : ℝ)*2^(2*m-1)*β
   have hC : 0 ≤ C := by dsimp [C]; positivity

@@ -49,32 +49,32 @@ theorem exists_weighted_graph {g : TimeGrid} {w : TimeWeight} {β : ℝ}
     (p : b.PeriodicGraph g) :
     ∃ q : b.PeriodicGraph g,
       let M := ρ.timeMap g w τ h.aestronglyMeasurable
-      let B := (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.val.1))).toLp
-        (fun t => ρ.logDerivativeAction h τ t (g.pathL2 q.val.1 t))
-      g.pathL2 q.val.1 = M (g.pathL2 p.val.1) ∧ q.val.2.1 = B + M p.val.2.1 := by
+      let B := (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.path))).toLp
+        (fun t => ρ.logDerivativeAction h τ t (g.pathL2 q.path t))
+      g.pathL2 q.path = M (g.pathL2 p.path) ∧ q.derivative = B + M p.derivative := by
   obtain ⟨v,hv,hd,_⟩ := PeriodicWeakTrajectory.exists_closure_weighted_trajectory
     hS hbounded hνS hD b b.operator b.operator_isAssociated ρ hρ h τ hw hξ
     hC hell hA2 p.toTrajectory
   let q := v.toPeriodicGraph
   refine ⟨q,?_,?_⟩
   · apply Lp.ext
-    filter_upwards [v.tracePathL2_ae, ρ.timeMap_ae g w τ h.aestronglyMeasurable (g.pathL2 p.val.1),
-      g.pathL2_ae p.val.1] with t h1 h2 h3
-    change g.pathL2 q.val.1 t = v.value t at h1
+    filter_upwards [v.tracePathL2_ae, ρ.timeMap_ae g w τ h.aestronglyMeasurable (g.pathL2 p.path),
+      g.pathL2_ae p.path] with t h1 h2 h3
+    change g.pathL2 q.path t = v.value t at h1
     rw [h1,h2,h3,hv]
     rfl
   · apply Lp.ext
-    let B := (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.val.1))).toLp
-      (fun t => ρ.logDerivativeAction h τ t (g.pathL2 q.val.1 t))
+    let B := (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.path))).toLp
+      (fun t => ρ.logDerivativeAction h τ t (g.pathL2 q.path t))
     filter_upwards [v.derivative_L2.coeFn_toLp, v.tracePathL2_ae,
-      (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.val.1))).coeFn_toLp,
-      ρ.timeMap_ae g w τ h.aestronglyMeasurable p.val.2.1,
-      Lp.coeFn_add B (ρ.timeMap g w τ h.aestronglyMeasurable p.val.2.1)] with t h1 h2 h3 h4 h5
-    change q.val.2.1 t = v.derivative t at h1
-    change g.pathL2 q.val.1 t = v.value t at h2
-    change B t = ρ.logDerivativeAction h τ t (g.pathL2 q.val.1 t) at h3
+      (ρ.memLp_logDerivativeAction h τ (Lp.memLp (g.pathL2 q.path))).coeFn_toLp,
+      ρ.timeMap_ae g w τ h.aestronglyMeasurable p.derivative,
+      Lp.coeFn_add B (ρ.timeMap g w τ h.aestronglyMeasurable p.derivative)] with t h1 h2 h3 h4 h5
+    change q.derivative t = v.derivative t at h1
+    change g.pathL2 q.path t = v.value t at h2
+    change B t = ρ.logDerivativeAction h τ t (g.pathL2 q.path t) at h3
     simp only [Pi.add_apply] at h5
-    change q.val.2.1 t = (B + ρ.timeMap g w τ h.aestronglyMeasurable p.val.2.1) t
+    change q.derivative t = (B + ρ.timeMap g w τ h.aestronglyMeasurable p.derivative) t
     rw [h1,h5,h3,h4,h2,hd,hv]
     rfl
 
@@ -97,9 +97,9 @@ theorem exists_weighted_frozen_graph_remainder_uniform (m : ℕ) (hm : 0 < m)
           ∀ p : b.PeriodicGraph g, ∃ q : b.PeriodicGraph g,
             let M := ρ.timeMap g w τ h.aestronglyMeasurable
             let μ := extension.frozenMultiplier g (fun i => (L*w.nodes g i)^(2*m))
-            g.pathL2 q.val.1 = M (g.pathL2 p.val.1) ∧
-              ‖M p.val.2.1‖ + ‖M p.val.2.2‖ + ‖μ.map (M (g.pathL2 p.val.1))‖ ≤
-                30*(‖M (b.evolution g s μ p)‖ + ‖q.val.2.2 - M p.val.2.2‖) := by
+            g.pathL2 q.path = M (g.pathL2 p.path) ∧
+              ‖M p.derivative‖ + ‖M p.operatorImage‖ + ‖μ.map (M (g.pathL2 p.path))‖ ≤
+                30*(‖M (b.evolution g s μ p)‖ + ‖q.operatorImage - M p.operatorImage‖) := by
   have hremainder := b.weighted_frozen_graph_remainder_uniform ρ m hm β τStar hβ hτStar
   let L₀ := hremainder.choose
   let δ := hremainder.choose_spec.choose

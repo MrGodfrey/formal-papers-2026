@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.BochnerNormAlgebra
 public import Papers.arxiv_2610_02983.Continuous.NormDomination
-public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
 /-! Finite measurable covers control the actual restricted L² norm. No
 partition of unity, boundary regularity, or overlap bound is assumed. -/

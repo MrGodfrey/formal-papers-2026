@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexNodalInterpolation
-public import Mathlib.MeasureTheory.Measure.OpenPos
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.MeasureTheory.Measure.OpenPos
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-! Actual affine nodal polynomials in L² of a nondegenerate simplex.
 The L² map is injective; no L² representative is evaluated at a vertex. -/

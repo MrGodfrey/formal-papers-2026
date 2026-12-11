@@ -39,9 +39,9 @@ theorem temporal_energy_error_uniform (m : ℕ) (hm : 0 < m) (β : ℝ) (hβ : 0
         let u := b.eulerSolution g s μ hμ f
         ∃ p : b.PeriodicGraph g,
           b.evolution g s (s.frozenMultiplier g μ) p = s.extensionLp g f ∧
-          ‖g.pathL2 p.val.1 - s.extensionLp g (fun i => (u i : H))‖ ≤ 12*g.dt*g.l2Norm f ∧
-          ‖b.timeEnergy (g.pathL2 p.val.1 - s.extensionLp g (fun i => (u i : H)))
-            (p.val.2.2 - s.extensionLp g (fun i => b.operator (u i)))‖^2 ≤
+          ‖g.pathL2 p.path - s.extensionLp g (fun i => (u i : H))‖ ≤ 12*g.dt*g.l2Norm f ∧
+          ‖b.timeEnergy (g.pathL2 p.path - s.extensionLp g (fun i => (u i : H)))
+            (p.operatorImage - s.extensionLp g (fun i => b.operator (u i)))‖^2 ≤
               C*g.dt*(g.l2Norm f)^2 := by
   obtain ⟨c,hc,hcoer⟩ := b.coercive
   obtain ⟨L₁,δ₁,hL₁,hδ₁,hsolve⟩ := b.temporal_l2_error_uniform m hm β hβ
@@ -51,18 +51,18 @@ theorem temporal_energy_error_uniform (m : ℕ) (hm : 0 < m) (β : ℝ) (hβ : 0
   obtain ⟨p,hp,_⟩ := hsolve g s w h L ((le_max_left _ _).trans hL)
     (hmesh.trans (min_le_left _ _)) f
   refine ⟨p,hp.1,hp.2.2,?_⟩
-  let e := g.pathL2 p.val.1 - s.extensionLp g (fun i => (u i : H))
-  let a := p.val.2.2 - s.extensionLp g (fun i => b.operator (u i))
+  let e := g.pathL2 p.path - s.extensionLp g (fun i => (u i : H))
+  let a := p.operatorImage - s.extensionLp g (fun i => b.operator (u i))
   have hg := (b.timeOperatorGraph g.timeMeasure).sub_mem
     ((b.periodicGraph_mem g p.val).mp p.property).2.1 (b.eulerExtension_graph g s μ hμ f)
   change (e,a) ∈ b.timeOperatorGraph g.timeMeasure at hg
   have hcoer2 : ∀ v : V, c*‖v‖^2 ≤ b.form v v := by
     simpa only [pow_two,mul_assoc] using hcoer
   have hen := b.timeEnergy_coercive hcoer2 hg
-  have hcA : ‖p.val.2.2‖ ≤ 4*g.l2Norm f := by
-    nlinarith [hp.2.1,sq_nonneg ‖p.val.2.1‖,
-      sq_nonneg ‖(s.frozenMultiplier g μ).map (g.pathL2 p.val.1)‖,
-      norm_nonneg p.val.2.2,g.l2Norm_nonneg f]
+  have hcA : ‖p.operatorImage‖ ≤ 4*g.l2Norm f := by
+    nlinarith [hp.2.1,sq_nonneg ‖p.derivative‖,
+      sq_nonneg ‖(s.frozenMultiplier g μ).map (g.pathL2 p.path)‖,
+      norm_nonneg p.operatorImage,g.l2Norm_nonneg f]
   have heul := b.eulerExtension_graph_bound g s hm ((le_max_right _ _).trans hL)
     w h (hmesh.trans (min_le_right _ _)) f
   have heA : ‖s.extensionLp g (fun i => b.operator (u i))‖ ≤ 3*g.l2Norm f := by

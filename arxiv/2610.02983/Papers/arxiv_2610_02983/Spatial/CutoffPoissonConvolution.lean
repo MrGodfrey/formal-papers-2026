@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SmoothLaplacianProduct
 public import Papers.arxiv_2610_02983.Spatial.WeakPoissonConvolution
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! The exact localized Poisson identity for a smooth convolution.
 The cutoff support, rather than the entire ambient domain, must remain

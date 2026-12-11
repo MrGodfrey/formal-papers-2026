@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.FullSpaceInterpolation
 public import Papers.arxiv_2610_02983.Spatial.CompactLipschitzSobolev
-public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.MetricSpace.Thickening
 
 /-! Bounds and exact support control for genuine convolution with a
 nonnegative unit-mass smooth compact kernel. -/

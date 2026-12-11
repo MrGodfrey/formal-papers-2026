@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.HalfspaceSmoothExhaustion
-public import Mathlib.Analysis.Calculus.ImplicitContDiff
-public import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.LinearAlgebra.Dual.Lemmas
 open Set Filter
 open scoped ContDiff Topology
 public noncomputable section

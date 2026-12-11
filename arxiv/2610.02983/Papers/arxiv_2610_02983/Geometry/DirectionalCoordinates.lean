@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.EuclideanCoordinateSplit
-public import Mathlib.Tactic.Module
+import Mathlib.Tactic.Module
 
 /-! Actual linear coordinates whose vertical unit direction is a prescribed
 nonzero Euclidean vector. No orthogonality is needed for Lipschitz charts. -/

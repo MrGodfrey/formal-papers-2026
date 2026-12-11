@@ -19,6 +19,8 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Continuous.ClassicalWeakTime
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeSpace
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
 /-! Compactly supported primitives of zero-mean time tests. -/
 public noncomputable section

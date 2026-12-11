@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.CartesianKuhnHatSupport
 public import Papers.arxiv_2610_02983.Spatial.AllowedCartesianDiagonalTest
-public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.MetricSpace.Thickening
 
 /-! Actual Cartesian node restriction and reconstruction locality on the
 inner observation region, with a mesh threshold from compact containment. -/

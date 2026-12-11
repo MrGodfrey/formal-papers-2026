@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.WeakTimePrimitive
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! The fundamental theorem for the original continuous H-valued weak
 trajectory, including both endpoint traces. -/

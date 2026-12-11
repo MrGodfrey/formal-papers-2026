@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeakConvolution
 public import Papers.arxiv_2610_02983.Spatial.RealL2Integral
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-! L² contraction by a nonnegative smooth compactly supported unit-mass
 kernel, proved from weighted Cauchy--Schwarz and the actual convolution integral. -/

@@ -17,10 +17,10 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.StretchedCartesianSteps
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Fin.Rev
-public import Mathlib.Data.Fintype.Perm
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fin.Rev
+import Mathlib.Data.Fintype.Perm
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

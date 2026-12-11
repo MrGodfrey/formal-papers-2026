@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.OperatorMultiplier
 public import Papers.arxiv_2610_02983.Transfer.Weights
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
 # Finite-order expressions with bounded spatial coefficients

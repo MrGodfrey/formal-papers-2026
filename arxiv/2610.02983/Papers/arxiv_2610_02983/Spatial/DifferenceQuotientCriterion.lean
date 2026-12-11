@@ -19,7 +19,7 @@ public import Papers.arxiv_2610_02983.Spatial.FullSpaceDifferenceQuotient
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivativeStrongLimit
 public import Papers.arxiv_2610_02983.Spatial.WeakH2BoundedTest
 public import Papers.arxiv_2610_02983.Spatial.FullSpaceTestPairing
-public import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.Deriv.Slope
 public noncomputable section
 
 open MeasureTheory Set Filter

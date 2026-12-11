@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Control.PhysicalEnergy
 public import Papers.arxiv_2610_02983.Periodic.TimeGrid
-public import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Abel
 
 /-! Exact connection to the original divided-by-dt forward and actual
 Hilbert adjoint equations, on physical rather than periodic nodes. -/

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Geometry.SmoothGraphHeightExtension
 public import Papers.arxiv_2610_02983.Spatial.BoundaryCutoffTransfer
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 /-! The actual sign of the original normal derivative identifies the sublevel
 side. Genuine cutoffs then yield local boundary H² for the original weak state. -/
 public noncomputable section

@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Weights.TemporalPerturbation
-public import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-! Differentiability of the actual exponential multiplier in operator norm.
 Uniform Taylor remainders on the bounded spatial profile justify the passage

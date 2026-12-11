@@ -16,8 +16,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Geometry.CoordinateLevelGraph
-public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-public import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Analysis.Calculus.MeanValue
 /-! Actual local graph heights admit globally smooth normal-invariant extensions
 with internally proved height and slope Lipschitz constants. -/
 public noncomputable section

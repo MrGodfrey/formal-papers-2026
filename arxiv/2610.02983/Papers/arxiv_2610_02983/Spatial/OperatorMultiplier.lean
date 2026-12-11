@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeightedL2
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 
 /-! Bounded measurable coefficients acting on genuine vector-valued L² fields.
 Scalar weights commute with the pointwise linear coefficient. This supports

@@ -19,9 +19,9 @@ Authors: Yu Wang
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! The physical, nonperiodic backward-Euler step on the full state space. -/
 public noncomputable section

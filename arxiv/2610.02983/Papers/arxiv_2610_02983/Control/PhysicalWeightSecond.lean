@@ -17,6 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.PhysicalWeight
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-! The original weight's second derivative with a T-uniform ratio bound. -/
 public noncomputable section

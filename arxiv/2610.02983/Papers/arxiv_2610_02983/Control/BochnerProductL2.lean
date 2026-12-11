@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Control.SimpleL2Product
 public import Papers.arxiv_2610_02983.Control.TimeWeakTesting
-public import Mathlib.Analysis.Normed.Operator.Extend
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.Normed.Operator.Extend
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-! The genuine isometric map from Bochner L² to product L²,
    extended from actual simple representatives. -/

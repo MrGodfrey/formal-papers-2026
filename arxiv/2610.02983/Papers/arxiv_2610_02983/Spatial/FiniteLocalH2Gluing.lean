@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Geometry.SublevelGraphRegularity
 public import Papers.arxiv_2610_02983.Spatial.InteriorPoissonRegularity
-public import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 /-! A genuine finite smooth partition transfers every local Hessian test
 identity and yields global H² of the same original weak Dirichlet state. -/
 public noncomputable section

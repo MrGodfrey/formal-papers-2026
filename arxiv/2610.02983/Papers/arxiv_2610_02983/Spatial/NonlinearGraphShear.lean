@@ -16,8 +16,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Spatial.VariableCoefficientNormalRecovery
-public import Mathlib.MeasureTheory.Function.Jacobian
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 /-! Actual nonlinear graph shears and their volume change. The height
 function is smooth and invariant along the chosen normal coordinate.
 The shear and its actual inverse map the half-space onto its epigraph;

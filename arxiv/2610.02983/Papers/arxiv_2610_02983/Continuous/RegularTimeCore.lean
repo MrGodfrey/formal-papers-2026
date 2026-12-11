@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Continuous.FiniteHarmonic
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeEnergy
 public import Papers.arxiv_2610_02983.Continuous.TimeTraceBound
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! A classical dense approximation core in the actual associated operator
 graph. Timewise domain regularity belongs only to this approximation core. -/
@@ -83,7 +84,7 @@ differentiable operator-graph-valued function on the real line. -/
 def IsRegularTimeCore (g : TimeGrid) (p : b.PeriodicGraph g) : Prop :=
   ∃ U dU : ℝ → b.operatorGraph, Continuous U ∧ Continuous dU ∧
     (∀ t, HasDerivAt U (dU t) t) ∧
-    ∀ t : Icc 0 g.period, p.val.1 t = b.graphH (U t)
+    ∀ t : Icc 0 g.period, p.path t = b.graphH (U t)
 
 /-- The submodule of periodic graph elements that admit a continuously differentiable lift to
 the operator graph. -/
@@ -91,20 +92,22 @@ the operator graph. -/
 def regularTimeCore (g : TimeGrid) : Submodule ℝ (b.PeriodicGraph g) where
   carrier := {p | b.IsRegularTimeCore g p}
   zero_mem' := ⟨fun _ => 0, fun _ => 0, continuous_const, continuous_const,
-    fun t => hasDerivAt_const t 0, fun _ => by simp⟩
+    fun t => hasDerivAt_const t 0, fun _ => (map_zero _).symm⟩
   add_mem' := by
     rintro p q ⟨U, dU, hU, hdU, hderU, hp⟩ ⟨W, dW, hW, hdW, hderW, hq⟩
     refine ⟨fun t => U t + W t, fun t => dU t + dW t, hU.add hW, hdU.add hdW,
       fun t => (hderU t).fun_add (hderW t), ?_⟩
     intro t
-    change p.val.1 t + q.val.1 t = _
+    -- The path projection evaluates addition pointwise.
+    change p.path t + q.path t = _
     rw [hp, hq, map_add]
   smul_mem' := by
     rintro c p ⟨U, dU, hU, hdU, hder, hp⟩
     refine ⟨fun t => c • U t, fun t => c • dU t, hU.const_smul c, hdU.const_smul c,
       fun t => (hder t).const_smul c, ?_⟩
     intro t
-    change c • p.val.1 t = _
+    -- The ambient product gives the path its pointwise scalar action.
+    change c • p.path t = _
     rw [hp, map_smul]
 
 theorem frequencyGraph_mem_core (g : TimeGrid) (s : Orientation) (r : ℝ) (hr : 0 ≤ r)
@@ -130,12 +133,12 @@ theorem frequencyGraph_mem_core (g : TimeGrid) (s : Orientation) (r : ℝ) (hr :
 theorem regularTimeCore_fields {g : TimeGrid} (p : b.PeriodicGraph g)
     (U dU : ℝ → b.operatorGraph) (hU : Continuous U) (hdU : Continuous dU)
     (hder : ∀ t, HasDerivAt U (dU t) t)
-    (hp : ∀ t : Icc 0 g.period, p.val.1 t = b.graphH (U t)) :
-    (g.pathL2 p.val.1 =ᵐ[g.timeMeasure] fun t => b.graphH (U t)) ∧
-    (p.val.2.1 =ᵐ[g.timeMeasure] fun t => b.graphH (dU t)) ∧
-    (p.val.2.2 =ᵐ[g.timeMeasure] fun t => b.graphA (U t)) := by
-  have hu : g.pathL2 p.val.1 =ᵐ[g.timeMeasure] (fun t => b.graphH (U t)) := by
-    filter_upwards [g.pathL2_ae p.val.1, ae_restrict_mem measurableSet_Ioo] with t ht hm
+    (hp : ∀ t : Icc 0 g.period, p.path t = b.graphH (U t)) :
+    (g.pathL2 p.path =ᵐ[g.timeMeasure] fun t => b.graphH (U t)) ∧
+    (p.derivative =ᵐ[g.timeMeasure] fun t => b.graphH (dU t)) ∧
+    (p.operatorImage =ᵐ[g.timeMeasure] fun t => b.graphA (U t)) := by
+  have hu : g.pathL2 p.path =ᵐ[g.timeMeasure] (fun t => b.graphH (U t)) := by
+    filter_upwards [g.pathL2_ae p.path, ae_restrict_mem measurableSet_Ioo] with t ht hm
     rw [ht, g.clampPath_on _ _ ⟨hm.1.le, hm.2.le⟩]
     exact hp ⟨t, ⟨hm.1.le, hm.2.le⟩⟩
   have hdLp := g.memLp_of_continuousOn (b.graphH.continuous.comp hdU).continuousOn
@@ -143,15 +146,17 @@ theorem regularTimeCore_fields {g : TimeGrid} (p : b.PeriodicGraph g)
     HasWeakTimeDerivative.of_hasDerivAt (b.graphH.continuous.comp hU).continuousOn
       (fun t _ => b.graphH.hasFDerivAt.comp_hasDerivAt t (hder t))
       (b.graphH.continuous.comp hdU).continuousOn.intervalIntegrable
-  have hclass : IsWeakTimeClass g (g.pathL2 p.val.1) (hdLp.toLp (fun t => b.graphH (dU t))) :=
+  have hclass : IsWeakTimeClass g (g.pathL2 p.path)
+      (hdLp.toLp (fun t => b.graphH (dU t))) :=
     IsWeakTimeClass.iff_weakDerivative.mpr ((hw.congr hu.symm).congr_derivative
         hdLp.coeFn_toLp.symm)
-  have he := ((b.periodicGraph_mem g p.val).mp p.property).1.unique hclass
+  have he : p.derivative = hdLp.toLp _ :=
+    ((b.periodicGraph_mem g p.val).mp p.property).left.unique hclass
   refine ⟨hu, ?_, ?_⟩
   · rw [he]
     exact hdLp.coeFn_toLp
   · have hgraph := (b.timeOperatorGraph_ae g.timeMeasure _ _).mp
-      ((b.periodicGraph_mem g p.val).mp p.property).2.1
+      ((b.periodicGraph_mem g p.val).mp p.property).right.left
     filter_upwards [hu, hgraph] with t ht hgt
     obtain ⟨v, hv, ha⟩ := (b.operatorGraph_mem _ _).mp hgt
     have hvd : v = b.graphDomain (U t) := Subtype.ext (hv.trans ht)

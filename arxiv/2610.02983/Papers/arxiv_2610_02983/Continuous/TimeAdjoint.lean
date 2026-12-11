@@ -111,14 +111,16 @@ variable [CompleteSpace H] (g : TimeGrid)
 
 theorem evolution_adjoint (s : Orientation) (μ : BoundedMultiplier g.timeMeasure)
     (p q : b.PeriodicGraph g) :
-    inner ℝ (b.evolution g s μ p) (g.pathL2 q.val.1) =
-      inner ℝ (g.pathL2 p.val.1) (b.evolution g s.opposite μ q) := by
+    inner ℝ (b.evolution g s μ p) (g.pathL2 q.path) =
+      inner ℝ (g.pathL2 p.path) (b.evolution g s.opposite μ q) := by
   have hp := (b.periodicGraph_mem g p.val).mp p.property
   have hq := (b.periodicGraph_mem g q.val).mp q.property
-  have ht := g.weak_pairing_L2 p.val.1 q.val.1 p.val.2.1 q.val.2.1 hp.1 hq.1 hp.2.2 hq.2.2
+  have ht := g.weak_pairing_L2 p.path q.path p.derivative q.derivative hp.1 hq.1 hp.2.2 hq.2.2
   have ha := b.timeOperatorGraph_symmetric hp.2.1 hq.2.1
-  change inner ℝ (s.sign • p.val.2.1 + p.val.2.2 + μ.map (g.pathL2 p.val.1)) (g.pathL2 q.val.1) =
-    inner ℝ (g.pathL2 p.val.1) (s.opposite.sign • q.val.2.1 + q.val.2.2 + μ.map (g.pathL2 q.val.1))
+  change inner ℝ (s.sign • p.derivative + p.operatorImage +
+    μ.map (g.pathL2 p.path)) (g.pathL2 q.path) =
+    inner ℝ (g.pathL2 p.path) (s.opposite.sign • q.derivative + q.operatorImage +
+      μ.map (g.pathL2 q.path))
   simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
     s.opposite_sign,ha,μ.map_inner]
   have hmul := congrArg (fun a : ℝ => s.sign*a) ht

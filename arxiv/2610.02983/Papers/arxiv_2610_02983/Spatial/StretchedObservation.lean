@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.StretchedNodalNorm
 public import Papers.arxiv_2610_02983.Spatial.Observation
-public import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.MetricSpace.Thickening
 
 /-! The actual regional observation on a stretched tensor grid. -/
 public noncomputable section

@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SobolevJet
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Full-space mollification commutes with the actual distributional spatial
 derivative. The exchange is proved by testing against the reflected kernel. -/

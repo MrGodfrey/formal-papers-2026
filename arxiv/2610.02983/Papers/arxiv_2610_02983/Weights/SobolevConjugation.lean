@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.ParameterConjugation
 public import Papers.arxiv_2610_02983.Spatial.AllowedWeight
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! Uniform two-sided spatial conjugation for the original exponential weights.
 All states are genuine weak Sobolev jets. A2 supplies the weighted state;

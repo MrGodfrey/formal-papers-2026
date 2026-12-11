@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.DirichletSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! The actual smooth test jets form a linear space. Thus the Dirichlet
 definition is also literally the H¹ closure of these tests. -/

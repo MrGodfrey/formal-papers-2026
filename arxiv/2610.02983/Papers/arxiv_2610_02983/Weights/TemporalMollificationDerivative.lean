@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Weights.TemporalMollification
 public import Papers.arxiv_2610_02983.Spatial.PeriodicHeatFlux
-public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-! Differentiation of the actual temporal convolution, with a proved integrable majorant. -/
 public noncomputable section

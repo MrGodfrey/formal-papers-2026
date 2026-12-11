@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.PhysicalRamp
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Data.Fin.Rev
+import Mathlib.Algebra.Order.Floor.Semiring
+import Mathlib.Data.Fin.Rev
 public import Mathlib.Data.Finset.Card
 
 /-! Actual node-counting estimates on the physical grid. -/

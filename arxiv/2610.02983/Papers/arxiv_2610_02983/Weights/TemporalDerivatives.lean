@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.AllowedWeight
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-! True time derivatives of the allowed weights, on the closed time interval.
 The L² logarithmic multiplier bound is the temporal perturbation in Lemma 3.1.

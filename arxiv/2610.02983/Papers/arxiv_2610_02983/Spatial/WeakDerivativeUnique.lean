@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivative
-public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-! Uniqueness of the genuine spatial weak derivative on an open domain. -/
 public noncomputable section

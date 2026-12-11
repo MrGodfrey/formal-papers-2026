@@ -19,8 +19,9 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.TensorSpatialTest
 public import Papers.arxiv_2610_02983.Spatial.CountableWeakTests
 public import Papers.arxiv_2610_02983.Spatial.RealL2Integral
-public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
-public import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-! Test the genuine product-domain weak derivative with tensor tests and
 apply the fundamental lemma in the transverse variables. Every Fubini

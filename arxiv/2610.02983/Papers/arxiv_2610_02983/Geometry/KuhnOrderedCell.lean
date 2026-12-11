@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.KuhnBarycentricCoordinates
-public import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Data.Fin.Tuple.Sort
 
 /-! The reference Kuhn cell is exactly the unit cube sector with decreasing
 coordinates; every physical grid box is covered by its permutation cells. -/

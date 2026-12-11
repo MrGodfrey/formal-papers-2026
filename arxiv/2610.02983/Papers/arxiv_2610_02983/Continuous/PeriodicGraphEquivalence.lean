@@ -84,18 +84,21 @@ namespace CoerciveForm.PeriodicGraph
 variable [CompleteSpace V]
 
 theorem trace_injective : Function.Injective
-    (fun p : b.PeriodicGraph g => p.val.1) := by
+    (fun p : b.PeriodicGraph g => p.path) := by
   intro p q he
-  change p.val.1 = q.val.1 at he
+  have he : p.path = q.path := he
   have hp := (b.periodicGraph_mem g p.val).mp p.property
   have hq := (b.periodicGraph_mem g q.val).mp q.property
-  have hd : p.val.2.1 = q.val.2.1 := by
-    rw [← he] at hq
-    exact hp.1.unique hq.1
-  have ha : p.val.2.2 = q.val.2.2 := by
+  have hd : p.derivative = q.derivative := by
+    have hq' : IsWeakTimeClass g (g.pathL2 q.path) q.derivative := hq.left
+    rw [← he] at hq'
+    exact hp.left.unique hq'
+  have ha : p.operatorImage = q.operatorImage := by
     apply Lp.ext
-    have hpA := b.timeOperatorGraph_representative g.timeMeasure hp.2.1 _ (g.pathL2_ae p.val.1)
-    have hqA := b.timeOperatorGraph_representative g.timeMeasure hq.2.1 _ (g.pathL2_ae q.val.1)
+    have hpA := b.timeOperatorGraph_representative g.timeMeasure hp.right.left _
+      (g.pathL2_ae p.path)
+    have hqA := b.timeOperatorGraph_representative g.timeMeasure hq.right.left _
+      (g.pathL2_ae q.path)
     rw [← he] at hqA
     exact hpA.2.symm.trans hqA.2
   apply Subtype.ext
@@ -106,6 +109,6 @@ theorem toTrajectory_toPeriodicGraph (p : b.PeriodicGraph g) :
   apply trace_injective
   apply ContinuousMap.ext
   intro t
-  exact g.clampPath_on p.val.1 t t.property
+  exact g.clampPath_on p.path t t.property
 end CoerciveForm.PeriodicGraph
 end Papers.arxiv_2610_02983

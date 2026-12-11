@@ -102,8 +102,9 @@ theorem regularTimeCore_dense : Dense (b.regularTimeCore g : Set (b.PeriodicGrap
 
 omit s r hr in
 /-- The time/operator cancellation extends to every original weak graph trajectory. -/
-theorem periodic_graph_cross_zero (p : b.PeriodicGraph g) : inner ℝ p.val.2.1 p.val.2.2 = 0 := by
-  have hc : IsClosed {p : b.PeriodicGraph g | inner ℝ p.val.2.1 p.val.2.2 = 0} :=
+theorem periodic_graph_cross_zero (p : b.PeriodicGraph g) : inner ℝ p.derivative p.operatorImage =
+    0 := by
+  have hc : IsClosed {p : b.PeriodicGraph g | inner ℝ p.derivative p.operatorImage = 0} :=
     isClosed_eq ((continuous_subtype_val.snd.fst).inner
         (continuous_subtype_val.snd.snd)) continuous_const
   apply hc.closure_subset_iff.mpr (fun p hp => b.regularTimeCore_cross_zero p hp)
@@ -112,10 +113,10 @@ theorem periodic_graph_cross_zero (p : b.PeriodicGraph g) : inner ℝ p.val.2.1 
 
 /-- T-uniform derivative/operator/shift graph estimate for every weak solution. -/
 theorem periodic_graph_sq (p : b.PeriodicGraph g) :
-    ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + r^2 * ‖g.pathL2 p.val.1‖^2 ≤
+    ‖p.derivative‖^2 + ‖p.operatorImage‖^2 + r^2 * ‖g.pathL2 p.path‖^2 ≤
       ‖b.evolution g s (g.constantMultiplier r) p‖^2 := by
   have hc : IsClosed {p : b.PeriodicGraph g |
-      ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + r^2 * ‖g.pathL2 p.val.1‖^2 ≤
+      ‖p.derivative‖^2 + ‖p.operatorImage‖^2 + r^2 * ‖g.pathL2 p.path‖^2 ≤
         ‖b.evolution g s (g.constantMultiplier r) p‖^2} := by
     apply isClosed_le <;> fun_prop
   apply hc.closure_subset_iff.mpr (fun p hp => b.regularTimeCore_graph_sq s r hr p hp)

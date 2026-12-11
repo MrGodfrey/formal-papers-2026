@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.PointwiseHeatConjugation
-public import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-! The pointwise identity specialized to the actual space-time heat operator,
 with the weighted unknown equal to exp(l) times the original smooth state. -/

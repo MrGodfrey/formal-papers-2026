@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.ConstantPeriodicExistence
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Actual time-dependent coefficient energy. Absolute continuity is a
 coefficient regularity condition, not a regularity assumption on D(A) values. -/
@@ -67,33 +68,33 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   (b : CoerciveForm H V) (g : TimeGrid)
 
 theorem periodic_coefficient_inner (p : b.PeriodicGraph g) (μ : BoundedMultiplier g.timeMeasure) :
-    inner ℝ p.val.2.1 (μ.map (g.pathL2 p.val.1)) =
+    inner ℝ p.derivative (μ.map (g.pathL2 p.path)) =
       ∫ t, μ.value t * inner ℝ (p.toTrajectory.value t)
         (p.toTrajectory.derivative t) ∂g.timeMeasure := by
   rw [L2.inner_def]
   apply integral_congr_ae
-  filter_upwards [μ.map_ae (g.pathL2 p.val.1), g.pathL2_ae p.val.1] with t hm hv
+  filter_upwards [μ.map_ae (g.pathL2 p.path), g.pathL2_ae p.path] with t hm hv
   rw [hm, hv, real_inner_smul_right, real_inner_comm]
   rfl
 
 theorem periodic_coefficient_sq (p : b.PeriodicGraph g) (μ : BoundedMultiplier g.timeMeasure) :
-    ‖μ.map (g.pathL2 p.val.1)‖^2 =
+    ‖μ.map (g.pathL2 p.path)‖^2 =
       ∫ t, (μ.value t)^2 * ‖p.toTrajectory.value t‖^2 ∂g.timeMeasure := by
   rw [← real_inner_self_eq_norm_sq, L2.inner_def]
   apply integral_congr_ae
-  filter_upwards [μ.map_ae (g.pathL2 p.val.1), g.pathL2_ae p.val.1] with t hm hv
+  filter_upwards [μ.map_ae (g.pathL2 p.path), g.pathL2_ae p.path] with t hm hv
   rw [real_inner_self_eq_norm_sq, hm, hv, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
   rfl
 
 omit [CompleteSpace H] in
 theorem periodic_coefficient_nonneg (p : b.PeriodicGraph g) (μ : BoundedMultiplier g.timeMeasure)
     (hμ : ∀ᵐ t ∂g.timeMeasure, 0 ≤ μ.value t) :
-    0 ≤ inner ℝ p.val.2.2 (μ.map (g.pathL2 p.val.1)) := by
+    0 ≤ inner ℝ p.operatorImage (μ.map (g.pathL2 p.path)) := by
   rw [L2.inner_def]
   apply integral_nonneg_of_ae
   have hg := (b.timeOperatorGraph_ae g.timeMeasure _ _).mp
     ((b.periodicGraph_mem g p.val).mp p.property).2.1
-  filter_upwards [hg, μ.map_ae (g.pathL2 p.val.1), hμ] with t ht hm hμt
+  filter_upwards [hg, μ.map_ae (g.pathL2 p.path), hμ] with t ht hm hμt
   obtain ⟨x, hx, ha⟩ := (b.operatorGraph_mem _ _).mp ht
   rw [hm, ← hx, ← ha, real_inner_smul_right]
   exact mul_nonneg hμt (b.operator_nonneg x)
@@ -106,7 +107,7 @@ theorem variable_periodic_graph_sq (s : Orientation) (μ : BoundedMultiplier g.t
     (hper : μ.value 0 = μ.value g.period) (δ : ℝ)
     (hd : ∀ᵐ t ∂g.timeMeasure, |deriv μ.value t| ≤ δ * (μ.value t) ^ 2)
     (p : b.PeriodicGraph g) :
-    ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + (1-δ)*‖μ.map (g.pathL2 p.val.1)‖^2 ≤
+    ‖p.derivative‖^2 + ‖p.operatorImage‖^2 + (1-δ)*‖μ.map (g.pathL2 p.path)‖^2 ≤
       ‖b.evolution g s μ p‖^2 := by
   have hcoeff := p.toTrajectory.coefficient_energy μ hAC hper
   rw [← b.periodic_coefficient_inner g p μ] at hcoeff
@@ -116,15 +117,15 @@ theorem variable_periodic_graph_sq (s : Orientation) (μ : BoundedMultiplier g.t
         simpa only [uIcc_of_le g.period_pos.le] using p.toTrajectory.continuous.norm.fun_pow 2))
   have hsq : Integrable (fun t => (μ.value t)^2 * ‖p.toTrajectory.value t‖^2) g.timeMeasure := by
     have hm := (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable
-      (μ.map (g.pathL2 p.val.1)))).mp (Lp.memLp _)
+      (μ.map (g.pathL2 p.path)))).mp (Lp.memLp _)
     apply hm.congr
-    filter_upwards [μ.map_ae (g.pathL2 p.val.1), g.pathL2_ae p.val.1] with t h1 h2
+    filter_upwards [μ.map_ae (g.pathL2 p.path), g.pathL2_ae p.path] with t h1 h2
     rw [h1, h2, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
     rfl
   have hs : |s.sign| = 1 := by cases s <;> norm_num [Orientation.sign]
   have hs2 : s.sign^2 = 1 := by cases s <;> norm_num [Orientation.sign]
   have hbound : s.sign * (∫ t, deriv μ.value t * ‖p.toTrajectory.value t‖^2 ∂g.timeMeasure) ≤
-      δ * ‖μ.map (g.pathL2 p.val.1)‖^2 := by
+      δ * ‖μ.map (g.pathL2 p.path)‖^2 := by
     rw [b.periodic_coefficient_sq, ← integral_const_mul, ← integral_const_mul]
     apply integral_mono_ae (hi.const_mul s.sign) (hsq.const_mul δ)
     filter_upwards [hd] with t ht
@@ -136,7 +137,8 @@ theorem variable_periodic_graph_sq (s : Orientation) (μ : BoundedMultiplier g.t
     nlinarith [mul_le_mul_of_nonneg_right hh (sq_nonneg ‖p.toTrajectory.value t‖)]
   have hnon := b.periodic_coefficient_nonneg g p μ hμ
   have hcoeffSign := congrArg (fun x : ℝ => s.sign*x) hcoeff
-  have he : b.evolution g s μ p = s.sign • p.val.2.1 + p.val.2.2 + μ.map (g.pathL2 p.val.1) := rfl
+  have he : b.evolution g s μ p =
+    s.sign • p.derivative + p.operatorImage + μ.map (g.pathL2 p.path) := rfl
   rw [he]
   simp only [norm_add_sq_real, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, hs2, one_mul,
     inner_add_left, real_inner_smul_left, b.periodic_graph_cross_zero g p]

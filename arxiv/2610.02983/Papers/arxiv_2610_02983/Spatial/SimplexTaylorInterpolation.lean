@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexNodalRemainder
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-! Actual first-order Taylor polynomials yield quadratic value and linear
 gradient nodal errors under a proved Lipschitz bound on the classical derivative. -/

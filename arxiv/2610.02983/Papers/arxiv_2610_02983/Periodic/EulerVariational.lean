@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.FormSolve
 public import Papers.arxiv_2610_02983.Periodic.Orientation
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! Solve the entire periodic backward Euler system by Lax–Milgram on the
 finite Hilbert product of the original infinite-dimensional energy space.

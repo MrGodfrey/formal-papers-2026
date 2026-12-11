@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.CartesianInteriorNodes
-public import Mathlib.Logic.Equiv.Prod
+import Mathlib.Logic.Equiv.Prod
 
 /-! Exact Fubini decomposition of a finite Cartesian grid into coordinate lines. -/
 public noncomputable section

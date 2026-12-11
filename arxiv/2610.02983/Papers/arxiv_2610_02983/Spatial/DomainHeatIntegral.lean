@@ -130,7 +130,7 @@ variable (S : Set (SpatialCoordinates d)) (hS : IsOpen S) (hd : 0 < d)
     hb).model.PeriodicGraph g)
   {F : (ℝ × SpatialCoordinates d) → ℝ} (hF : ContDiff ℝ ∞ F)
   (htrace : ∀ t : Icc 0 g.period,
-    p.val.1 t =ᵐ[volume.restrict (S)] (fun x => F (t, x)))
+    p.path t =ᵐ[volume.restrict (S)] (fun x => F (t, x)))
 
 include hq hρ hF htrace in
 theorem dirichletHeatLeft_eq_domainIntegral :
@@ -142,7 +142,7 @@ theorem dirichletHeatLeft_eq_domainIntegral :
   have hv := periodicGraph_value_classical_ae hS hd
     hb g p htrace
   have hzero := timeSq_eq_domainTimeIntegral_of_continuous S hb g ρ w 3 hq hρ
-    (g.pathL2 p.val.1) (hF.continuous.pow 2) (by
+    (g.pathL2 p.path) (hF.continuous.pow 2) (by
       filter_upwards [hv] with t ht
       filter_upwards [ht] with x hx
       simp only [hx,Real.norm_eq_abs,sq_abs,Pi.pow_apply])
@@ -159,8 +159,8 @@ include hq hρ hF htrace in
 theorem dirichletHeatRight_eq_domainIntegral (ε : ℝ) (W : Set (SpatialCoordinates d))
     (hW : MeasurableSet W)
     (hfields : ∀ᵐ t ∂g.timeMeasure,
-      (p.val.2.1 t =ᵐ[volume.restrict (S)] (fun x => smoothD (1, 0) F (t, x))) ∧
-      (p.val.2.2 t =ᵐ[volume.restrict (S)]
+      (p.derivative t =ᵐ[volume.restrict (S)] (fun x => smoothD (1, 0) F (t, x))) ∧
+      (p.operatorImage t =ᵐ[volume.restrict (S)]
         (fun x => -directionalLap spaceTimeSpatialDirection F (t, x)))) :
     dirichletHeatRight hS hd hb
       g ρ w ε W hW p =
@@ -171,14 +171,14 @@ theorem dirichletHeatRight_eq_domainIntegral (ε : ℝ) (W : Set (SpatialCoordin
   have hr := periodicGraph_residual_classical_ae hS hd
     hb g p ε hF hfields
   have hres := timeSq_eq_domainTimeIntegral_of_continuous S hb g ρ w 0 hq hρ
-    (ε • p.val.2.1+p.val.2.2) ((smooth_oriented_heat_continuous ε hF).pow 2) (by
+    (ε • p.derivative+p.operatorImage) ((smooth_oriented_heat_continuous ε hF).pow 2) (by
       filter_upwards [hr] with t ht
       filter_upwards [ht] with x hx
       simp only [hx,Real.norm_eq_abs,sq_abs,Pi.pow_apply])
   have ho := periodicGraph_observation_classical_ae hS hd
     hb g p W hW htrace
   have hobs := timeSq_eq_domainTimeIntegral_of_indicator S hb g ρ w 3 hq hρ W hW
-    ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.val.1))
+    ((BoundedMultiplier.cutoff W hW).continuousLinearMap.compLp (g.pathL2 p.path))
     (hF.continuous.pow 2) (by
       filter_upwards [ho] with t ht
       filter_upwards [ht] with x hx

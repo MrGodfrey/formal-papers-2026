@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Control.FilterRayleighBound
-public import Mathlib.Analysis.InnerProductSpace.Spectrum
+import Mathlib.Analysis.InnerProductSpace.Spectrum
 
 /-! The spectral terminal space in Remark 7.4 satisfies the paper's Rayleigh bound. -/
 public noncomputable section

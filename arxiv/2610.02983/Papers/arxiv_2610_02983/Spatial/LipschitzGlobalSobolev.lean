@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.LipschitzWeakDerivative
 public import Papers.arxiv_2610_02983.Spatial.FirstOrderSobolevJet
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-! Global weak H¹ membership from actual Lipschitz and a.e. derivative data. -/
 public noncomputable section

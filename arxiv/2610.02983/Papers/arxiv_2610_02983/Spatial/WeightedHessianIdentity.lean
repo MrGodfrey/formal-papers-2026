@@ -18,6 +18,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Geometry.ConvexBoundaryFlux
 public import Papers.arxiv_2610_02983.Spatial.SmoothDirectionalCalculus
 public import Papers.arxiv_2610_02983.Spatial.WeakDerivativeStrongLimit
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 /-! Weighted integration by parts for the actual classical Hessian. -/
 public noncomputable section
 

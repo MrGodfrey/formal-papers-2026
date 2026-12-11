@@ -73,15 +73,15 @@ theorem dirichletIntervalHeatRight_trajectory (ρ : SpatialProfile (volume.restr
   let p := u.toPeriodicGraph
   let V := Lp ℝ 2 (volume.restrict S)
   let cutoff : V →L[ℝ] V := (BoundedMultiplier.cutoff W hW).continuousLinearMap
-  have hr : (ε • p.val.2.1+p.val.2.2 : Lp V 2 g.timeMeasure) =ᵐ[g.timeMeasure]
+  have hr : (ε • p.derivative+p.operatorImage : Lp V 2 g.timeMeasure) =ᵐ[g.timeMeasure]
       (fun t => ε • u.derivative t+(boundedDirichletOriginalForm hS hd hb).model.operator
           (u.domainValue t)) := by
-    filter_upwards [Lp.coeFn_add (ε • p.val.2.1) p.val.2.2, Lp.coeFn_smul ε p.val.2.1,
+    filter_upwards [Lp.coeFn_add (ε • p.derivative) p.operatorImage, Lp.coeFn_smul ε p.derivative,
       u.derivative_L2.coeFn_toLp, u.operator_L2.coeFn_toLp] with t ha hs hdtime hop
     exact ha.trans (congrArg₂ (· + ·) (hs.trans (congrArg (ε • ·) hdtime)) hop)
-  have ho : cutoff.compLp (g.pathL2 p.val.1) =ᵐ[g.timeMeasure]
+  have ho : cutoff.compLp (g.pathL2 p.path) =ᵐ[g.timeMeasure]
       (fun t => (BoundedMultiplier.cutoff W hW).map (u.value t)) := by
-    filter_upwards [cutoff.coeFn_compLp (g.pathL2 p.val.1), u.tracePathL2_ae] with t ht hv
+    filter_upwards [cutoff.coeFn_compLp (g.pathL2 p.path), u.tracePathL2_ae] with t ht hv
     exact ht.trans (congrArg cutoff hv)
   exact congrArg₂ (· + ·)
     (timeSq_congr_ae g q 0 (fun t => (ρ.expMultiplier (q t)).seminorm) hr)

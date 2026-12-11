@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Geometry.FiniteHalfspaceFaces
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Topology.MetricSpace.Bounded
 open Set Filter Metric
 open scoped Topology ContDiff BigOperators
 public noncomputable section

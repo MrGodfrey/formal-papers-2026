@@ -17,6 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.SimplexBarycentricDistribution
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.Layercake
 
 /-! Real layer-cake identity for bounded second moments. -/
 public noncomputable section

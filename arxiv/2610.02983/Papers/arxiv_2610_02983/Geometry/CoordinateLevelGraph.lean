@@ -17,7 +17,8 @@ Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Geometry.AnalyticLevelCharts
 public import Papers.arxiv_2610_02983.Spatial.NonlinearGraphShear
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 /-! Nondegenerate original levels give actual coordinate-preserving inverse
 charts and locally analytic height functions invariant in the normal coordinate. -/
 public noncomputable section

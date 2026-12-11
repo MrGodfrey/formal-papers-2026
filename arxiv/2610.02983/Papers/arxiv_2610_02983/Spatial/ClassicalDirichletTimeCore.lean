@@ -36,10 +36,10 @@ time derivative and spatial Laplacian as the two Bochner graph fields. -/
   {p | ∃ F : (ℝ × SpatialCoordinates d) → ℝ,
     ContDiff ℝ ∞ F ∧ Function.Periodic F (g.period,0) ∧
     (∀ t : ℝ, ∀ x ∈ frontier S, F (t,x)=0) ∧
-    (∀ t : Icc 0 g.period, p.val.1 t =ᵐ[volume.restrict S] (fun x => F (t,x))) ∧
+    (∀ t : Icc 0 g.period, p.path t =ᵐ[volume.restrict S] (fun x => F (t,x))) ∧
     ∀ᵐ t ∂g.timeMeasure,
-      (p.val.2.1 t =ᵐ[volume.restrict S] (fun x => smoothD (1,0) F (t,x))) ∧
-      (p.val.2.2 t =ᵐ[volume.restrict S]
+      (p.derivative t =ᵐ[volume.restrict S] (fun x => smoothD (1,0) F (t,x))) ∧
+      (p.operatorImage t =ᵐ[volume.restrict S]
         (fun x => -directionalLap spaceTimeSpatialDirection F (t,x)))}
 
 private theorem nested_lp_add_representative {α β : Type*}
@@ -89,17 +89,17 @@ theorem classicalDirichletTimeCarrier_add :
     change F (t,x)+G (t,x)=0
     rw [hFb t x hx,hGb t x hx,add_zero]
   · intro t
-    change (p.val.1 t+q.val.1 t : Lp ℝ 2 (volume.restrict S)) =ᵐ[volume.restrict S] _
-    filter_upwards [Lp.coeFn_add (p.val.1 t) (q.val.1 t),hFt t,hGt t] with x hx hp hq
+    change (p.path t+q.path t : Lp ℝ 2 (volume.restrict S)) =ᵐ[volume.restrict S] _
+    filter_upwards [Lp.coeFn_add (p.path t) (q.path t),hFt t,hGt t] with x hx hp hq
     simpa only [Pi.add_apply,hp,hq] using hx
-  · have hTime := nested_lp_add_representative p.val.2.1 q.val.2.1
+  · have hTime := nested_lp_add_representative p.derivative q.derivative
         (hFd.mono fun _ h => h.1) (hGd.mono fun _ h => h.1)
-    have hSpace := nested_lp_add_representative p.val.2.2 q.val.2.2
+    have hSpace := nested_lp_add_representative p.operatorImage q.operatorImage
         (hFd.mono fun _ h => h.2) (hGd.mono fun _ h => h.2)
     filter_upwards [hTime, hSpace] with t ht hx
-    change ((p.val.2.1 + q.val.2.1 : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
+    change ((p.derivative + q.derivative : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
       =ᵐ[volume.restrict S] fun x => smoothD (1,0) (fun tx => F tx + G tx) (t,x)) ∧
-      ((p.val.2.2 + q.val.2.2 : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
+      ((p.operatorImage + q.operatorImage : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
       =ᵐ[volume.restrict S] fun x => -directionalLap spaceTimeSpatialDirection (fun tx => F tx +
         G tx) (t,x))
     refine ⟨?_, ?_⟩
@@ -119,15 +119,15 @@ theorem classicalDirichletTimeCarrier_smul :
     change c*F (t,x)=0
     rw [hFb t x hx,mul_zero]
   · intro t
-    change (c • p.val.1 t : Lp ℝ 2 (volume.restrict S)) =ᵐ[volume.restrict S] _
-    filter_upwards [Lp.coeFn_smul c (p.val.1 t),hFt t] with x hx hp
+    change (c • p.path t : Lp ℝ 2 (volume.restrict S)) =ᵐ[volume.restrict S] _
+    filter_upwards [Lp.coeFn_smul c (p.path t),hFt t] with x hx hp
     simpa only [Pi.smul_apply,smul_eq_mul,hp] using hx
-  · have hTime := nested_lp_smul_representative c p.val.2.1 (hFd.mono fun _ h => h.1)
-    have hSpace := nested_lp_smul_representative c p.val.2.2 (hFd.mono fun _ h => h.2)
+  · have hTime := nested_lp_smul_representative c p.derivative (hFd.mono fun _ h => h.1)
+    have hSpace := nested_lp_smul_representative c p.operatorImage (hFd.mono fun _ h => h.2)
     filter_upwards [hTime, hSpace] with t ht hx
-    change ((c • p.val.2.1 : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
+    change ((c • p.derivative : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
       =ᵐ[volume.restrict S] fun x => smoothD (1,0) (fun tx => c * F tx) (t,x)) ∧
-      ((c • p.val.2.2 : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
+      ((c • p.operatorImage : Lp (Lp ℝ 2 (volume.restrict S)) 2 g.timeMeasure) t
       =ᵐ[volume.restrict S] fun x => -directionalLap spaceTimeSpatialDirection (fun tx => c * F tx)
         (t,x))
     refine ⟨?_, ?_⟩

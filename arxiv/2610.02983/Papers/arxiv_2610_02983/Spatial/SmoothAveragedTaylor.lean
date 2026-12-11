@@ -20,6 +20,7 @@ public import Papers.arxiv_2610_02983.Spatial.ConvexSegmentIntegral
 public import Papers.arxiv_2610_02983.Spatial.RealL2Integral
 public import Mathlib.Analysis.Calculus.TaylorIntegral
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-! Actual second-order Taylor remainders and the exact Jacobian bound on
 contracting segments. These estimates prepare the full H² nodal interpolation

@@ -16,7 +16,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yu Wang
 -/
 
-public import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-! A bounded functional on an actual test subspace has a Hilbert-space

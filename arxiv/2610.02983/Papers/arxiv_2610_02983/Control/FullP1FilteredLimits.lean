@@ -21,6 +21,7 @@ public import Papers.arxiv_2610_02983.Control.PhysicalRefinement
 public import Papers.arxiv_2610_02983.Control.P1WeakControlLimit
 public import Papers.arxiv_2610_02983.Spatial.ConformingUniformInverse
 public import Papers.arxiv_2610_02983.Control.RegionalWeakControlLimit
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! Filtered regional controls on independently refined full P1 meshes and their weak limits. -/
 

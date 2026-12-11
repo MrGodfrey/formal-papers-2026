@@ -18,9 +18,9 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Geometry.CoordinateBoxChart
 public import Papers.arxiv_2610_02983.Spatial.L2FiniteOverlap
-public import Mathlib.Data.Int.Interval
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Data.Fintype.Perm
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Perm
 
 /-! Actual rectangular patches on an anisotropic Cartesian lattice have
 uniform finite overlap, independently of the mesh spacing and extent. -/

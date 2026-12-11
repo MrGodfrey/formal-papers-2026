@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.SobolevJet
 public import Mathlib.Analysis.Calculus.Rademacher
-public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-! A Lipschitz representative and its actual a.e. line derivative satisfy
 the original distributional identity against every spatial test function. -/

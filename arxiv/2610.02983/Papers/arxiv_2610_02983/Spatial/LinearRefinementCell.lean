@@ -19,11 +19,11 @@ Authors: Yu Wang
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
 
 /-! Exact cell mass and edge energy of linear interpolation on a uniformly
 refined interval. The coefficient twelve is independent of the refinement. -/

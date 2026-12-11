@@ -18,8 +18,8 @@ Authors: Yu Wang
 
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Algebra.Field.Periodic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.Field.Periodic
 
 /-! Actual normalized smooth convolutions on real time, retaining periodicity and bounds. -/
 public noncomputable section

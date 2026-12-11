@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Control.CartesianControlRefinement
 public import Papers.arxiv_2610_02983.Control.RegionalWeakControlLimit
 public import Papers.arxiv_2610_02983.Control.FiniteWeakControlIdentity
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-! The actual controlled family is relatively weakly compact and every weak accumulation point has
    the original finite weak equation. -/

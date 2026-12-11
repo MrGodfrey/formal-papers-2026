@@ -18,6 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Continuous.RegularTimeCore
 public import Papers.arxiv_2610_02983.Continuous.WeakPeriodicUnique
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Integrated energy and graph bounds for actual time trajectories.
 The spatial positivity constant is independent of the period. -/
@@ -56,11 +57,11 @@ omit [CompleteSpace H] in
 theorem time_graph_positive {g : TimeGrid} (α : ℝ)
     (hα : ∀ x : b.domain, α * ‖(x : H)‖ ^ 2 ≤ inner ℝ (x : H) (b.operator x))
     (p : b.PeriodicGraph g) :
-    α * ‖g.pathL2 p.val.1‖^2 ≤ inner ℝ (g.pathL2 p.val.1) p.val.2.2 := by
+    α * ‖g.pathL2 p.path‖^2 ≤ inner ℝ (g.pathL2 p.path) p.operatorImage := by
   rw [← real_inner_self_eq_norm_sq, L2.inner_def, L2.inner_def, ← integral_const_mul]
   apply integral_mono_ae
-    ((L2.integrable_inner (g.pathL2 p.val.1) (g.pathL2 p.val.1)).const_mul α)
-    (L2.integrable_inner (g.pathL2 p.val.1) p.val.2.2)
+    ((L2.integrable_inner (g.pathL2 p.path) (g.pathL2 p.path)).const_mul α)
+    (L2.integrable_inner (g.pathL2 p.path) p.operatorImage)
   have hg := (b.timeOperatorGraph_ae g.timeMeasure _ _).mp
     ((b.periodicGraph_mem g p.val).mp p.property).2.1
   filter_upwards [hg] with t ht
@@ -69,19 +70,19 @@ theorem time_graph_positive {g : TimeGrid} (α : ℝ)
   exact hα x
 
 theorem periodic_time_inner_zero {g : TimeGrid} (p : b.PeriodicGraph g) :
-    inner ℝ p.val.2.1 (g.pathL2 p.val.1) = 0 := by
+    inner ℝ p.derivative (g.pathL2 p.path) = 0 := by
   rw [L2.inner_def]
   calc
     _ = ∫ t, inner ℝ (p.toTrajectory.value t) (p.toTrajectory.derivative t) ∂g.timeMeasure := by
       apply integral_congr_ae
-      filter_upwards [g.pathL2_ae p.val.1] with t ht
+      filter_upwards [g.pathL2_ae p.path] with t ht
       rw [ht, real_inner_comm]
       rfl
     _ = 0 := p.toTrajectory.time_energy_zero
 
 /-- Symmetry cancels the time/operator cross term on the actual classical approximation core. -/
 theorem regularTimeCore_cross_zero {g : TimeGrid} (p : b.PeriodicGraph g)
-    (hp : p ∈ b.regularTimeCore g) : inner ℝ p.val.2.1 p.val.2.2 = 0 := by
+    (hp : p ∈ b.regularTimeCore g) : inner ℝ p.derivative p.operatorImage = 0 := by
   obtain ⟨U, dU, hU, hdU, hder, htrace⟩ := hp
   have hfields := b.regularTimeCore_fields p U dU hU hdU hder htrace
   have hper : U 0 = U g.period := by
@@ -116,12 +117,12 @@ theorem regularTimeCore_cross_zero {g : TimeGrid} (p : b.PeriodicGraph g)
 
 theorem evolution_constant (g : TimeGrid) (s : Orientation) (r : ℝ) (p : b.PeriodicGraph g) :
     b.evolution g s (g.constantMultiplier r) p =
-      s.sign • p.val.2.1 + p.val.2.2 + r • g.pathL2 p.val.1 := by
+      s.sign • p.derivative + p.operatorImage + r • g.pathL2 p.path := by
   apply Lp.ext
   filter_upwards [b.evolution_ae g s (g.constantMultiplier r) p,
-    Lp.coeFn_add (s.sign • p.val.2.1 + p.val.2.2) (r • g.pathL2 p.val.1),
-    Lp.coeFn_add (s.sign • p.val.2.1) p.val.2.2, Lp.coeFn_smul s.sign p.val.2.1,
-    Lp.coeFn_smul r (g.pathL2 p.val.1), g.pathL2_ae p.val.1, p.toTrajectory_operator_ae]
+    Lp.coeFn_add (s.sign • p.derivative + p.operatorImage) (r • g.pathL2 p.path),
+    Lp.coeFn_add (s.sign • p.derivative) p.operatorImage, Lp.coeFn_smul s.sign p.derivative,
+    Lp.coeFn_smul r (g.pathL2 p.path), g.pathL2_ae p.path, p.toTrajectory_operator_ae]
     with t he ht hsum hd hv hval ha
   simp only [Pi.add_apply, Pi.smul_apply] at ht hsum hd hv
   rw [he, ht, hsum, hd, hv, hval, ← ha]
@@ -129,10 +130,10 @@ theorem evolution_constant (g : TimeGrid) (s : Orientation) (r : ℝ) (p : b.Per
 
 theorem regularTimeCore_graph_sq {g : TimeGrid} (s : Orientation) (r : ℝ) (hr : 0 ≤ r)
     (p : b.PeriodicGraph g) (hp : p ∈ b.regularTimeCore g) :
-    ‖p.val.2.1‖^2 + ‖p.val.2.2‖^2 + r^2 * ‖g.pathL2 p.val.1‖^2 ≤
+    ‖p.derivative‖^2 + ‖p.operatorImage‖^2 + r^2 * ‖g.pathL2 p.path‖^2 ≤
       ‖b.evolution g s (g.constantMultiplier r) p‖^2 := by
   have hs : s.sign^2 = 1 := by cases s <;> norm_num [Papers.arxiv_2610_02983.Orientation.sign]
-  have hnon : 0 ≤ inner ℝ p.val.2.2 (g.pathL2 p.val.1) := by
+  have hnon : 0 ≤ inner ℝ p.operatorImage (g.pathL2 p.path) := by
     rw [real_inner_comm]
     simpa only [zero_mul] using b.time_graph_positive 0 (fun x => by
       simpa only [zero_mul, real_inner_comm] using b.operator_nonneg x) p

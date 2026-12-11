@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Geometry.CartesianKuhnSimplex
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Analysis.Convex.Combination
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Analysis.Convex.Combination
 
 /-! Explicit barycentric coordinates of the actual prefix Kuhn simplex.
 They are adjacent differences of (1,x₀,...,x_{d-1},0). -/

@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.AffineWeakGradient
 public import Papers.arxiv_2610_02983.Spatial.SimplexNodalLp
-public import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-! Quantitative nodal interpolation from an actual affine approximation.
 All function values and derivatives are classical; no H² embedding is assumed. -/

@@ -35,7 +35,8 @@ theorem openCoordinateBox_bounded_lipschitz {d : ℕ} (lo hi : Fin (d + 1) → �
   let x₀ : SpatialCoordinates (d+1) := WithLp.toLp 2 (fun i => (lo i+hi i)/2)
   have hx₀ : ∀ i, b i < ℓ i x₀ := by
     rintro ⟨i,e⟩
-    cases e <;> simp [ℓ,b,x₀] <;> linarith [hpos i]
+    cases e <;> simp only [Bool.false_eq_true, ↓reduceIte, neg_apply, PiLp.proj_apply,
+        neg_lt_neg_iff, b, ℓ, x₀] <;> linarith [hpos i]
   have hS : {x | ∀ i, b i < ℓ i x}=openCoordinateBox lo hi := by
     ext x
     constructor

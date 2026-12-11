@@ -17,7 +17,8 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.AllowedWeight
-public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! Operator-norm continuity of the actual exponential spatial multiplier.
 This supplies Bochner measurability for time-dependent L² states, without

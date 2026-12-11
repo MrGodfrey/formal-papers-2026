@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.StretchedHilbertState
 public import Papers.arxiv_2610_02983.Spatial.StretchedObservation
 public import Papers.arxiv_2610_02983.Spatial.FiniteDiagonalOperator
-public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 
 /-! The weighted physical state and control seminorms on mass-encoded Euclidean coordinates. -/
 public noncomputable section

@@ -19,6 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Spatial.DirichletPoincare
 public import Papers.arxiv_2610_02983.Spatial.SobolevRestriction
 public import Papers.arxiv_2610_02983.Spatial.ZeroExtensionLp
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-! H¹₀ admits integration by parts against full-space tests, via its actual closure. -/
 public noncomputable section

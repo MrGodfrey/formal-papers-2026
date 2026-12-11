@@ -17,6 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeEnergy
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-! Multiplication of general H-valued weak trajectories by time-dependent
 bounded operators. Absolute continuity, rather than everywhere classical

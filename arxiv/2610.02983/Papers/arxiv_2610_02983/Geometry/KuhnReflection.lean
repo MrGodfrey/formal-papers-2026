@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.CartesianKuhnHatSupport
 public import Papers.arxiv_2610_02983.Spatial.SimplexAffineRelabel
-public import Mathlib.Data.Fin.Rev
+import Mathlib.Data.Fin.Rev
 
 /-! Reflection about an actual grid node sends every Kuhn cell to the
 oppositely ordered Kuhn cell, with the vertices in reverse order. -/

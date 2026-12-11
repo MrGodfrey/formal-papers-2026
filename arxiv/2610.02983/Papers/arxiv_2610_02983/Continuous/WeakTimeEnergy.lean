@@ -17,7 +17,7 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Continuous.WeakTimeFTC
-public import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Absolute continuity and the energy identity for all original H¹ weak
 trajectories, not only Fourier coefficients or classical approximants. -/

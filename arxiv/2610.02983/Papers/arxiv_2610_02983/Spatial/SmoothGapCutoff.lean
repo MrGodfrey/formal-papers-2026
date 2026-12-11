@@ -50,7 +50,8 @@ theorem exists_smooth_gap_cutoff {δ : ℝ} (hδ : 0 < δ) :
       change ¬ |t| ≤ δ/2
       linarith
     have hb0 : b =ᶠ[𝓝 t] (fun _ => 0) := notMem_tsupport_iff_eventuallyEq.mp hnot
-    have he : η =ᶠ[𝓝 t] (fun _ => 1) := hb0.mono fun y hy => by dsimp only [η]; rw [hy]; simp
+    have he : η =ᶠ[𝓝 t] (fun _ => 1) :=
+      hb0.mono fun y hy => by dsimp only [η]; rw [hy]; simp only [sub_zero]
     exact ⟨he.eq_of_nhds,by rw [he.deriv_eq,deriv_const]⟩
 
 end Papers.arxiv_2610_02983

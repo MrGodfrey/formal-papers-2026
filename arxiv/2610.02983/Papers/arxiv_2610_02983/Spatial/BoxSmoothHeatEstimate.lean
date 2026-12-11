@@ -28,6 +28,46 @@ open scoped ContDiff
 namespace Papers.arxiv_2610_02983
 variable {d : ℕ}
 
+private theorem absorb_heat_terms {A₁ A₀ H K E V R O U : ℝ}
+    (hA₁ : 0 < A₁) (hA₀ : 0 < A₀) (hH : 0 < H) (hK : 0 ≤ K)
+    (hE : 0 ≤ E) (hV : 0 ≤ V) (hR : 0 ≤ R) (hO : 0 ≤ O)
+    (hreturn : U ≤ H * (E + V)) (hobs : A₁ * E + A₀ * V ≤ (1 / 4 : ℝ) * R + K * O) :
+    U ≤ H * (1 / A₁ + 1 / A₀) * (1 + K) * (R + O) := by
+  let D := 1 / A₁ + 1 / A₀
+  have hD : 0 < D := by dsimp only [D]; positivity
+  have h₁ : 1 ≤ D * A₁ := by dsimp only [D]; field_simp; nlinarith
+  have h₀ : 1 ≤ D * A₀ := by dsimp only [D]; field_simp; nlinarith
+  have hn : E + V ≤ D * (A₁ * E + A₀ * V) := by
+    nlinarith [mul_le_mul_of_nonneg_right h₁ hE, mul_le_mul_of_nonneg_right h₀ hV]
+  have hbound := mul_le_mul_of_nonneg_left hobs (show 0 ≤ H * D by positivity)
+  have hnorm := mul_le_mul_of_nonneg_left hn hH.le
+  have hsurplus : 0 ≤ H * D * ((K + 3 / 4) * R + O) := by positivity
+  -- D is the common factor used to absorb the two weighted energies.
+  change U ≤ H * D * (1 + K) * (R + O)
+  nlinarith
+
+private theorem heat_integrals_nonneg (a b : Fin d → ℝ) (T : ℝ) (q : ℝ → ℝ)
+    (hq0 : ∀ t ∈ Icc 0 T, 0 ≤ q t) (z residual : (ℝ × SpatialCoordinates d) → ℝ)
+    (W : Set (SpatialCoordinates d)) :
+    let E := fun tx : ℝ × SpatialCoordinates d =>
+      q tx.fst * directionalEnergy spaceTimeSpatialDirection z tx
+    let V := fun tx : ℝ × SpatialCoordinates d => (q tx.fst) ^ 3 * (z tx) ^ 2
+    0 ≤ boxTimeIntegral a b T E ∧ 0 ≤ boxTimeIntegral a b T V ∧
+      0 ≤ boxTimeIntegral a b T (fun tx => (residual tx) ^ 2) ∧
+      0 ≤ boxTimeIntegral a b T ((Prod.snd ⁻¹' W).indicator V) := by
+  dsimp only
+  refine ⟨boxTimeIntegral_nonneg_on a b T (fun t ht x _ =>
+    mul_nonneg (hq0 t ht) (directionalEnergy_nonneg _ _ _)), ?_,
+    boxTimeIntegral_nonneg_on a b T (fun _ _ _ _ => sq_nonneg _), ?_⟩
+  · exact boxTimeIntegral_nonneg_on a b T (fun t ht x _ =>
+      mul_nonneg (pow_nonneg (hq0 t ht) _) (sq_nonneg _))
+  · apply boxTimeIntegral_nonneg_on a b T
+    intro t ht x _
+    by_cases hx : x ∈ W
+    · rw [Set.indicator_of_mem (show (t, x) ∈ Prod.snd ⁻¹' W from hx)]
+      exact mul_nonneg (pow_nonneg (hq0 t ht) _) (sq_nonneg _)
+    · rw [Set.indicator_of_notMem (show (t, x) ∉ Prod.snd ⁻¹' W from hx)]
+
 theorem box_smooth_gaussian_heat_estimate (a b : Fin (d + 1) → ℝ) (hpos : ∀ i, a i < b i)
     {W : Set (SpatialCoordinates (d + 1))} (hW : IsOpen W) (hne : W.Nonempty)
     (hWS : W ⊆ openCoordinateBox a b) :
@@ -53,14 +93,6 @@ theorem box_smooth_gaussian_heat_estimate (a b : Fin (d + 1) → ℝ) (hpos : �
   obtain ⟨H,hH,hreturn⟩ := interiorGaussianHeat_return_bound (openCoordinateBox_isBounded a b) c l
   let D := 1/A₁+1/A₀
   have hD : 0 < D := by dsimp only [D]; positivity
-  have hD₁ : 1 ≤ D*A₁ := by
-    dsimp only [D]
-    field_simp
-    nlinarith
-  have hD₀ : 1 ≤ D*A₀ := by
-    dsimp only [D]
-    field_simp
-    nlinarith
   refine ⟨c,l,β,qc,H*D*(1+K),hc,hl,hβ,hβ1,hqc,by positivity,
     interiorCarlemanProfile_bounds c (by linarith),?_⟩
   intro T hT q hq hqp hqmin hq' hq'' u hu hup hub
@@ -87,24 +119,8 @@ theorem box_smooth_gaussian_heat_estimate (a b : Fin (d + 1) → ℝ) (hpos : �
   have hU₀ : Continuous U₀ := by fun_prop
   have hU₁ : Continuous U₁ := by fun_prop
   have hq0 : ∀ t ∈ Icc 0 T, 0 ≤ q t := fun t ht => (by linarith : (0:ℝ) ≤ qc).trans (hqmin t ht)
-  have hEn : 0 ≤ boxTimeIntegral a b T E := by
-    apply boxTimeIntegral_nonneg_on a b T
-    intro t ht x _
-    exact mul_nonneg (hq0 t ht) (directionalEnergy_nonneg _ _ _)
-  have hVn : 0 ≤ boxTimeIntegral a b T V := by
-    apply boxTimeIntegral_nonneg_on a b T
-    intro t ht x _
-    dsimp only [V]
-    positivity [hq0 t ht]
-  have hRn : 0 ≤ boxTimeIntegral a b T R := by
-    exact boxTimeIntegral_nonneg_on a b T (fun _ _ _ _ => sq_nonneg _)
-  have hOn : 0 ≤ boxTimeIntegral a b T O := by
-    apply boxTimeIntegral_nonneg_on a b T
-    intro t ht x _
-    by_cases hx : x ∈ W
-    · simp only [O,indicator_of_mem (show (t,x) ∈ Prod.snd ⁻¹' W from hx),V]
-      positivity [hq0 t ht]
-    · simp only [O,indicator_of_notMem (show (t,x) ∉ Prod.snd ⁻¹' W from hx),le_refl]
+  obtain ⟨hEn, hVn, hRn, hOn⟩ := heat_integrals_nonneg a b T q hq0 z
+    (fun tx => Real.exp (L tx) * spaceTimeHeat u tx) W
   have hint : boxTimeIntegral a b T (fun tx => U₀ tx+U₁ tx) ≤
       boxTimeIntegral a b T (fun tx => H*(E tx+V tx)) := by
     apply boxTimeIntegral_mono_on a b T (f := fun tx => U₀ tx+U₁ tx)
@@ -114,24 +130,21 @@ theorem box_smooth_gaussian_heat_estimate (a b : Fin (d + 1) → ℝ) (hpos : �
   rw [boxTimeIntegral_add a b T hU₀ hU₁,boxTimeIntegral_const_mul,
     boxTimeIntegral_add a b T hE hV] at hint
   have ho := hobs T hT q hq hqp hqmin hq' hq'' u hu hup hub
+  -- E, V, R and O abbreviate the four integrands of the observation estimate.
   change A₁*boxTimeIntegral a b T E+A₀*boxTimeIntegral a b T V ≤
     (1/4:ℝ)*boxTimeIntegral a b T R+K*boxTimeIntegral a b T O at ho
-  have hnormal : boxTimeIntegral a b T E+boxTimeIntegral a b T V ≤
-      D*(A₁*boxTimeIntegral a b T E+A₀*boxTimeIntegral a b T V) := by
-    nlinarith [mul_le_mul_of_nonneg_right hD₁ hEn,mul_le_mul_of_nonneg_right hD₀ hVn]
-  have hbound := mul_le_mul_of_nonneg_left ho (show 0 ≤ H*D by positivity)
-  have hnormH := mul_le_mul_of_nonneg_left hnormal hH.le
-  have hsurplus : 0 ≤ H*D*((K+3/4)*boxTimeIntegral a b T R+boxTimeIntegral a b T O) := by positivity
   have hVU : V=U₀ := by
     funext tx
     dsimp only [V,U₀,z]
     ring
+  -- U₀ and U₁ are the value and gradient terms in the requested estimate.
   change boxTimeIntegral a b T U₀+boxTimeIntegral a b T U₁ ≤
     H*D*(1+K)*(boxTimeIntegral a b T R+boxTimeIntegral a b T ((Prod.snd ⁻¹' W).indicator U₀))
   rw [← hVU]
+  -- O is the restriction of the conjugated value energy V to the observation set.
   change boxTimeIntegral a b T V+boxTimeIntegral a b T U₁ ≤
     H*D*(1+K)*(boxTimeIntegral a b T R+boxTimeIntegral a b T O)
   rw [← hVU] at hint
-  nlinarith
+  exact absorb_heat_terms hA₁ hA₀ hH hK.le hEn hVn hRn hOn hint ho
 
 end Papers.arxiv_2610_02983

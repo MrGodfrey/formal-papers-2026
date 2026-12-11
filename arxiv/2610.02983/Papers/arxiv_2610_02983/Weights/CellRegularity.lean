@@ -17,9 +17,10 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Transfer.Weights
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-! The first-derivative part of the paper's Q class, on the closed time interval.
 No all-time domain regularity of an evolution trajectory is involved. -/

@@ -18,7 +18,7 @@ Authors: Yu Wang
 
 public import Papers.arxiv_2610_02983.Spatial.WeakConvolution
 public import Papers.arxiv_2610_02983.Spatial.StrongL2NormLimit
-public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 /-! Genuine distributional identities pass to actual L² limits. Smooth
 functions supply these identities by integration by parts against every test. -/

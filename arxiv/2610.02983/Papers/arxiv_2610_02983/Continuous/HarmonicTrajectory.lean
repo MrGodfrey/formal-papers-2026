@@ -19,7 +19,7 @@ Authors: Yu Wang
 public import Papers.arxiv_2610_02983.Continuous.FrequencyEnergy
 public import Papers.arxiv_2610_02983.Continuous.PeriodicGraphEquivalence
 public import Papers.arxiv_2610_02983.Continuous.ClassicalWeakTime
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! Construct actual H-valued periodic weak trajectories for every harmonic
 load, in both time directions, from the solved frequency equations. -/

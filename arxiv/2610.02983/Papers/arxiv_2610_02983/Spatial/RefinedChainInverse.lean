@@ -17,6 +17,9 @@ Authors: Yu Wang
 -/
 
 public import Papers.arxiv_2610_02983.Spatial.UniformLinearProlongation
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 
 /-! The one-dimensional physical diagonal mass inverse inequality for all
 zero-boundary coarse nodal values and every positive integer refinement. -/

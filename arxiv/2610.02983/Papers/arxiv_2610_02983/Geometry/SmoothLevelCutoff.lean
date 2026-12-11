@@ -17,8 +17,8 @@ Authors: Yu Wang
 -/
 public import Papers.arxiv_2610_02983.Spatial.WeightedHessianIdentity
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Calculus.Deriv.Slope
 /-! Actual smooth level cutoffs, their boundary layer and exact chain rule. -/
 public noncomputable section
 
