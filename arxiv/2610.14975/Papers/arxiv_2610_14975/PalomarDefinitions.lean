@@ -15,7 +15,9 @@ Copyright 2026 Yu Wang and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-public import Mathlib
+public import Mathlib.Probability.Process.Predictable
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace Papers.arxiv_2610_14975
 
@@ -44,7 +46,7 @@ namespace LinearStochastic.Palomar
 
 /-- Vertically stack the original diffusion-control matrices. -/
 @[expose] def stack {n r m : ℕ} (D : Fin m → Matrix (Fin n) (Fin r) ℝ) :
-    Matrix (Fin m × Fin n) (Fin r) ℝ := fun p j => D p.1 p.2 j
+    Matrix (Fin m × Fin n) (Fin r) ℝ := fun p j => D p.fst p.snd j
 
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
 
@@ -60,7 +62,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
   MeasurableSpace.generateFrom {s | MeasurableSet[mΩ] s ∧ μ s = 0}
 
 theorem nulls_le : nulls (μ := μ) ≤ mΩ :=
-  MeasurableSpace.generateFrom_le fun _ hs => hs.1
+  MeasurableSpace.generateFrom_le fun _ hs => hs.left
 
 /-- Usual augmentation of the joint natural filtration on the original space. -/
 @[expose] def usual {m : ℕ} (W : Fin m → ℝ≥0 → Ω → ℝ)
@@ -91,10 +93,10 @@ structure Step (𝓕 : Filtration ℝ≥0 mΩ) (T : ℝ≥0) where
   /-- The finitely supported family of random coefficients on intervals `(s, t]`, each
   measurable at its left endpoint. -/
   value : ℝ≥0 × ℝ≥0 →₀ Ω → ℝ
-  ordered : ∀ p ∈ value.support, p.1 ≤ p.2
-  horizon : ∀ p ∈ value.support, p.2 ≤ T
+  ordered : ∀ p ∈ value.support, p.fst ≤ p.snd
+  horizon : ∀ p ∈ value.support, p.snd ≤ T
   measurableBot : Measurable[𝓕 0] valueBot
-  measurableValue : ∀ p ∈ value.support, Measurable[𝓕 p.1] (value p)
+  measurableValue : ∀ p ∈ value.support, Measurable[𝓕 p.fst] (value p)
   boundedBot : ∃ K : ℝ, ∀ ω, ‖valueBot ω‖ ≤ K
   boundedValue : ∃ K : ℝ, ∀ p ∈ value.support, ∀ ω, ‖value p ω‖ ≤ K
 
@@ -102,7 +104,7 @@ structure Step (𝓕 : Filtration ℝ≥0 mΩ) (T : ℝ≥0) where
 @[expose] def Step.eval {𝓕 : Filtration ℝ≥0 mΩ} {T : ℝ≥0} (V : Step 𝓕 T)
     (t : ℝ≥0) (ω : Ω) : ℝ :=
   ({0} : Set ℝ≥0).indicator (fun _ => V.valueBot ω) t +
-    V.value.sum fun p v => (Ioc p.1 p.2).indicator (fun _ => v ω) t
+    V.value.sum fun p v => (Ioc p.fst p.snd).indicator (fun _ => v ω) t
 
 /-- The elementary Itô integral is the finite sum of adapted coefficients
 times Brownian increments. A continuous linear map agreeing with these sums
@@ -113,7 +115,7 @@ existence of representatives is included, so this condition is not vacuous. -/
   ∀ V : Step 𝓕 T, ∃ f : Lp ℝ 2 (spacetime 𝓕 μ T),
     (f : ℝ≥0 × Ω → ℝ) =ᵐ[spacetime 𝓕 μ T] Function.uncurry V.eval ∧
     (I f : Ω → ℝ) =ᵐ[μ] fun ω =>
-      V.value.sum fun p v => v ω * (W p.2 ω - W p.1 ω)
+      V.value.sum fun p v => v ω * (W p.snd ω - W p.fst ω)
 
 variable [IsProbabilityMeasure μ]
 

@@ -18,7 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.ActualReachability
 public import Papers.arxiv_2610_14975.LinearStochastic.ActualObservationDuality
-public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
 namespace Papers.arxiv_2610_14975
 

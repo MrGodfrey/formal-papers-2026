@@ -16,9 +16,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib.Probability.HasLaw
+import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Probability.Independence.Integration
+import Mathlib.Probability.Independence.Integration
 
 namespace Papers.arxiv_2610_14975
 

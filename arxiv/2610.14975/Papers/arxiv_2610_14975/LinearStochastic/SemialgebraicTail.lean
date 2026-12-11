@@ -16,10 +16,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Analysis.Polynomial.Basic
 public import Mathlib.Analysis.Polynomial.CauchyBound
-public import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Analysis.Normed.Group.Bounded
 

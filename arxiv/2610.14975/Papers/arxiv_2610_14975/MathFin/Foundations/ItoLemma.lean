@@ -17,8 +17,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 namespace Papers.arxiv_2610_14975
 

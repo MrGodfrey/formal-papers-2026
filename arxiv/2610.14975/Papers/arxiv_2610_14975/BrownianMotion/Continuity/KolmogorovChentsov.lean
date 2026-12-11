@@ -880,7 +880,8 @@ lemma exists_modification_holder'' (hT : HasCoveringExponent U c d)
     simpa only [hω, ↓reduceIte, Y, indicatorProcess_apply] using hω₂
   · intro β₀ hβ₀_pos hβ₀_lt ω
     by_cases hω : ω ∈ A
-    swap; · simp [hω, Y, HolderOnWith]
+    swap; · simp only [HolderOnWith, indicatorProcess_apply, hω, ↓reduceIte, edist_self, zero_le,
+        implies_true, exists_const, Y]
     simp only [hω, ↓reduceIte, Y, indicatorProcess_apply]
     obtain ⟨n, hn⟩ : ∃ n, β₀ < β n := by
       obtain ⟨n, hn⟩ : ∃ n, β₀ < β' n := (Tendsto.eventually_const_lt hβ₀_lt hβ'_tendsto).exists
@@ -1198,7 +1199,8 @@ lemma Measurable.measurableSet_eq_of_continuous {f g : T → Ω → E}
   rw [this]
   have : Countable T' := hT'_countable
   refine MeasurableSet.iInter (fun t ↦ ?_)
-  suffices MeasurableSet {ω | edist (f t ω) (g t ω) = 0} by convert this with ω; simp
+  suffices MeasurableSet {ω | edist (f t ω) (g t ω) =
+    0} by convert this with ω; simp only [edist_eq_zero]
   exact StronglyMeasurable.measurableSet_eq_fun (h_meas t).stronglyMeasurable (by fun_prop)
 
 omit hE [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] in

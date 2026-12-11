@@ -23,10 +23,10 @@ Authors: Rémy Degenne
 
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.ENNReal
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.MeasureTheory
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Algebra.Order.Ring.Abs
-public import Mathlib.Algebra.Order.Floor.Extended
-public import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Floor.Semiring
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.Order.Floor.Extended
+import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.Topology.MetricSpace.CoveringNumbers
 
 namespace Papers.arxiv_2610_14975
@@ -297,7 +297,8 @@ lemma coveringNumber_closedEBall_le (ε : ℝ≥0) (x : E) (r : ℝ≥0) :
     grw [coveringNumber_le_encard_self, Set.encard_le_one_iff]
     exact fun a b _ _ ↦ Subsingleton.allEq a b
   obtain rfl | hr := eq_zero_or_pos r
-  · simp
+  · simp only [ENNReal.coe_zero, closedEBall_zero, coveringNumber_singleton, ENat.toENNReal_one,
+      mul_zero, ENNReal.zero_div, zero_add, one_pow, Std.le_refl]
   obtain rfl | hε' := eq_zero_or_pos ε
   · simp only [ENNReal.coe_zero]
     rw [ENNReal.div_zero (by simp [hr.ne'])]

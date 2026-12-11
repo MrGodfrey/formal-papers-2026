@@ -23,6 +23,8 @@ Authors: Raphael Coelho
 2026-10-17. See vendor/stochastic/provenance.json and compatibility.patch. -/
 
 public import Papers.arxiv_2610_14975.MathFin.Foundations.DiscreteIto
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 
 namespace Papers.arxiv_2610_14975
 

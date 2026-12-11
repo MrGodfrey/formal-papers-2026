@@ -24,6 +24,8 @@ Authors: Raphael Coelho
 
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoFormulaRemainder
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoLemma2D
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import Mathlib.Algebra.Order.Chebyshev
 
 namespace Papers.arxiv_2610_14975
 

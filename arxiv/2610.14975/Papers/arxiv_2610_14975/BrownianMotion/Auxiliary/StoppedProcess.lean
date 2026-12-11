@@ -43,12 +43,12 @@ section stoppedProcess
 
 variable [LinearOrder ι]
 
-@[simp]
+@[local simp]
 lemma stoppedProcess_of_eq_top (s : ι) (hτ : τ ω = ⊤) :
     stoppedProcess X τ s ω = X s ω := by
   simp [stoppedProcess, hτ]
 
-@[simp]
+@[local simp]
 lemma stoppedProcess_of_eq_coe (s : ι) (hτ : τ ω = t) :
     stoppedProcess X τ s ω = X (min s t) ω := by
   obtain h | h := le_total s t <;> simp [stoppedProcess, hτ, h]
@@ -152,13 +152,13 @@ end stoppedProcess
 
 namespace stoppedValue
 
-@[simp] lemma add [Add E] {u v : ι → Ω → E} {τ : Ω → WithTop ι} :
+@[local simp] lemma add [Add E] {u v : ι → Ω → E} {τ : Ω → WithTop ι} :
     stoppedValue (u + v) τ = stoppedValue u τ + stoppedValue v τ := rfl
 
-@[simp] lemma neg [Neg E] {u : ι → Ω → E} {τ : Ω → WithTop ι} :
+@[local simp] lemma neg [Neg E] {u : ι → Ω → E} {τ : Ω → WithTop ι} :
     stoppedValue (-u) τ = -stoppedValue u τ := rfl
 
-@[simp] lemma sub [Sub E] {u v : ι → Ω → E} {τ : Ω → WithTop ι} :
+@[local simp] lemma sub [Sub E] {u v : ι → Ω → E} {τ : Ω → WithTop ι} :
     stoppedValue (u - v) τ = stoppedValue u τ - stoppedValue v τ := rfl
 
 end stoppedValue

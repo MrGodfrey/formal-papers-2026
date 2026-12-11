@@ -22,7 +22,7 @@ Authors: Rémy Degenne, Thomas Zhu
 /- Vendored from BrownianMotion 5c2a915460b5 for Lean 4.36. See provenance.json. -/
 
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.Filtration
-public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 public import Mathlib.Probability.Martingale.Basic
 
 namespace Papers.arxiv_2610_14975

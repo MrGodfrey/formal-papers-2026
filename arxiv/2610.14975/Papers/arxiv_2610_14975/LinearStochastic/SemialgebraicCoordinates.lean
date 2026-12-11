@@ -17,7 +17,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Papers.arxiv_2610_14975.LinearStochastic.SemialgebraicTail
-public import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.MvPolynomial.Basic
 
 namespace Papers.arxiv_2610_14975
 

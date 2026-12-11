@@ -25,6 +25,7 @@ objects refer to the specified common filtration, not scalar natural history.
 -/
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoProcessMartingale
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoCLM
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 namespace Papers.arxiv_2610_14975
 

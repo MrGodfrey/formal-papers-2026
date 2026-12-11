@@ -22,7 +22,8 @@ Authors: Raphael Coelho
 /- Compatibility modifications for Lean 4.35.0-rc2 by Yu Wang and contributors,
 2026-10-17. See vendor/stochastic/provenance.json and compatibility.patch. -/
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 namespace Papers.arxiv_2610_14975
 

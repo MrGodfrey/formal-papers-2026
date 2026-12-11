@@ -18,7 +18,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonDriftPredictable
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoMultichannel
-public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import Mathlib.Topology.MetricSpace.Contracting
 
 namespace Papers.arxiv_2610_14975
 

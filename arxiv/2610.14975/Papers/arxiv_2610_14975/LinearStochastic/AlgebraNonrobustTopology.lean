@@ -17,8 +17,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Papers.arxiv_2610_14975.LinearStochastic.AlgebraExamples
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Topology.ClusterPt
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.ClusterPt
 
 namespace Papers.arxiv_2610_14975
 

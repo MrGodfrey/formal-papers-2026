@@ -18,6 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.JointCylinderGeneration
 public import Papers.arxiv_2610_14975.LinearStochastic.FiniteExponentialTotality
+import Mathlib.Probability.Martingale.Convergence
 
 namespace Papers.arxiv_2610_14975
 

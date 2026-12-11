@@ -18,7 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.RealQEProjection
 public import Mathlib.Data.Multiset.DershowitzManna
-public import Mathlib.Data.Finset.Max
+import Mathlib.Data.Finset.Max
 
 namespace Papers.arxiv_2610_14975
 

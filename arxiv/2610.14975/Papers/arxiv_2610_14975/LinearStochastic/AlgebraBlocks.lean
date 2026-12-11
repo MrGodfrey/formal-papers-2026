@@ -17,6 +17,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Papers.arxiv_2610_14975.LinearStochastic.AlgebraRank
+public import Mathlib.Analysis.RCLike.Lemmas
 
 namespace Papers.arxiv_2610_14975
 
@@ -179,7 +180,8 @@ theorem nextPair_rows_finrank (p : BlockPair E) :
     finrank ℝ (s.nextPair p).Rows =
       finrank ℝ U + (Fintype.card ι + 1) * finrank ℝ p.Rows := by
   change finrank ℝ (U × ((ι → p.Rows) × p.Rows)) = _
-  simp [Module.finrank_prod, Module.finrank_pi_fintype]
+  simp only [finrank_prod, finrank_pi_fintype, Finset.sum_const, Finset.card_univ, smul_eq_mul,
+      Nat.add_left_cancel_iff]
   ring
 
 /-- Exact column-size recurrence bₖ₊₁ = mn + (m+1)bₖ. -/
@@ -187,7 +189,8 @@ theorem nextPair_aux_finrank (p : BlockPair E) :
     finrank ℝ (s.nextPair p).Aux =
       Fintype.card ι * finrank ℝ E + (Fintype.card ι + 1) * finrank ℝ p.Aux := by
   change finrank ℝ ((ι → E) × ((ι → p.Aux) × p.Aux)) = _
-  simp [Module.finrank_prod, Module.finrank_pi_fintype]
+  simp only [finrank_prod, finrank_pi_fintype, Finset.sum_const, Finset.card_univ, smul_eq_mul,
+      Nat.add_left_cancel_iff]
   ring
 
 /-- The exact geometric-sum row dimension stated before paper (eq:pair). -/

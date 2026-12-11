@@ -24,7 +24,7 @@ Authors: Rémy Degenne, Kexing Ying
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.IsStoppingTime
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.StoppedProcess
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.Predictable
-public import Mathlib.Probability.Process.Stopping
+import Mathlib.Probability.Process.Stopping
 public import Mathlib.Probability.Process.LocalProperty
 
 namespace Papers.arxiv_2610_14975
@@ -71,7 +71,7 @@ lemma IsPreLocalizingSequence.isLocalizingSequence_biInf' [FirstCountableTopolog
     rw [liminf_eq_iSup_iInf_of_nat] at hω
     rw [← hω]
     refine tendsto_atTop_iSup fun n m hnm ↦ ?_
-    simp [iInf_le_iff]
+    simp only [ge_iff_le, le_iInf_iff, iInf_le_iff]
     grind
 
 lemma isLocalizingSequence_of_isPreLocalizingSequence [FirstCountableTopology ι]

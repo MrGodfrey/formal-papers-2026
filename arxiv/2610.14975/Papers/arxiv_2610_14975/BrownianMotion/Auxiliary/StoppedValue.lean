@@ -24,7 +24,6 @@ Authors: Etienne Marion
 public import Mathlib.Probability.Process.LimitProcess
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.Cadlag
 public import Mathlib.Probability.Process.Stopping
-
 import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.StronglyMeasurablePath
 
 namespace Papers.arxiv_2610_14975

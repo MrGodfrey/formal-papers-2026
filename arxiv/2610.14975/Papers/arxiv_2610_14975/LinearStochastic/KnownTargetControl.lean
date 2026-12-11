@@ -18,7 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonProcessSpace
 public import Papers.arxiv_2610_14975.LinearStochastic.DeterministicGramianControl
-public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 
 namespace Papers.arxiv_2610_14975
 

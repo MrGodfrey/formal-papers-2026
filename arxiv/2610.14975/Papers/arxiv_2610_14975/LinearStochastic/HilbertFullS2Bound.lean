@@ -139,7 +139,9 @@ theorem full_bound (i₀ : ι) (T : ℝ≥0)
   calc
     ∑ j,PathSupNorm.norm (μ:=μ) (q.path j) T ≤ ∑ _j:κ,K*(‖hξ2.toLp ξ‖+‖u‖) :=
       Finset.sum_le_sum (fun j _=>hcoord j)
-    _=((Fintype.card κ:ℝ)*K)*(‖hξ2.toLp ξ‖+‖u‖) := by simp; ring
+    _=((Fintype.card κ:ℝ)*K)*(‖hξ2.toLp ξ‖+‖u‖) := by
+      simp only [Lp.norm_toLp, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      ring
 
 end LinearStochastic.HilbertFullS2Bound
 

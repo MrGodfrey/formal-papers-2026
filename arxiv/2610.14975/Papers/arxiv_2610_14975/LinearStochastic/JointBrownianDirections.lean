@@ -17,7 +17,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoIsometry
-public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 namespace Papers.arxiv_2610_14975
 

@@ -22,10 +22,10 @@ Authors: Rémy Degenne
 /- Vendored from BrownianMotion 5c2a915460b5 for Lean 4.36. See provenance.json. -/
 
 public import Mathlib.Analysis.Normed.Group.Continuity
-public import Mathlib.Topology.Algebra.MulAction
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
+import Mathlib.Topology.Algebra.MulAction
+import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Order.Cadlag
-public import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Order.Compact
 
 namespace Papers.arxiv_2610_14975
 

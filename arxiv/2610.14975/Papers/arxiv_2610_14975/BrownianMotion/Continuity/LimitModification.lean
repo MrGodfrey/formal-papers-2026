@@ -48,7 +48,7 @@ lemma measurable_limUnder_of_exists_tendsto {ι X E : Type*}
     (h_conv : ∀ x, ∃ c, Tendsto (f · x) l (𝓝 c)) (hf : ∀ i, Measurable (f i)) :
     Measurable (fun x ↦ limUnder l (f · x)) := by
   obtain rfl | hl := eq_or_neBot l
-  · simp [limUnder, Filter.map_bot]
+  · simp only [limUnder, Filter.map_bot, measurable_const]
   refine measurable_of_tendsto_metrizable' l hf (tendsto_pi_nhds.mpr fun x ↦ ?_)
   exact tendsto_nhds_limUnder (h_conv x)
 

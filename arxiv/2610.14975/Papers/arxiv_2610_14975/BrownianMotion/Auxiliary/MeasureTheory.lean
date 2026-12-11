@@ -23,11 +23,10 @@ See README.md for the upstream source and attribution.
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.Algebra
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.ENNReal
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.Metric
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Probability.Independence.Integration
-public import Mathlib.Probability.Independence.ZeroOne
-
+import Mathlib.Probability.Independence.Integration
+import Mathlib.Probability.Independence.ZeroOne
 import Mathlib.MeasureTheory.Function.Holder
 
 namespace Papers.arxiv_2610_14975
@@ -68,7 +67,7 @@ lemma condExp_inner_of_aestronglyMeasurable_right (hg : AEStronglyMeasurable[m] 
 
 end CondExp
 
-attribute [fun_prop] aemeasurable_id'
+attribute [local fun_prop] aemeasurable_id'
 
 @[to_additive]
 lemma Filter.EventuallyEq.div' {α β : Type*} [Div β] {f f' g g' : α → β} {l : Filter α}
@@ -98,15 +97,15 @@ end ProbabilityTheory
 lemma MeasurableEquiv.coe_toLp_symm_eq {ι : Type*} :
     ⇑(MeasurableEquiv.toLp 2 (ι → ℝ)).symm = ⇑(EuclideanSpace.equiv ι ℝ) := rfl
 
-@[simp]
+@[local simp]
 lemma zero_mem_parallelepiped {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E] {v : ι → E} :
     0 ∈ parallelepiped v := ⟨0, by simp, by simp⟩
 
-@[simp]
+@[local simp]
 lemma nonempty_parallelepiped {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E] {v : ι → E} :
     (parallelepiped v).Nonempty := ⟨0, zero_mem_parallelepiped⟩
 
-@[simp, nontriviality]
+@[local simp, local nontriviality]
 lemma volume_of_nonempty_of_subsingleton {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [Subsingleton E] {s : Set E} (hs : s.Nonempty) :
     volume s = 1 := by
@@ -212,7 +211,8 @@ lemma InnerProductSpace.volume_closedBall_div {E : Type*} [NormedAddCommGroup E]
     volume (closedBall x r) / volume (closedBall y s) =
       ENNReal.ofReal (r / s) ^ (Module.finrank ℝ E) := by
   obtain _ | _ := subsingleton_or_nontrivial E
-  · simp [hr.le, hs.le, Module.finrank_zero_of_subsingleton]
+  · simp only [nonempty_closedBall, hr.le, volume_of_nonempty_of_subsingleton, hs.le, div_one,
+      Module.finrank_zero_of_subsingleton, pow_zero]
   rw [InnerProductSpace.volume_closedBall, InnerProductSpace.volume_closedBall,
     ENNReal.mul_div_mul_right _ _ (by positivity) (by simp)]
   simp_rw [← ENNReal.rpow_natCast]
@@ -223,16 +223,19 @@ lemma InnerProductSpace.volume_closedBall_div' {E : Type*} [NormedAddCommGroup E
     (x y : E) (r s : ℝ≥0∞) :
     volume (Metric.closedEBall x r) / volume (Metric.closedEBall y s) =
       (r / s) ^ (Module.finrank ℝ E) := by
-  nontriviality E
+  rcases subsingleton_or_nontrivial E with hE | hE
+  · simp [volume_of_nonempty_of_subsingleton, Metric.nonempty_closedEBall,
+      Module.finrank_zero_of_subsingleton]
+  have hdim : Module.finrank ℝ E ≠ 0 := Module.finrank_pos.ne'
   obtain rfl | hr := eq_top_or_lt_top r <;> obtain rfl | hs := eq_top_or_lt_top s
-  · simp
+  · simp [hdim]
   · lift s to ℝ≥0 using hs.ne
-    simp [ENNReal.top_div, closedEBall_coe, (isCompact_closedBall _ _).measure_ne_top]
-  · simp
+    simp [hdim, ENNReal.top_div, closedEBall_coe, (isCompact_closedBall _ _).measure_ne_top]
+  · simp [hdim]
   · obtain rfl | hr' := eq_zero_or_pos r <;> obtain rfl | hs' := eq_zero_or_pos s
-    · simp
-    · simp
-    · simp [ENNReal.div_zero, hr'.ne', Metric.measure_closedEBall_pos volume x hr'.ne' |>.ne']
+    · simp [hdim]
+    · simp [hdim]
+    · simp [hdim, ENNReal.div_zero, hr'.ne', Metric.measure_closedEBall_pos volume x hr'.ne' |>.ne']
     lift r to ℝ≥0 using hr.ne
     lift s to ℝ≥0 using hs.ne
     simp_rw [closedEBall_coe]

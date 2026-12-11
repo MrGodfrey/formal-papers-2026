@@ -22,9 +22,9 @@ Authors: Raphael Coelho
 /- Compatibility modifications for Lean 4.35.0-rc2 by Yu Wang and contributors,
 2026-10-17. See vendor/stochastic/provenance.json and compatibility.patch. -/
 
-public import Mathlib
 public import Papers.arxiv_2610_14975.BrownianMotion.Gaussian.BrownianMotion
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ExtendOfNormIsometry
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 namespace Papers.arxiv_2610_14975
 
@@ -191,15 +191,11 @@ private lemma covariance_increment_arithmetic
     ((min t v : ℝ≥0) : ℝ) - ((min t u : ℝ≥0) : ℝ) -
       ((min s v : ℝ≥0) : ℝ) + ((min s u : ℝ≥0) : ℝ) =
         max 0 ((min (t : ℝ) v) - (max (s : ℝ) u)) := by
-  push_cast
-  have hsR : (s : ℝ) ≤ t := by exact_mod_cast hst
-  have huR : (u : ℝ) ≤ v := by exact_mod_cast huv
-  rcases le_total (s : ℝ) u with hsu | hsu
-  all_goals rcases le_total (t : ℝ) u with htu | htu
-  all_goals rcases le_total (t : ℝ) v with htv | htv
-  all_goals rcases le_total (s : ℝ) v with hsv | hsv
-  all_goals simp_all
-  all_goals nlinarith
+  have interval_length (a b c d : ℝ) (hab : a ≤ b) (hcd : c ≤ d) :
+      min b d - min b c - min a d + min a c = max 0 (min b d - max a c) := by
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+  exact interval_length s t u v hst huv
 
 /-- Covariance identity for BM increments:
 `E[(B_t - B_s)(B_v - B_u)] = vol((s, t] ∩ (u, v])`,

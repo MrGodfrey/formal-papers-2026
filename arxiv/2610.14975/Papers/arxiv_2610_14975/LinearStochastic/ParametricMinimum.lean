@@ -17,8 +17,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Papers.arxiv_2610_14975.LinearStochastic.MatrixMinimum
-public import Mathlib.Topology.Semicontinuity.Basic
-public import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Topology.Semicontinuity.Basic
+import Mathlib.Topology.Maps.Proper.Basic
 
 namespace Papers.arxiv_2610_14975
 

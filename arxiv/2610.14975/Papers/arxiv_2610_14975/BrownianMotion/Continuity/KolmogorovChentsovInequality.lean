@@ -116,7 +116,9 @@ lemma lintegral_div_edist_le_sum_integral_edist_le (hT : Metric.ediam U < ∞)
   have hp_pos := hX.p_pos
   have hq_pos := hX.q_pos
   have hη_ge (k : ℕ) : 2⁻¹ ^ (k : ℝ) ≤ η k := by simp [η, mul_add]
-  have hη_succ (k : ℕ) : η (k + 1) = 2⁻¹ * η k := by simp [η, pow_add, mul_comm]; grind
+  have hη_succ (k : ℕ) : η (k + 1) = 2⁻¹ * η k := by
+    simp only [mul_comm, pow_add, pow_one, η]
+    grind
   have hη_lim : Filter.Tendsto η Filter.atTop (nhds 0) := by
     unfold η
     rw [← zero_mul (Metric.ediam U + 1)]
@@ -172,6 +174,18 @@ def constL (c : ℝ≥0∞) (d p q β : ℝ) : ℝ≥0∞ :=
   * ∑' (k : ℕ), 2 ^ (k * (β * p - (q - d)))
       * (4 ^ d * (ENNReal.ofReal (Real.logb 2 c.toReal + (k + 2) * d)) ^ q + Cp d p q)
 
+private lemma eventually_nonneg_logb_shift (c : ℝ≥0∞) {d : ℝ} (hd_pos : 0 < d)
+    (k : ℕ) : ∀ᶠ (n : ℕ) in atTop, 0 ≤ Real.logb 2 c.toReal + (n + k + 2) * d := by
+  obtain ⟨n₀, hn₀⟩ := exists_nat_gt (- Real.logb 2 c.toReal / d)
+  rw [eventually_atTop]
+  use n₀
+  replace hn₀ : -Real.logb 2 c.toReal < d * ↑n₀ := by field_simp at hn₀; exact hn₀
+  intro n hn
+  rw [← neg_le_iff_add_nonneg']
+  grw [hn₀, hn]
+  suffices 0 ≤ (k : ℝ) * d + 2 * d by grind
+  positivity
+
 lemma constL_lt_top
     (hc : c ≠ ∞) (hd_pos : 0 < d) (hp_pos : 0 < p) (hdq_lt : d < q) (hβ_lt : β < (q - d) / p) :
     constL c d p q β < ∞ := by
@@ -222,21 +236,11 @@ lemma constL_lt_top
     (by intro _; positivity) (by intro _; positivity) ?_ .refl
   apply Asymptotics.IsEquivalent.mul .refl
   apply Asymptotics.IsEquivalent.rpow_of_nonneg (by intro _; positivity)
-  have h (k : ℕ) : ∀ᶠ (n : ℕ) in atTop, 0 ≤ Real.logb 2 c.toReal + (n + k + 2) * d := by
-    obtain ⟨n₀, hn₀⟩ := exists_nat_gt (- Real.logb 2 c.toReal / d)
-    rw [eventually_atTop]
-    use n₀
-    replace hn₀ : -Real.logb 2 c.toReal < d * ↑n₀ := by field_simp at hn₀; exact hn₀
-    intro n hn
-    rw [← neg_le_iff_add_nonneg']
-    grw [hn₀, hn]
-    suffices 0 ≤ (k : ℝ) * d + 2 * d by grind
-    positivity
   apply Asymptotics.IsEquivalent.congr_right; swap
-  · filter_upwards [h 0] with n h_nonneg
+  · filter_upwards [eventually_nonneg_logb_shift c hd_pos 0] with n h_nonneg
     rw [← add_zero (n : ℝ), ← Nat.cast_zero, ENNReal.toReal_ofReal h_nonneg]
   apply Asymptotics.IsEquivalent.congr_left; swap
-  · filter_upwards [h 1] with n h_nonneg
+  · filter_upwards [eventually_nonneg_logb_shift c hd_pos 1] with n h_nonneg
     rw [← Nat.cast_one, ENNReal.toReal_ofReal h_nonneg]
   apply Asymptotics.IsEquivalent.const_add_of_norm_tendsto_atTop; swap
   · apply Tendsto.comp tendsto_norm_atTop_atTop
@@ -313,7 +317,10 @@ lemma finite_kolmogorov_chentsov
   rotate_left
   · exact hT.subset hT'U hd_pos.le
   · finiteness
-  · simp [h_two, ENNReal.toNNReal_eq_zero_iff, h_diam.ne]
+  · simp only [ENNReal.toNNReal_mul, h_two, ENNReal.toNNReal_pow, ENNReal.toNNReal_inv, inv_pow,
+      ne_eq, mul_eq_zero, OfNat.ofNat_ne_zero, inv_eq_zero, pow_eq_zero_iff', false_and, or_self,
+      ENNReal.toNNReal_eq_zero_iff, add_eq_zero, one_ne_zero, and_false, ENNReal.add_eq_top,
+      h_diam.ne, ENNReal.one_ne_top, not_false_eq_true]
   rw [ENNReal.coe_toNNReal (by finiteness)] at h
   grw [h]
   rw [ENNReal.mul_rpow_of_ne_top (by finiteness) (by finiteness), ← mul_assoc,

@@ -24,6 +24,7 @@ Authors: Raphael Coelho
 
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoIntegralProcessMartingale
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoIntegralCLM
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 namespace Papers.arxiv_2610_14975
 

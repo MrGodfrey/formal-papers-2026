@@ -25,8 +25,8 @@ public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.MeasureTheory
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.NNReal
 public import Papers.arxiv_2610_14975.BrownianMotion.Gaussian.Gaussian
 public import Mathlib.MeasureTheory.Constructions.KolmogorovExtension
-public import Mathlib.Analysis.InnerProductSpace.GramMatrix
-public import Mathlib.Probability.Distributions.Gaussian.Fernique
+import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 
 namespace Papers.arxiv_2610_14975

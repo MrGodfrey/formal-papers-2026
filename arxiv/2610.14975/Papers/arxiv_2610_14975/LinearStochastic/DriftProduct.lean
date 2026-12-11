@@ -16,7 +16,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Function.L2Space
 
 namespace Papers.arxiv_2610_14975
 

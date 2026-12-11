@@ -16,11 +16,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib.MeasureTheory.Measure.OpenPos
-public import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.MeasureTheory.Measure.OpenPos
+import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 namespace Papers.arxiv_2610_14975
 

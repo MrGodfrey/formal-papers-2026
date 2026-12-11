@@ -18,8 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.MathFin.Foundations.DoobLpMaximalInequality
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.Martingale
-public import Mathlib.Data.Finset.Sort
-public import Mathlib
+import Mathlib.Data.Finset.Sort
 
 namespace Papers.arxiv_2610_14975
 

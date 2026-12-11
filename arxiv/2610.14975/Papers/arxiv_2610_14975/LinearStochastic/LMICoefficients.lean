@@ -19,6 +19,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 public import Papers.arxiv_2610_14975.LinearStochastic.ConeBlocks
 public import Papers.arxiv_2610_14975.LinearStochastic.PositiveDual
 public import Papers.arxiv_2610_14975.LinearStochastic.InputStructure
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.InnerProductSpace.Trace
 
 namespace Papers.arxiv_2610_14975
 

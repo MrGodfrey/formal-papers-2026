@@ -25,6 +25,8 @@ actual joint forward independence and independent path laws give zero pairing.
 The two-variable dense extension and multichannel interface are local additions.
 -/
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoCLM
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import Mathlib.Probability.Independence.Integration
 
 namespace Papers.arxiv_2610_14975
 

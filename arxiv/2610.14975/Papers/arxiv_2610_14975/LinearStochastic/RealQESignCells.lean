@@ -20,7 +20,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Analysis.Polynomial.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 namespace Papers.arxiv_2610_14975
 

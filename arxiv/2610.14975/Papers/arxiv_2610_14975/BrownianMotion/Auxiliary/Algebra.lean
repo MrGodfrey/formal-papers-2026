@@ -48,7 +48,7 @@ lemma div_left_injective₀ {G₀ : Type*} [CommGroupWithZero G₀] {c : G₀} (
 
 attribute [local simp] Module.finrank_zero_of_subsingleton
 
-@[simp]
+@[local simp]
 lemma Module.finrank_ne_zero {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [StrongRankCondition R] [Module.Finite R M] [IsDomain R] [_root_.Module.IsTorsionFree R M]
     [h : Nontrivial M] :

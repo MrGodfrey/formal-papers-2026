@@ -19,9 +19,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Data.Finset.Powerset
-public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Tactic
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Order.CountableDenseLinearOrder
+import Mathlib.Tactic
 
 namespace Papers.arxiv_2610_14975
 

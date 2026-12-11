@@ -47,7 +47,7 @@ lemma Metric.HasCoveringExponent.ediam_le
     (h : HasCoveringExponent A c d) (hd : 0 < d) :
     Metric.ediam A ≤ c ^ d⁻¹ := by
   rcases eq_or_ne (Metric.ediam A) 0 with h0 | h0
-  · simp [h0]
+  · simp only [h0, zero_le]
   have hA : A.Nonempty := by
     rw [Set.nonempty_iff_ne_empty]
     rintro rfl

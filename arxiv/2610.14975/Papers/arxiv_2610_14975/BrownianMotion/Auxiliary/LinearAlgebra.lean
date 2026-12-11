@@ -21,7 +21,7 @@ See README.md for the upstream source and attribution.
 /- Vendored from BrownianMotion 5c2a915460b5 for Lean 4.36. See provenance.json. -/
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.LinearAlgebra.Matrix.PosDef
 
 namespace Papers.arxiv_2610_14975
 
@@ -93,12 +93,12 @@ lemma EuclideanSpace.real_inner_eq {ι : Type*} [Fintype ι] (x y : EuclideanSpa
   nth_rw 1 [← (EuclideanSpace.basisFun ι ℝ).sum_repr' x, sum_inner]
   simp_rw [real_inner_smul_left, EuclideanSpace.basisFun_inner]
 
-@[simp]
+@[local simp]
 lemma inner_toDual_symm_eq_self {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] (L : StrongDual 𝕜 E) :
   inner 𝕜 ((InnerProductSpace.toDual 𝕜 E).symm L) = L := by ext; simp
 
-@[simp]
+@[local simp]
 lemma LinearIsometryEquiv.coe_coe_eq_coe {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 F] (f : E ≃ₗᵢ[𝕜] F) :
     ⇑f.toLinearIsometry.toContinuousLinearMap = ⇑f := rfl

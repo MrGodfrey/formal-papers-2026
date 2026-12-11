@@ -60,7 +60,8 @@ lemma enorm_condExp_le (f : Ω → E) :
 lemma norm_rpow_condExp_le {p : ℝ≥0∞} (one_le_p : 1 ≤ p) (p_ne_top : p ≠ ∞) (hf : MemLp f p μ) :
     ∀ᵐ ω ∂μ, ‖μ[f|m] ω‖ ^ p.toReal ≤ μ[fun ω ↦ ‖f ω‖ ^ p.toReal|m] ω := by
   by_cases hm : m ≤ mΩ
-  swap; · simp [condExp_of_not_le, hm, (toReal_pos_of_one_le one_le_p p_ne_top).ne']
+  swap; · simp only [hm, not_false_eq_true, condExp_of_not_le, Pi.zero_apply, norm_zero, ne_eq,
+      (toReal_pos_of_one_le one_le_p p_ne_top).ne', Real.zero_rpow, Std.le_refl, eventually_true]
   have hf' : Integrable (fun x ↦ ‖f x‖ ^ p.toReal) μ := by
     rwa [integrable_norm_rpow_iff hf.aestronglyMeasurable (by positivity) p_ne_top]
   have hc : Continuous (fun x : E ↦ ‖x‖ ^ p.toReal) := by fun_prop (disch := positivity)
@@ -81,7 +82,7 @@ lemma ofReal_condExp_norm_ae_le_eLpNormEssSup (hf : AEStronglyMeasurable f μ) :
   by_cases hm : m ≤ mΩ
   swap; · simp [condExp_of_not_le hm]
   by_cases h : eLpNormEssSup f μ = ∞
-  · simp [h]
+  · simp only [h, le_top, eventually_true]
   have hf' : MemLp f ∞ μ := memLp_iff.2 ((eLpNorm_exponent_top hf).trans_lt (Ne.lt_top h))
   have : (‖f ·‖) ≤ᵐ[μ] fun _ ↦ (eLpNormEssSup f μ).toReal := by
     filter_upwards [eNorm_ae_le_eLpNormEssSup f μ] with ω hω

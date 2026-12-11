@@ -16,8 +16,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib
 public import Papers.arxiv_2610_14975.LinearStochastic.OpenConeAlternative
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 namespace Papers.arxiv_2610_14975
 

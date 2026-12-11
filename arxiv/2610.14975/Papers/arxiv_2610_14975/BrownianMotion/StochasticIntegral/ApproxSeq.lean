@@ -252,7 +252,10 @@ def discreteApproxSequenceOf {i : ι}
   isStoppingTime := fun m ↦ (τn.isStoppingTime m).min (isStoppingTime_const _ _)
   countable := fun m ↦ by
     have : Set.range ((τn m) ⊓ (Function.const _ i))
-      ⊆ Set.range (τn m) ∪ {(i : WithTop ι)} := fun _ ↦ by simp; grind
+      ⊆ Set.range (τn m) ∪ {(i : WithTop ι)} := fun _ ↦ by
+        simp only [Set.mem_range, Pi.inf_apply, const_apply, Set.union_singleton,
+          Set.mem_insert_iff, forall_exists_index]
+        grind
     · refine Set.Countable.mono (this) ?_
       rw [Set.union_singleton, Set.countable_insert]
       exact τn.countable m

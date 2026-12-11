@@ -25,7 +25,8 @@ The independence base is a genuine whole-forward-process independence
 hypothesis, to be instantiated from the constructed joint Brownian model.
 -/
 public import Papers.arxiv_2610_14975.MathFin.Foundations.WienerIntegralL2
-public import Mathlib
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import Mathlib.Probability.Independence.Integration
 
 namespace Papers.arxiv_2610_14975
 

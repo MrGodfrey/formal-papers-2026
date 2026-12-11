@@ -19,7 +19,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 public import Papers.arxiv_2610_14975.LinearStochastic.AlgebraDeterministic
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.MeasureTheory.Measure.OpenPos
+import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.Calculus.Deriv.Comp
 
 namespace Papers.arxiv_2610_14975
 

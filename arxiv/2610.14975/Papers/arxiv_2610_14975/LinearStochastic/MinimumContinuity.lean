@@ -18,7 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.ParametricMinimum
 public import Papers.arxiv_2610_14975.LinearStochastic.LMIStability
-public import Mathlib.Topology.Order.LeftRight
+import Mathlib.Topology.Order.LeftRight
 
 namespace Papers.arxiv_2610_14975
 

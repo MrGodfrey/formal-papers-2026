@@ -207,7 +207,7 @@ theorem drift (m : ℕ) (ε : ℝ) (v : Fin 2 → ℝ)
   simp only [hc, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   ext i
   fin_cases i <;> simp [coefficients, AdjointCoefficients.fromMatrices, A,
-    Matrix.toLin'_apply]
+    Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
 
 /-- The first obstruction is zero for every parameter, including ε=0. -/
 theorem flag_one (m : ℕ) (ε : ℝ) : (coefficients m ε).flag 1 = firstAxis := by

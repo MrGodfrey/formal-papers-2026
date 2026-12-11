@@ -25,6 +25,7 @@ Authors: Raphael Coelho
 -- `import Mathlib` + `BrownianMotion.*` come transitively through `ItoIntegralCLM`.
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoIntegralCLM
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoFormulaSquaredL2
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 namespace Papers.arxiv_2610_14975
 

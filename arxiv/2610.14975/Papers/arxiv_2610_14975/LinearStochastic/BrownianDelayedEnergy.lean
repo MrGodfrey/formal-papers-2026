@@ -18,6 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.ScalarGramianEnergy
 public import Papers.arxiv_2610_14975.LinearStochastic.JointUsualBrownianGlobal
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 namespace Papers.arxiv_2610_14975
 

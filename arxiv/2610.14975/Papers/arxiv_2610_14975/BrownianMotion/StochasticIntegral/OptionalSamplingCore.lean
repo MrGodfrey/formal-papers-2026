@@ -24,7 +24,7 @@ Authors: Kexing Ying
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.Adapted
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.StoppedValue
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.ApproxSeq
-public import Mathlib.Probability.Martingale.Centering
+import Mathlib.Probability.Martingale.Centering
 
 namespace Papers.arxiv_2610_14975
 

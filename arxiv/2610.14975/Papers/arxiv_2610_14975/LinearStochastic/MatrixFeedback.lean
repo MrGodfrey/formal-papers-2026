@@ -18,6 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.PositiveFinite
 public import Papers.arxiv_2610_14975.LinearStochastic.LMIFeedback
+import Mathlib.Analysis.Matrix.Hermitian
 
 namespace Papers.arxiv_2610_14975
 

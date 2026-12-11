@@ -25,6 +25,9 @@ Authors: Raphael Coelho
 public import Papers.arxiv_2610_14975.MathFin.Foundations.GaussianMoments
 public import Papers.arxiv_2610_14975.MathFin.Foundations.QuadraticVariationL2
 public import Papers.arxiv_2610_14975.MathFin.Foundations.DiscreteIto
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import Mathlib.Algebra.Order.Chebyshev
 
 namespace Papers.arxiv_2610_14975
 

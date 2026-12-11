@@ -18,8 +18,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.RealTimeBridge
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.Predictable
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
-public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 namespace Papers.arxiv_2610_14975
 

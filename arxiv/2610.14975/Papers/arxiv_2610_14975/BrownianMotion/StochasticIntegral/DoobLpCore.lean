@@ -258,12 +258,12 @@ lemma maximal_ineq_countable_ennreal (hsub : Submartingale Y 𝓕 P) (hnonneg : 
   exact le_of_tendsto_of_tendsto hl hr (.of_forall fun r ↦ hlt _ (by simpa [ε'] using hε0.bot_lt))
 
 -- TODO: add this to Mathlib
-attribute [aesop (rule_sets := [finiteness]) safe apply] ENNReal.nnreal_smul_ne_top
+attribute [local aesop (rule_sets := [finiteness]) safe apply] ENNReal.nnreal_smul_ne_top
 
 lemma _root_.Papers.arxiv_2610_14975.ENNReal.ofReal_smul {a : ℝ≥0} {b : ℝ} :
     ENNReal.ofReal (a • b) = a • ENNReal.ofReal b := by
   erw [ENNReal.ofReal_mul (by simp)]
-  simp
+  simp only [ENNReal.ofReal_coe_nnreal]
   rfl
 
 /-- Alternative form of `Submartingale.ae_bddAbove`. -/
@@ -289,7 +289,7 @@ lemma _root_.Papers.arxiv_2610_14975.MeasureTheory.Submartingale.iSup_ofReal_ne_
         rw [ENNReal.ofReal_smul, le_inv_smul_iff_of_pos hε0, ENNReal.le_ofReal_iff_toReal_le]
         · simp only [Measure.nnreal_smul_coe_apply, ENNReal.toReal_mul, ENNReal.coe_toReal]
           exact maximal_ineq_countable_ennreal hsub hnonneg ε n
-        · finiteness
+        · exact ENNReal.nnreal_smul_ne_top (measure_ne_top _ _)
         · exact setIntegral_nonneg (measurableSet_le measurable_const (by fun_prop))
             fun ω _ ↦ hnonneg n ω
       _ ≤ ⨅ ε > (0 : ℝ≥0), ENNReal.ofReal (ε⁻¹ • ∫ ω, Y n ω ∂P) := by
@@ -348,7 +348,7 @@ lemma maximal_ineq_norm_countable (hmar : Martingale X 𝓕 P) (ε : ℝ≥0) (n
 
 end Countable
 
-@[simp]
+@[local simp]
 lemma preimage_iSup {ι β : Type*} [CompleteLinearOrder β] (f : ι → Ω → β)
     (b : β) : (⨆ i, f i) ⁻¹' (Set.Ioi b) = ⋃ i, f i ⁻¹' (Set.Ioi b) := by
   ext; simp [lt_iSup_iff]
@@ -469,7 +469,7 @@ lemma _root_.Papers.arxiv_2610_14975.MeasureTheory.Submartingale.rightCont_iSup_
         rw [ENNReal.ofReal_smul, le_inv_smul_iff_of_pos hε0, ENNReal.le_ofReal_iff_toReal_le]
         · simp only [Measure.nnreal_smul_coe_apply, ENNReal.toReal_mul, ENNReal.coe_toReal]
           exact maximal_ineq_ennreal hsub hnonneg ε n hY_cont
-        · finiteness
+        · exact ENNReal.nnreal_smul_ne_top (measure_ne_top _ _)
         · exact setIntegral_nonneg (measurableSet_le measurable_const hmY) fun ω _ ↦ hnonneg n ω
       _ ≤ ⨅ ε > (0 : ℝ≥0), ENNReal.ofReal (ε⁻¹ • ∫ ω, Y n ω ∂P) := by
         gcongr with ε hε0

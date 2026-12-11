@@ -16,11 +16,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib.Algebra.Polynomial.CancelLeads
+import Mathlib.Algebra.Polynomial.CancelLeads
 public import Mathlib.Algebra.Polynomial.EraseLead
-public import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 namespace Papers.arxiv_2610_14975
 

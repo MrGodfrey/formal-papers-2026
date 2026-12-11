@@ -27,14 +27,16 @@ public import Papers.arxiv_2610_14975.BrownianMotion.Gaussian.CovMatrix
 public import Papers.arxiv_2610_14975.BrownianMotion.Gaussian.GaussianProcess
 public import Papers.arxiv_2610_14975.BrownianMotion.Gaussian.Moment
 public import Papers.arxiv_2610_14975.BrownianMotion.Gaussian.ProjectiveLimit
-public import Mathlib.Probability.ConditionalExpectation
-public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
-public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-public import Mathlib.Probability.Independence.BoundedContinuousFunction
-public import Mathlib.Probability.Independence.Process.HasIndepIncrements.IsGaussianProcess
+import Mathlib.Probability.ConditionalExpectation
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import Mathlib.Probability.Independence.BoundedContinuousFunction
+import Mathlib.Probability.Independence.Process.HasIndepIncrements.IsGaussianProcess
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Martingale.Basic
+import Mathlib.Probability.Independence.ZeroOne
 
 namespace Papers.arxiv_2610_14975
 
@@ -123,7 +125,9 @@ lemma IsPreBrownianReal.exists_continuous_modification (h : IsPreBrownianReal X 
   haveI := h.isGaussianProcess.isProbabilityMeasure
   exists_modification_holder_iSup isCoverWithBoundedCoveringNumber_Ico_nnreal
     (fun n ↦ h.isAEKolmogorovProcess (by positivity : 0 < n + 2))
-    (fun n ↦ by finiteness) zero_lt_one (fun n ↦ by simp; norm_cast; omega)
+    (fun n ↦ by finiteness) zero_lt_one (fun n ↦ by
+      simp only [Nat.cast_add, Nat.cast_ofNat]
+      norm_cast; omega)
 
 /-- If `h : IsPreBrownianReal X P`, then `h.mk X` is a continuous modification of `X`. -/
 @[expose]

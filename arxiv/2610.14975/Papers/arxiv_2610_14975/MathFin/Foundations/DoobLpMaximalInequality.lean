@@ -25,11 +25,11 @@ Authors: Raphael Coelho
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Probability.Martingale.OptionalStopping
-public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
-public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-public import Mathlib.MeasureTheory.Integral.MeanInequalities
-public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-public import Mathlib.Analysis.MeanInequalities
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import Mathlib.MeasureTheory.Integral.MeanInequalities
+import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+import Mathlib.Analysis.MeanInequalities
 
 namespace Papers.arxiv_2610_14975
 

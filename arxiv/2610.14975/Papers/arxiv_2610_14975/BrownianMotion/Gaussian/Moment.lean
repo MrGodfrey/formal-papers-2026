@@ -20,7 +20,7 @@ See README.md for the upstream source and attribution.
 
 /- Vendored from BrownianMotion 5c2a915460b5 for Lean 4.36. See provenance.json. -/
 
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Probability.Distributions.Gaussian.Real
 
 namespace Papers.arxiv_2610_14975

@@ -12,28 +12,58 @@ Qi Lü and Yu Wang, *A Unified Kalman-Type Classification of Controllability for
 
 `Papers.arxiv_2610_14975.Solution` exposes the joint controllability classification and uniqueness of the Itô integral. Lean names below are relative to `Papers.arxiv_2610_14975`.
 
-| Source result | Lean entry point |
-| --- | --- |
-| [Definition 1](https://arxiv.org/pdf/2610.14975v2#page=1) | `LinearStochastic.RawControlProperties.Approximate`, `LinearStochastic.RawControlProperties.ApproximateNull`, `LinearStochastic.RawExactProperties.ExactNull`, `LinearStochastic.RawExactProperties.Exact` |
-| [Lemma 2](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.AdjointCoefficients.matrix_flag_lemma` |
-| [Theorem 3](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.RawCompleteClassification.classification` |
-| [Theorem 4](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.UsualNullFeedbackTheorem.paper_theorem` |
-| [Example 5](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.Examples.SingularDiffusion.flag_one`, `LinearStochastic.StochasticExactExamples.singular_exact` |
-| [Theorem 6](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.Coordinates.finitePair_feasible_iff`, `LinearStochastic.Coordinates.finitePair_rank_codimension` |
-| [Corollary 7](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.RawRankCriteria.null_rank`, `LinearStochastic.RawRankCriteria.exact_rank` |
-| [Theorem 8](https://arxiv.org/pdf/2610.14975v2#page=4) | `LinearStochastic.RawRankCriteria.exact_word_rank` |
-| [Lemma 9](https://arxiv.org/pdf/2610.14975v2#page=4) | `LinearStochastic.RawBrownianClassification.matrix_classification` |
-| [Lemma 10](https://arxiv.org/pdf/2610.14975v2#page=5) | `LinearStochastic.LMIMatrixCoordinates.arbitrary_rate_positive_matrix_feasible` |
-| [Lemma 11](https://arxiv.org/pdf/2610.14975v2#page=6) | `LinearStochastic.RealQEFiniteProjection.exists_finite` |
-| [Lemma 12](https://arxiv.org/pdf/2610.14975v2#page=6) | `LinearStochastic.SemialgebraicCoordinates.continuous_semialgebraic_growth` |
-| [Lemma 13](https://arxiv.org/pdf/2610.14975v2#page=6) | `LinearStochastic.PolynomialFeedbackGrowth.polynomial_feedback` |
-| [Remark 14](https://arxiv.org/pdf/2610.14975v2#page=8) | `LinearStochastic.RawExactProperties.exact_iff_terminal_and_null` |
-| [Remark 15](https://arxiv.org/pdf/2610.14975v2#page=9) | `LinearStochastic.StochasticDeterministicReduction.null_properties_iff_kalman`, `LinearStochastic.StochasticDeterministicReduction.not_exact` |
-| [Remark 16](https://arxiv.org/pdf/2610.14975v2#page=9) | `LinearStochastic.InputStructure.flag_one_eq_orthogonal`, `LinearStochastic.StochasticInputStructure.exact_input_dimension` |
-| [Example 17](https://arxiv.org/pdf/2610.14975v2#page=9) | `LinearStochastic.StochasticExamples.nonrobust_family`, `LinearStochastic.StochasticExactExamples.no_continuous_rank_test` |
-| [Remark 18](https://arxiv.org/pdf/2610.14975v2#page=10) | `LinearStochastic.InputStructure.canonical_kernel_projection` |
-| [Proposition 19](https://arxiv.org/pdf/2610.14975v2#page=10) | `LinearStochastic.Staircase.iterate_range` |
-| [Algorithm 1](https://arxiv.org/pdf/2610.14975v2#page=11) | `LinearStochastic.StaircaseControlClassification.terminates_and_classifies`, `LinearStochastic.StaircaseFirstStop.matrix_first_stop` |
+| Source result | Lean entry points | Statement and conventions checked against v2 |
+| --- | --- | --- |
+| [Definition 1](https://arxiv.org/pdf/2610.14975v2#page=1) | `LinearStochastic.RawControlProperties.Approximate`, `LinearStochastic.RawControlProperties.ApproximateNull`, `LinearStochastic.RawExactProperties.ExactNull`, `LinearStochastic.RawExactProperties.Exact`, `LinearStochastic.Palomar.Controlled`, `LinearStochastic.Palomar.AC`, `LinearStochastic.Palomar.ANC`, `LinearStochastic.Palomar.ENC`, `LinearStochastic.Palomar.EC` | Every deterministic initial state is quantified before the control. AC and EC quantify over terminal-time measurable L² targets. AC and ANC require expected squared error strictly below each positive ε. EC and ENC require almost-sure equality. |
+| [Lemma 2](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.AdjointCoefficients.matrix_flag_lemma` | The subspaces decrease, stabilize at stage n, and the stable space is the largest admitting simultaneous invariant selectors satisfying the drift and zero-observation constraints. |
+| [Theorem 3](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.RawCompleteClassification.classification`, `LinearStochastic.Palomar.classification`, `LinearStochastic.Palomar.ito_unique` | For each T > 0, AC, ANC and ENC each hold exactly when the stage-n flag is zero. EC also requires the vertically stacked diffusion-control matrix to have rank mn. The usual joint Brownian filtration and the standard Itô integrals are constructed in the interface. |
+| [Theorem 4](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.UsualNullFeedbackTheorem.paper_theorem` | The zero flag gives a deterministic switching gain for every positive horizon, bounded on each prefix before T. For every initial state it gives an admissible feedback and almost-sure terminal zero. The positive cost constant and integer exponent precede T and the initial state. The energy bound applies for 0 < T ≤ 1. |
+| [Example 5](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.Examples.SingularDiffusion.flag_one`, `LinearStochastic.StochasticExactExamples.singular_exact`, `LinearStochastic.StochasticExamples.singular_approximate`, `LinearStochastic.Examples.SingularDiffusion.joint_rank` | For the scalar system with two noises and three inputs, the first flag is zero for every ε. The stacked rank is one at ε = 0 and two otherwise. The three null/approximate properties hold throughout and EC holds exactly for nonzero ε. |
+| [Theorem 6](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.Coordinates.finitePair_feasible_iff`, `LinearStochastic.Coordinates.finitePair_rank_codimension` | The paper numbers the first pair by k = 1. Lean’s finitePair at index j represents the flag at j + 1. Membership is feasibility with an auxiliary vector, and the rank difference is n minus the dimension of that flag. |
+| [Corollary 7](https://arxiv.org/pdf/2610.14975v2#page=3) | `LinearStochastic.RawRankCriteria.null_rank`, `LinearStochastic.RawRankCriteria.exact_rank` | At every positive horizon the stage-n rank difference equals n exactly for AC, ANC and ENC. EC requires both that equality and stacked diffusion rank mn. |
+| [Theorem 8](https://arxiv.org/pdf/2610.14975v2#page=4) | `LinearStochastic.RawRankCriteria.exact_word_rank` | Assuming full stacked diffusion rank, EC is equivalent to rank n of the concatenated word matrix. The last included word length is n − 1. |
+| [Lemma 9](https://arxiv.org/pdf/2610.14975v2#page=4) | `LinearStochastic.RawBrownianClassification.matrix_classification` | At every positive horizon, AC and ANC are each equivalent to a zero stable flag on the usual Brownian filtration. |
+| [Lemma 10](https://arxiv.org/pdf/2610.14975v2#page=5) | `LinearStochastic.LMIMatrixCoordinates.arbitrary_rate_positive_matrix_feasible` | A zero flag gives a positive definite P and a control block with strictly negative block LMI for every real rate in Lean, including every positive rate in the paper. |
+| [Lemma 11](https://arxiv.org/pdf/2610.14975v2#page=6) | `LinearStochastic.RealQEFiniteProjection.exists_finite`, `LinearStochastic.RealQEFiniteProjection.forall_finite` | Projection eliminates finitely many existential real coordinates. Universal elimination follows by complements. Iteration and Boolean closure give the finite quantified formulation. |
+| [Lemma 12](https://arxiv.org/pdf/2610.14975v2#page=6) | `LinearStochastic.SemialgebraicCoordinates.continuous_semialgebraic_growth` | Continuity on [1,∞) and semialgebraicity of the restricted graph give a bound on the absolute value by Mρᵖ throughout that ray, with M ≥ 1 and natural p ≥ 1. |
+| [Lemma 13](https://arxiv.org/pdf/2610.14975v2#page=6) | `LinearStochastic.PolynomialFeedbackGrowth.polynomial_feedback` | Feasibility for each ρ ≥ 1 yields one M ≥ 1 and p ≥ 1 for all such ρ. A feasible choice at each rate bounds both the condition number and the squared Euclidean operator norm of UP⁻¹ by Mρᵖ. |
+| [Remark 14](https://arxiv.org/pdf/2610.14975v2#page=8) | `LinearStochastic.RawExactProperties.exact_iff_terminal_and_null` | Terminal controllability allows the deterministic initial state to depend on the target. Together with exact null controllability, this is equivalent to EC from every prescribed deterministic initial state. |
+| [Remark 15](https://arxiv.org/pdf/2610.14975v2#page=9) | `LinearStochastic.StochasticDeterministicReduction.null_properties_iff_kalman`, `LinearStochastic.StochasticDeterministicReduction.not_exact` | With all diffusion coefficients zero, AC, ANC and ENC reduce to the classical Kalman condition. With positive state and noise dimensions, EC to all terminal L² random targets fails. |
+| [Remark 16](https://arxiv.org/pdf/2610.14975v2#page=9) | `LinearStochastic.InputStructure.flag_one_eq_orthogonal`, `LinearStochastic.StochasticInputStructure.exact_input_dimension` | The first flag is the orthogonal complement of B(ker D), with D stacked vertically. EC requires at least mn + 1 input dimensions. |
+| [Example 17](https://arxiv.org/pdf/2610.14975v2#page=9) | `LinearStochastic.StochasticExamples.nonrobust_family`, `LinearStochastic.StochasticExactExamples.no_continuous_rank_test`, `LinearStochastic.StochasticExactExamples.nonrobust_exact` | For the two-state one-input family at every positive noise dimension, AC, ANC and ENC hold precisely at ε = 0. EC fails throughout. The non-open parameter set rules out a continuous fixed-size full-rank test for the first three properties. |
+| [Remark 18](https://arxiv.org/pdf/2610.14975v2#page=10) | `LinearStochastic.InputStructure.canonical_kernel_projection`, `LinearStochastic.InputStructure.effective_drift_range` | Under surjective stacked diffusion, the canonical kernel projection gives the effective drift range B(ker D). |
+| [Proposition 19](https://arxiv.org/pdf/2610.14975v2#page=10) | `LinearStochastic.Staircase.iterate_range`, `LinearStochastic.Staircase.iterate_complement_range`, `LinearStochastic.Staircase.iterate_dimension`, `LinearStochastic.Staircase.iterate_residual_rank` | In exact arithmetic the retained and eliminated coordinate spaces have orthogonal complementary ranges. The retained range is the current flag. The eliminated dimension and residual rank are the codimension and its one-step increment. |
+| [Algorithm 1](https://arxiv.org/pdf/2610.14975v2#page=11) | `LinearStochastic.StaircaseControlClassification.terminates_and_classifies`, `LinearStochastic.StaircaseFirstStop.matrix_first_stop` | The first stationary or zero-space stop occurs by stage n. A nonzero stationary flag rules out all four properties. At a zero flag, stacked rank decides EC and the other three hold. |
+
+### Reproducing the source comparison
+
+The comparison uses the v2 source bundle (SHA-256 `5bf520441837676e9c2c42744ad63ccc028c381bd216199faabe5c154ed58a7e`), its compiled PDF (SHA-256 `154e90d0ec83314974144af551739e7421758f93fef815a3b87cb742081ef2d6`), and the arXiv OAI record `oai:arXiv.org:2610.14975`. The OAI record covers the article. The versioned source and PDF fix the mathematical text. From this package directory, stage the inputs locally and regenerate the outline with the PaperLib tooling:
+
+```sh
+mkdir -p .source
+curl -fL https://arxiv.org/src/2610.14975v2 -o .source/v2.tar.gz
+tar -xf .source/v2.tar.gz -C .source
+curl -fL https://arxiv.org/pdf/2610.14975v2 -o .source/main.pdf
+curl -fL 'https://oaipmh.arxiv.org/oai?verb=GetRecord&metadataPrefix=arXiv&identifier=oai%3AarXiv.org%3A2610.14975' -o .source/oai.xml
+shasum -a 256 .source/v2.tar.gz .source/main.pdf
+python3.13 .lake/packages/PaperLib/scripts/tex_outline.py .source --out .source/outline.md
+lake build
+```
+
+For this document class the outline script infers section-based counters. The printed PDF uses a single counter for the mathematical statements, and its numbers are used in the table. The PDF page links above cover Definition 1 through Proposition 19 and Algorithm 1. For example, to inspect the types, control predicates and axiom dependencies of the main theorem, run the following from the same directory:
+
+```sh
+lake env lean --stdin <<'LEAN'
+import Papers.arxiv_2610_14975.Solution
+open Papers.arxiv_2610_14975.LinearStochastic.Palomar
+#print Controlled
+#print AC
+#print EC
+#check @classification
+#check @ito_unique
+#print axioms Papers.arxiv_2610_14975.LinearStochastic.Palomar.classification
+LEAN
+```
 
 ## Formalization Notes
 

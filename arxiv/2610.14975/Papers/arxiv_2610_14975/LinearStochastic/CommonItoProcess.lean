@@ -24,6 +24,8 @@ integrals and their probability proofs are retained; all filtration-dependent
 objects refer to the specified common filtration, not scalar natural history.
 -/
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoL2
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import Mathlib.Probability.Independence.Integration
 
 namespace Papers.arxiv_2610_14975
 

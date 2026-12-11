@@ -18,6 +18,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.LMICoefficients
 public import Papers.arxiv_2610_14975.LinearStochastic.AlgebraFlagTransport
+import Mathlib.Analysis.Matrix.Hermitian
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 namespace Papers.arxiv_2610_14975
 
@@ -50,7 +52,8 @@ def flatten : BlockSpace (EuclideanSpace ℝ (Fin n)) ι ≃ₗᵢ[ℝ]
     EuclideanSpace ℝ (ι × Fin n) :=
   (flattenLinear (n := n) (ι := ι)).isometryOfInner (by
     intro x y
-    simp [flattenLinear, PiLp.inner_apply, Fintype.sum_prod_type]
+    simp only [flattenLinear, LinearEquiv.coe_mk, PiLp.inner_apply, RCLike.inner_apply,
+        Real.ringHom_apply, Fintype.sum_prod_type]
     rfl)
 
 /-- The actual linear coordinate transformation on block operators. -/

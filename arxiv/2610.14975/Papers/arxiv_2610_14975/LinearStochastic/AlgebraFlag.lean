@@ -16,7 +16,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Basic.Real.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 namespace Papers.arxiv_2610_14975
 
@@ -79,7 +82,8 @@ variable (s : AdjointCoefficients (𝕜 := 𝕜) (E := E) (U := U) (ι := ι))
       (∀ i, w i ∈ V) ∧ s.B v + ∑ i, s.D i (w i) = 0 ∧
       s.A v + ∑ i, s.C i (w i) ∈ V := Iff.rfl
 
-theorem obstruction_le (V : Submodule 𝕜 E) : s.obstruction V ≤ V := fun _ h => h.1
+theorem obstruction_le (V : Submodule 𝕜 E) : s.obstruction V ≤ V :=
+  fun v h => ((s.mem_obstruction V v).mp h).left
 
 theorem obstruction_mono : Monotone s.obstruction := by
   intro V W h v hv
@@ -106,12 +110,13 @@ theorem stationary_of_step_eq {k : ℕ} (h : s.flag (k + 1) = s.flag k) :
 /-- The full relation, retaining witnesses rather than projecting them away. -/
 @[expose]
 def witnessSpace (V : Submodule 𝕜 E) : Submodule 𝕜 (E × (ι → E)) where
-  carrier := {p | p.1 ∈ V ∧ (∀ i, p.2 i ∈ V) ∧
-    s.B p.1 + ∑ i, s.D i (p.2 i) = 0 ∧ s.A p.1 + ∑ i, s.C i (p.2 i) ∈ V}
+  carrier := {p | p.fst ∈ V ∧ (∀ i, p.snd i ∈ V) ∧
+    s.B p.fst + ∑ i, s.D i (p.snd i) = 0 ∧ s.A p.fst + ∑ i, s.C i (p.snd i) ∈ V}
   zero_mem' := by simp
   add_mem' := by
     rintro ⟨v, w⟩ ⟨v', w'⟩ ⟨hv, hw, hB, hA⟩ ⟨hv', hw', hB', hA'⟩
     refine ⟨V.add_mem hv hv', fun i => V.add_mem (hw i) (hw' i), ?_, ?_⟩
+    -- Addition in the witness product and its function coordinate is pointwise.
     · change s.B (v + v') + ∑ i, s.D i (w i + w' i) = 0
       simpa only [map_add, Finset.sum_add_distrib, add_add_add_comm, add_zero]
         using congrArg₂ (· + ·) hB hB'
@@ -120,6 +125,7 @@ def witnessSpace (V : Submodule 𝕜 E) : Submodule 𝕜 (E × (ι → E)) where
   smul_mem' := by
     rintro a ⟨v, w⟩ ⟨hv, hw, hB, hA⟩
     refine ⟨V.smul_mem a hv, fun i => V.smul_mem a (hw i), ?_, ?_⟩
+    -- Scalar multiplication acts on the state and on every witness coordinate.
     · change s.B (a • v) + ∑ i, s.D i (a • w i) = 0
       simp only [map_smul, ← Finset.smul_sum, ← smul_add, hB, smul_zero]
     · change s.A (a • v) + ∑ i, s.C i (a • w i) ∈ V
@@ -139,7 +145,7 @@ theorem selectors_of_fixed {V : Submodule 𝕜 E} (h : V ≤ s.obstruction V) :
   classical
   let P := s.witnessSpace V
   let π : P →ₗ[𝕜] V :=
-    ((LinearMap.fst 𝕜 E (ι → E)).comp P.subtype).codRestrict V (fun p => p.property.1)
+    ((LinearMap.fst 𝕜 E (ι → E)).comp P.subtype).codRestrict V (fun p => p.property.left)
   have hπ : Function.Surjective π := by
     intro v
     obtain ⟨_, w, hw, hB, hA⟩ := h v.property
@@ -151,21 +157,24 @@ theorem selectors_of_fixed {V : Submodule 𝕜 E} (h : V ≤ s.obstruction V) :
   refine ⟨Γ, ?_⟩
   intro v hv
   have hext : g' v = g ⟨v, hv⟩ := LinearMap.congr_fun hg' ⟨v, hv⟩
-  have hfirst : ((g' v).val).1 = v := by
+  have hfirst : ((g' v).val).fst = v := by
     have ht := congrArg Subtype.val (LinearMap.congr_fun hg ⟨v, hv⟩)
-    change ((g ⟨v, hv⟩).val).1 = v at ht
+    -- The map π sends each witness to its state coordinate.
+    change ((g ⟨v, hv⟩).val).fst = v at ht
     rw [hext]
     exact ht
   have hp := (g' v).property
-  change ((g' v).val).1 ∈ V ∧
-    (∀ i, ((g' v).val).2 i ∈ V) ∧
-    s.B ((g' v).val).1 + ∑ i, s.D i (((g' v).val).2 i) = 0 ∧
-    s.A ((g' v).val).1 + ∑ i, s.C i (((g' v).val).2 i) ∈ V at hp
-  change (∀ i, ((g' v).val).2 i ∈ V) ∧
-    s.B v + ∑ i, s.D i (((g' v).val).2 i) = 0 ∧
-    s.A v + ∑ i, s.C i (((g' v).val).2 i) ∈ V
+  -- Membership in P is the conjunction defining witnessSpace.
+  change ((g' v).val).fst ∈ V ∧
+    (∀ i, ((g' v).val).snd i ∈ V) ∧
+    s.B ((g' v).val).fst + ∑ i, s.D i (((g' v).val).snd i) = 0 ∧
+    s.A ((g' v).val).fst + ∑ i, s.C i (((g' v).val).snd i) ∈ V at hp
+  -- Each selector Γ projects the corresponding coordinate of the witness.
+  change (∀ i, ((g' v).val).snd i ∈ V) ∧
+    s.B v + ∑ i, s.D i (((g' v).val).snd i) = 0 ∧
+    s.A v + ∑ i, s.C i (((g' v).val).snd i) ∈ V
   rw [hfirst] at hp
-  exact hp.2
+  exact hp.right
 
 theorem fixed_of_selectors {V : Submodule 𝕜 E} (h : s.HasInvariantSelectors V) :
     V ≤ s.obstruction V := by

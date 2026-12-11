@@ -27,7 +27,7 @@ CommonItoIsometry.ForwardIndependent rather than scalar-past factorization.
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoIsometry
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.SimpleProcess
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.Predictable
-public import Mathlib.Probability.Process.Predictable
+import Mathlib.Probability.Process.Predictable
 
 namespace Papers.arxiv_2610_14975
 

@@ -48,7 +48,7 @@ lemma div_le_one_of_le {x y : ℝ≥0∞} (h : x ≤ y) : x / y ≤ 1 := by
   obtain rfl | h1 := eq_or_ne y 0
   · simp_all
   obtain rfl | h2 := eq_or_ne y ∞
-  · simp
+  · simp only [div_top, zero_le]
   rwa [ENNReal.div_le_iff h1 h2, one_mul]
 
 lemma one_le_toReal {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp2 : p ≠ ⊤) : 1 ≤ p.toReal := by
@@ -76,7 +76,7 @@ protected lemma div_pow (a b : ℝ≥0∞) (n : ℕ) : (a / b) ^ n = a ^ n / b ^
 
 end ENNReal
 
-@[gcongr]
+@[local gcongr]
 alias ⟨_, ENat.toENNReal_le'⟩ := ENat.toENNReal_le
 end
 end Papers.arxiv_2610_14975

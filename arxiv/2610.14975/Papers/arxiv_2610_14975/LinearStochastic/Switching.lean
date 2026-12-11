@@ -16,7 +16,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 
-public import Mathlib
+public import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 namespace Papers.arxiv_2610_14975
 

@@ -24,6 +24,7 @@ Authors: Raphael Coelho
 
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoFormulaTD
 public import Papers.arxiv_2610_14975.MathFin.Foundations.BrownianExpMoment
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
 namespace Papers.arxiv_2610_14975
 

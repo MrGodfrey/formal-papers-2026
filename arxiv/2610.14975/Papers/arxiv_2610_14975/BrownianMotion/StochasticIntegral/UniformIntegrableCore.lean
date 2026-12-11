@@ -349,7 +349,8 @@ lemma uniformIntegrable_of_eLpNorm_le {X : ι → Ω → E} [NormedAddCommGroup 
     have hD : D ≠ ⊤ := by
       refine ENNReal.rpow_ne_top_of_nonneg ?_ (by simp)
       by_cases hp' : p = ∞
-      · simp [hp']
+      · simp only [one_div, hp', ENNReal.toReal_top, div_zero, sub_zero, inv_nonneg,
+          ENNReal.toReal_nonneg]
       simp only [one_div, sub_nonneg]
       rw [inv_le_inv₀, ENNReal.toReal_le_toReal hq' hp']
       · exact hp.le

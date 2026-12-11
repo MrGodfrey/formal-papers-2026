@@ -24,6 +24,8 @@ Authors: Raphael Coelho
 
 public import Papers.arxiv_2610_14975.MathFin.Foundations.QuadraticVariationL2
 public import Papers.arxiv_2610_14975.MathFin.Foundations.ItoIntegralL2
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import Mathlib.Probability.Independence.Integration
 
 namespace Papers.arxiv_2610_14975
 
@@ -231,7 +233,8 @@ theorem tendsto_riemann_continuous {h : ℝ≥0 → ℝ} (hcont : Continuous h)
   -- partition facts
   have hmono : ∀ n, Monotone (unifPart T n) := fun n a b hab ↦ by
     simp only [unifPart]; gcongr
-  have hzero : ∀ n, unifPart T n 0 = 0 := fun n ↦ by simp [unifPart]
+  have hzero : ∀ n, unifPart T n 0 = 0 := fun n ↦ by simp only [unifPart, CharP.cast_eq_zero,
+      zero_div, zero_mul]
   have hlast : ∀ n, 0 < n → unifPart T n n = T := fun n hn ↦ by
     have hne : (n : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
     simp only [unifPart, div_self hne, one_mul]

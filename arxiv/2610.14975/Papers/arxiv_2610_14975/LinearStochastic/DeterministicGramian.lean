@@ -19,7 +19,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 public import Papers.arxiv_2610_14975.LinearStochastic.DeterministicExponential
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 namespace Papers.arxiv_2610_14975
 

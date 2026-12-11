@@ -17,7 +17,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 namespace Papers.arxiv_2610_14975
 

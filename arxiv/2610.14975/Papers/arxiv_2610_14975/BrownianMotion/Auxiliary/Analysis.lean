@@ -35,7 +35,7 @@ open scoped _root_.ENNReal _root_.NNReal
 attribute [local simp] convex_empty
 attribute [local simp] convex_univ
 
-@[nontriviality]
+@[local nontriviality]
 lemma convexOn_subsingleton {𝕜 E β : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
     [Subsingleton E] [AddCommMonoid β] [PartialOrder β] [SMul 𝕜 E] [Module 𝕜 β] (s : Set E)
     (f : E → β) : ConvexOn 𝕜 s f := by

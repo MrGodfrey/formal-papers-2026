@@ -206,8 +206,14 @@ def ofNat {𝓕 : Filtration ℕ mΩ} (W : ℕ → Ω → E) (n : ℕ)
   value := Finsupp.onFinset ((Finset.range n).map
       ⟨fun k ↦ (k, k + 1), Function.LeftInverse.injective (g := Prod.fst) fun _ ↦ rfl⟩)
       (fun p ↦ if p.1 < n ∧ p.2 = p.1 + 1 then W p.2 else 0)
-      (fun p ↦ by simp; grind)
-  le_of_mem_support_value p hp := by simp at hp; grind
+      (fun p ↦ by
+        simp only [ne_eq, ite_eq_right_iff, and_imp, not_imp, Finset.mem_map, mem_range,
+          Function.Embedding.coeFn_mk]
+        grind)
+  le_of_mem_support_value p hp := by
+    simp only [Finsupp.mem_support_iff, Finsupp.onFinset_apply, ne_eq, ite_eq_right_iff, and_imp,
+      not_imp] at hp
+    grind
   bounded_valueBot := ⟨C, by simp [hC 0 zero_le]⟩
   bounded_value := by
     simp only [Finsupp.mem_support_iff, Finsupp.onFinset_apply, ne_eq,
@@ -372,15 +378,26 @@ lemma apply_eq (V : SimpleProcess E 𝓕) (i : ι) (ω : Ω) :
 @[simp] lemma coe_zero : ⇑(0 : SimpleProcess E 𝓕) = 0 := by ext; simp [apply_eq]
 
 @[simp] lemma coe_neg (V : SimpleProcess E 𝓕) : ⇑(-V) = -⇑V := by
-  ext; simp [apply_eq, Set.indicator_neg, Finsupp.sum_neg_index]; abel
+  ext
+  simp only [apply_eq, neg_valueBot, Pi.neg_apply, Set.indicator_neg, Set.indicator_singleton,
+      neg_value, Pi.zero_apply, Set.indicator_zero, implies_true, Finsupp.sum_neg_index,
+      Finsupp.sum_neg, neg_add_rev]
+  abel
 
 @[simp] lemma coe_add (V W : SimpleProcess E 𝓕) :
    ⇑(V + W) = ⇑V + ⇑W := by
-  ext; simp [apply_eq, Set.indicator_add, Finsupp.sum_add_index]; abel
+  ext
+  simp only [apply_eq, add_valueBot, Pi.add_apply, Set.indicator_add, Set.indicator_singleton,
+      add_value, mem_union, Finsupp.mem_support_iff, ne_eq, Pi.zero_apply, Set.indicator_zero,
+      implies_true, Finsupp.sum_add_index]
+  abel
 
 @[simp] lemma coe_sub (V W : SimpleProcess E 𝓕) :
    ⇑(V - W) = ⇑V - ⇑W := by
-  ext; simp [apply_eq, Set.indicator_sub, Finsupp.sum_sub_index]; abel
+  ext
+  simp only [apply_eq, sub_valueBot, Pi.sub_apply, Set.indicator_sub, Set.indicator_singleton,
+      sub_value, implies_true, Finsupp.sum_sub_index]
+  abel
 
 @[simp] lemma coe_smul (c : ℝ) (V : SimpleProcess E 𝓕) :
    ⇑(c • V) = c • ⇑V := by
@@ -431,15 +448,21 @@ variable {B : E →L[ℝ] F →L[ℝ] G}
 
 @[simp] lemma integral_neg_right (V : SimpleProcess E 𝓕) (X : ι → Ω → F) :
     integral B V (-X) = -integral B V X := by
-  ext; simp [integral]; abel
+  ext
+  simp only [integral, stoppedProcess_neg, Pi.neg_apply, sub_neg_eq_add, map_add, map_neg,
+      Finsupp.sum_add, Finsupp.sum_neg, map_sub, Finsupp.sum_sub, neg_sub]
+  abel
 
 @[simp] lemma integral_add_right (V : SimpleProcess E 𝓕) (X Y : ι → Ω → F) :
     integral B V (X + Y) = integral B V X + integral B V Y := by
-  ext; simp [integral]; abel
+  ext
+  simp only [integral, stoppedProcess_add, Pi.add_apply, map_sub, map_add, Finsupp.sum_sub,
+      Finsupp.sum_add]
+  abel
 
 @[simp] lemma integral_sub_right (V : SimpleProcess E 𝓕) (X Y : ι → Ω → F) :
     integral B V (X - Y) = integral B V X - integral B V Y := by
-  ext; simp [integral]; abel
+  ext; simp only [integral, stoppedProcess_sub, Pi.sub_apply, map_sub, Finsupp.sum_sub]; abel
 
 @[simp] lemma integral_smul_right (c : ℝ) (V : SimpleProcess E 𝓕) (X : ι → Ω → F) :
     integral B V (c • X) = c • integral B V X := by
@@ -451,15 +474,26 @@ variable {B : E →L[ℝ] F →L[ℝ] G}
 
 @[simp] lemma integral_neg_left (V : SimpleProcess E 𝓕) (X : ι → Ω → F) :
     integral B (-V) X = -integral B V X := by
-  ext; simp [integral, Finsupp.sum_neg_index]; abel
+  ext
+  simp only [integral, neg_value, map_sub, Finsupp.sum_sub, Pi.zero_apply, map_zero,
+      zero_apply, implies_true, Finsupp.sum_neg_index, Pi.neg_apply, map_neg, neg_apply,
+      Finsupp.sum_neg, sub_neg_eq_add, neg_sub]
+  abel
 
 @[simp] lemma integral_add_left (V W : SimpleProcess E 𝓕) (X : ι → Ω → F) :
     integral B (V + W) X = integral B V X + integral B W X := by
-  ext; simp [integral, Finsupp.sum_add_index]; abel
+  ext
+  simp only [integral, add_value, map_sub, Finsupp.sum_sub, mem_union,
+      Finsupp.mem_support_iff, ne_eq, Pi.zero_apply, map_zero, zero_apply, implies_true,
+      Pi.add_apply, map_add, add_apply, Finsupp.sum_add_index]
+  abel
 
 @[simp] lemma integral_sub_left (V W : SimpleProcess E 𝓕) (X : ι → Ω → F) :
     integral B (V - W) X = integral B V X - integral B W X := by
-  ext; simp [integral, Finsupp.sum_sub_index]; abel
+  ext
+  simp only [integral, sub_value, map_sub, Finsupp.sum_sub, Pi.sub_apply, sub_apply,
+      implies_true, Finsupp.sum_sub_index]
+  abel
 
 @[simp] lemma integral_smul_left (c : ℝ) (V : SimpleProcess E 𝓕) (X : ι → Ω → F) :
     integral B (c • V) X = c • integral B V X := by
@@ -631,7 +665,9 @@ lemma _root_.Papers.arxiv_2610_14975.ContinuousLinearMap.finsuppSum_apply {R₁ 
       split_ifs with h_le
       · simp
       · have : p.2 < q.1 ∨ q.2 < p.1 := by contrapose! h_le; exact h_le
-        have : p.2 ⊓ q.2 < p.1 ⊔ q.1 := by simp; tauto
+        have : p.2 ⊓ q.2 < p.1 ⊔ q.1 := by
+          simp only [lt_max_iff, min_lt_iff]
+          tauto
         simp [Set.Ioc_eq_empty_of_le this.le]
     _ = B (V i ω) (W i ω) := by
       have h1 (s t : Set ι) (f : ι → E) (g : ι → F) (i : ι) :
@@ -641,8 +677,10 @@ lemma _root_.Papers.arxiv_2610_14975.ContinuousLinearMap.finsuppSum_apply {R₁ 
         split_ifs <;> simp
       by_cases hi : i = ⊥
       · simp [hi, apply_eq]
-      · simp [apply_eq, map_finsuppSum, h1, Set.Ioc_inter_Ioc, Pi.single_apply]
-        simp [hi]
+      · simp only [Set.indicator_singleton, Pi.single_apply, apply_eq, map_add, map_finsuppSum,
+          add_apply, ContinuousLinearMap.finsuppSum_apply, h1, Set.Ioc_inter_Ioc,
+          Finsupp.sum_add]
+        simpa [hi] using V.value.sum_comm W.value _
 
 end map₂
 
@@ -664,8 +702,7 @@ theorem integral_assoc {B₁ : E →L[ℝ] H →L[ℝ] I} {B₂ : F →L[ℝ] G 
         ((Xi (p.2 ⊓ q.2) ω - Xi (p.2 ⊓ q.1) ω) - (Xi (p.1 ⊓ q.2) ω - Xi (p.1 ⊓ q.1) ω)) := by
       simp only [integral, stoppedProcess_integral,
         stoppedProcess_stoppedProcess, map_sub, Finsupp.sum_sub, map_finsuppSum]
-      congr! 6 with p v q w <;> simp [Xi, hB, stoppedProcess, min_left_comm, min_assoc,
-        -stoppedProcess_of_eq_coe]
+      congr! 6 with p v q w <;> simp [Xi, hB, stoppedProcess, min_left_comm, min_assoc]
     _ = V.value.sum fun p v ↦ W.value.sum fun q w ↦ if q.1 ≤ p.2 ∧ p.1 ≤ q.2 then
         B₄ (B₃ (v ω) (w ω)) (Xi (p.2 ⊓ q.2) ω - Xi (p.1 ⊔ q.1) ω) else 0 := by
       refine Finsupp.sum_congr fun p hp ↦ ?_
@@ -812,7 +849,7 @@ lemma integral_integral_indicator {μ : Measure Ω} {X : ι → Ω → ℝ}
       (S.set p).indicator (fun ω ↦ c * (X (min p.2 t) ω - X (min p.1 t) ω)) ω := by
     ext ω
     rw [ElementaryPredictableSet.integral_indicator_apply]
-    simp
+    simp [stoppedProcess_of_eq_coe]
   rw [h_eq, integral_finsetSum]
   · refine Finset.sum_congr rfl fun p hp ↦ ?_
     rw [integral_indicator (𝓕.le _ _ (S.measurableSet_set p hp))]

@@ -18,7 +18,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.MatrixFeedback
 public import Papers.arxiv_2610_14975.LinearStochastic.MatrixGrowthBounds
-public import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Matrix.PosDef
 
 namespace Papers.arxiv_2610_14975
 

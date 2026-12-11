@@ -18,7 +18,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import Papers.arxiv_2610_14975.LinearStochastic.LMINormalization
 public import Papers.arxiv_2610_14975.LinearStochastic.MatrixFeedback
-public import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Matrix.Hermitian
+import Mathlib.Algebra.Order.Star.Real
 
 namespace Papers.arxiv_2610_14975
 

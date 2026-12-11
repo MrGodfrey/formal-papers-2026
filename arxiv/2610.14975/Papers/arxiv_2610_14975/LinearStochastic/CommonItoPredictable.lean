@@ -25,7 +25,6 @@ contraction directly, so no extra time-indexed-isometry module is imported.
 -/
 
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoContinuous
-
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.Predictable
 
 namespace Papers.arxiv_2610_14975

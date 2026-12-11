@@ -23,8 +23,8 @@ Authors: Kexing Ying, Greg Neustroev, Shehzad Hathi
 
 public import Mathlib.MeasureTheory.Measure.WithDensityFinite
 public import Mathlib.MeasureTheory.SetSemiring
-public import Mathlib.Probability.Process.Adapted
-public import Mathlib.Probability.Process.Filtration
+import Mathlib.Probability.Process.Adapted
+import Mathlib.Probability.Process.Filtration
 public import Mathlib.Probability.Process.Predictable
 public import Mathlib.Probability.Process.Stopping
 
@@ -237,7 +237,8 @@ lemma StronglyAdapted.isStronglyPredictable_of_leftContinuous (h_adap : Strongly
   apply (h_cont ω i).insert.tendsto.comp
   simp_rw [insert_Iio, tendsto_nhdsWithin_iff]
   by_cases! hi_bot : i = ⊥
-  · simp [hi_bot, roundDown_bot]
+  · simp only [hi_bot, roundDown_bot, tendsto_const_nhds_iff, Iic_bot, mem_singleton_iff,
+      eventually_atTop, implies_true, exists_const, and_self]
   refine ⟨?_, .of_forall <| fun _ ↦ le_of_lt <| roundDown_lt_of_ne_bot hi_bot⟩
   apply tendsto_atTop_isLUB
     (fun _ _ _ ↦ roundDown_le_of_subset <| Finset.image_subset_image (by aesop))
@@ -388,26 +389,30 @@ private lemma disjoint_singletonBot_prod_Ioc_prod {i j : ι} {A B : Set Ω} :
   left
   exact Set.disjoint_left.mpr fun _ hx hx' ↦ (not_lt_of_ge bot_le) (hx ▸ hx'.1)
 
+private lemma predictableRectangles_inter (𝓕 : Filtration ι m) :
+    ∀ s ∈ 𝓕.predictableRectangles, ∀ t ∈ 𝓕.predictableRectangles,
+      s ∩ t ∈ 𝓕.predictableRectangles := by
+  rintro _ (⟨A, hA, rfl⟩ | ⟨i, j, hij, A, hA, rfl⟩)
+    _ (⟨B, hB, rfl⟩ | ⟨i', j', hi'j', B, hB, rfl⟩)
+  · rw [Set.prod_inter_prod]
+    simpa using singletonBot_prod_mem_predictableRectangles 𝓕 (hA.inter hB)
+  · rw [disjoint_singletonBot_prod_Ioc_prod.inter_eq]
+    simpa using singletonBot_prod_mem_predictableRectangles 𝓕 (A := ∅)
+      (@MeasurableSet.empty Ω (𝓕 ⊥))
+  · rw [disjoint_singletonBot_prod_Ioc_prod.symm.inter_eq]
+    simpa using singletonBot_prod_mem_predictableRectangles 𝓕 (A := ∅)
+      (@MeasurableSet.empty Ω (𝓕 ⊥))
+  · rw [Set.prod_inter_prod, Set.Ioc_inter_Ioc]
+    exact Ioc_prod_mem_predictableRectangles 𝓕 _ _
+      ((𝓕.mono le_sup_left _ hA).inter (𝓕.mono le_sup_right _ hB))
+
 /-- The predictable rectangles associated with a filtration form a semiring of sets. -/
 lemma isSetSemiring_predictableRectangles (𝓕 : Filtration ι m) :
     IsSetSemiring 𝓕.predictableRectangles where
   empty_mem := by
     simpa using singletonBot_prod_mem_predictableRectangles 𝓕 (A := ∅)
       (@MeasurableSet.empty Ω (𝓕 ⊥))
-  inter_mem := by
-    rintro _ (⟨A, hA, rfl⟩ | ⟨i, j, hij, A, hA, rfl⟩)
-      _ (⟨B, hB, rfl⟩ | ⟨i', j', hi'j', B, hB, rfl⟩)
-    · rw [Set.prod_inter_prod]
-      simpa using singletonBot_prod_mem_predictableRectangles 𝓕 (hA.inter hB)
-    · rw [disjoint_singletonBot_prod_Ioc_prod.inter_eq]
-      simpa using singletonBot_prod_mem_predictableRectangles 𝓕 (A := ∅)
-        (@MeasurableSet.empty Ω (𝓕 ⊥))
-    · rw [disjoint_singletonBot_prod_Ioc_prod.symm.inter_eq]
-      simpa using singletonBot_prod_mem_predictableRectangles 𝓕 (A := ∅)
-        (@MeasurableSet.empty Ω (𝓕 ⊥))
-    · rw [Set.prod_inter_prod, Set.Ioc_inter_Ioc]
-      exact Ioc_prod_mem_predictableRectangles 𝓕 _ _
-        ((𝓕.mono le_sup_left _ hA).inter (𝓕.mono le_sup_right _ hB))
+  inter_mem := predictableRectangles_inter 𝓕
   sdiff_eq_sUnion' := by
     classical
     rintro _ (⟨A, hA, rfl⟩ | ⟨i, j, hij, A, hA, rfl⟩)

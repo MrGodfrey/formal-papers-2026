@@ -20,7 +20,7 @@ public import Papers.arxiv_2610_14975.LinearStochastic.BSDEIntegralRange
 public import Papers.arxiv_2610_14975.LinearStochastic.BSDETerminal
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoPredictable
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonDriftPredictable
-public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 
 namespace Papers.arxiv_2610_14975
 

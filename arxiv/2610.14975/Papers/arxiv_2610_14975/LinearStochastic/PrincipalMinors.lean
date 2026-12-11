@@ -17,8 +17,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 
 public import Mathlib.Analysis.Matrix.PosDef
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-public import Mathlib.Algebra.Polynomial.Eval.Degree
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.Algebra.Polynomial.Eval.Degree
 
 namespace Papers.arxiv_2610_14975
 

@@ -55,7 +55,7 @@ lemma Metric.IsSeparated.pairwiseDisjoint_closedEBall {E : Type*} [PseudoEMetric
   _ ≤ ε / 2 + ε / 2 := by grw [Metric.mem_closedEBall'.1 hzx, Metric.mem_closedEBall'.1 hzy]
   _ = ε := ENNReal.add_halves ε
 
-@[simp]
+@[local simp]
 lemma Metric.nonempty_closedEBall {E : Type*} [PseudoEMetricSpace E] {x : E} {r : ℝ≥0∞} :
     (closedEBall x r).Nonempty := ⟨x, mem_closedEBall_self⟩
 
@@ -65,7 +65,9 @@ lemma closedEBall_add_closedEBall {E : Type*} [SeminormedAddCommGroup E] [Normed
     [ProperSpace E] (x y : E) (r s : ℝ≥0∞) :
     closedEBall x r + closedEBall y s = closedEBall (x + y) (r + s) := by
   by_cases h : r = ⊤ ∨ s = ⊤
-  · obtain rfl | rfl := h <;> simp [nonempty_closedEBall]
+  · obtain rfl | rfl :=
+    h <;> simp only [closedEBall_top, nonempty_closedEBall, Set.univ_add, Set.add_univ, add_top,
+      top_add]
   simp only [not_or] at h
   lift r to ℝ≥0 using h.1
   lift s to ℝ≥0 using h.2

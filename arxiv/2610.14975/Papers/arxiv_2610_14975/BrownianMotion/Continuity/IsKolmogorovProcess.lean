@@ -26,9 +26,9 @@ public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.MeanInequalities
 public import Papers.arxiv_2610_14975.BrownianMotion.Continuity.Chaining
 public import Papers.arxiv_2610_14975.BrownianMotion.Continuity.HasBoundedInternalCoveringNumber
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
-public import Mathlib.Order.CompleteLattice.Group
+import Mathlib.Order.CompleteLattice.Group
 public import Mathlib.Probability.Process.Kolmogorov
-public import Mathlib.Topology.EMetricSpace.PairReduction
+import Mathlib.Topology.EMetricSpace.PairReduction
 
 namespace Papers.arxiv_2610_14975
 
@@ -740,7 +740,7 @@ lemma finite_set_bound_of_edist_le_of_diam_le (hJ : HasCoveringExponent J c d)
   refine (scale_change_lintegral_iSup hX δ 0 k).trans ?_
   -- the first term of the sum is zero because `C 0` is a singleton
   have hC_zero : #(C 0) ≤ 1 := by
-    suffices (#(C 0) : ℕ∞) = 1 by norm_cast at this; simp [this]
+    suffices (#(C 0) : ℕ∞) = 1 by norm_cast at this; simp only [this, Std.le_refl]
     simp only [hC_card 0, pow_zero, mul_one, ε₀]
     exact coveringNumber_eq_one_of_ediam_le hJ_nonempty (by rw [ENNReal.coe_toNNReal hε'.ne])
   have h_first_eq_zero :
@@ -752,7 +752,8 @@ lemma finite_set_bound_of_edist_le_of_diam_le (hJ : HasCoveringExponent J c d)
       exact hX.aemeasurable_edist.pow_const _
     simp only [Pi.zero_apply, ENNReal.iSup_eq_zero, ENNReal.rpow_eq_zero_iff]
     intro s t
-    suffices chainingSeq C s k 0 = chainingSeq C t k 0 by simp [this, hX.p_pos]
+    suffices chainingSeq C s k 0 = chainingSeq C t k 0 by simp only [this, edist_self, hX.p_pos,
+        and_self, ENNReal.zero_ne_top, false_and, or_false]
     rw [Finset.card_le_one_iff] at hC_zero
     exact hC_zero (chainingSeq_mem (fun i ↦ (hC i).nonempty hJ_nonempty) s.2 zero_le)
       (chainingSeq_mem (fun i ↦ (hC i).nonempty hJ_nonempty) t.1.2 zero_le)
@@ -762,7 +763,7 @@ lemma finite_set_bound_of_edist_le_of_diam_le (hJ : HasCoveringExponent J c d)
   gcongr
   simp_rw [← mul_assoc]
   refine (second_term_bound hX ?_ hC hC_subset hC_card hdq_lt hJ zero_le).trans ?_
-  · simp [ε₀, ENNReal.coe_toNNReal hε'.ne]
+  · simp only [ENNReal.coe_toNNReal hε'.ne, Std.le_refl, ε₀]
   simp only [pow_zero, mul_one]
   have hδ_le' : Metric.ediam J ≤ δ := by
     refine hδ_le.trans ?_
@@ -993,7 +994,7 @@ lemma finite_set_bound_of_edist_le_of_le_diam' (hJ : HasCoveringExponent J c d)
     have hJ'' : Nat.log2 (coveringNumber (δ / 4) J).toNat
         ≤ ENNReal.ofReal (Real.logb 2 (c.toReal * 4 ^ d * δ.toReal⁻¹ ^ d)) := by
       by_cases h0 : Nat.log2 (coveringNumber (δ / 4) J).toNat = 0
-      · simp [h0]
+      · simp only [h0, CharP.cast_eq_zero, zero_le]
       refine (ENNReal.natCast_le_ofReal h0).mpr ?_
       calc (Nat.log2 (coveringNumber (δ / 4) J).toNat : ℝ)
       _ ≤ Real.logb 2 (coveringNumber (δ / 4) J).toNat := Real.log2_le_logb _

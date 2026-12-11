@@ -24,6 +24,7 @@ integrals and their probability proofs are retained; all filtration-dependent
 objects refer to the specified common filtration, not scalar natural history.
 -/
 public import Papers.arxiv_2610_14975.LinearStochastic.CommonItoProcess
+import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 namespace Papers.arxiv_2610_14975
 
@@ -255,14 +256,16 @@ theorem itoSimpleProcess_isometry_time (hBmeas : ∀ t, Measurable (B t))
             have hq1 : min q.1 t = t := min_eq_right (not_le.mp htq).le
             have hq2 : min q.2 t = t :=
               min_eq_right ((not_le.mp htq).le.trans (V.le_of_mem_support_value q hq))
-            have hz : ∀ ω, a p ω * a q ω = 0 := fun ω ↦ by simp [ha_def, hq1, hq2]
+            have hz : ∀ ω, a p ω * a q ω = 0 := fun ω ↦ by simp only [ha_def, hq2, hq1, sub_self,
+                mul_zero]
             rw [integral_congr_ae (Filter.Eventually.of_forall hz), integral_zero, hq1, hq2,
               max_eq_left (sub_nonpos.mpr ((min_le_right _ _).trans (le_max_right _ _))), mul_zero]
         · -- `p` past `t`: symmetric
           have hp1 : min p.1 t = t := min_eq_right (not_le.mp htp).le
           have hp2 : min p.2 t = t :=
             min_eq_right ((not_le.mp htp).le.trans (V.le_of_mem_support_value p hp))
-          have hz : ∀ ω, a p ω * a q ω = 0 := fun ω ↦ by simp [ha_def, hp1, hp2]
+          have hz : ∀ ω, a p ω * a q ω = 0 := fun ω ↦ by simp only [ha_def, hp2, hp1, sub_self,
+              mul_zero, zero_mul]
           rw [integral_congr_ae (Filter.Eventually.of_forall hz), integral_zero, hp1, hp2,
             max_eq_left (sub_nonpos.mpr ((min_le_left _ _).trans (le_max_left _ _))), mul_zero]
 

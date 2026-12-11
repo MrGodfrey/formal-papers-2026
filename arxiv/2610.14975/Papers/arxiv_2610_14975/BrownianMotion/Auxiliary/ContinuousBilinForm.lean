@@ -21,8 +21,8 @@ See README.md for the upstream source and attribution.
 /- Vendored from BrownianMotion 5c2a915460b5 for Lean 4.36. See provenance.json. -/
 
 public import Papers.arxiv_2610_14975.BrownianMotion.Auxiliary.LinearAlgebra
-public import Mathlib.LinearAlgebra.Matrix.BilinearForm
-public import Mathlib.LinearAlgebra.SesquilinearForm.Star
+import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import Mathlib.LinearAlgebra.SesquilinearForm.Star
 
 namespace Papers.arxiv_2610_14975
 

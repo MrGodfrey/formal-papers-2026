@@ -19,6 +19,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 public import Papers.arxiv_2610_14975.LinearStochastic.RealQEProjectionCorrectness
 public import Papers.arxiv_2610_14975.LinearStochastic.SemialgebraicCoordinates
 public import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.MvPolynomial.CommRing
 
 namespace Papers.arxiv_2610_14975
 

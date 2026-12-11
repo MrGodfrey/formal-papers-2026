@@ -22,7 +22,7 @@ Authors: Rémy Degenne
 /- Vendored from BrownianMotion 5c2a915460b5 for Lean 4.36. See provenance.json. -/
 
 public import Papers.arxiv_2610_14975.BrownianMotion.StochasticIntegral.Predictable
-public import Mathlib.Probability.Process.Predictable
+import Mathlib.Probability.Process.Predictable
 
 namespace Papers.arxiv_2610_14975
 
